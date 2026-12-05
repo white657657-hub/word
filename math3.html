@@ -207,6 +207,54 @@ footer{color:#d7e2f8;text-align:center;font-size:13px;padding:18px}
 .op-choice:focus-visible,.digit:focus-visible,.answer-input:focus-visible{outline:3px solid #f0b84b;outline-offset:2px}
 button{touch-action:manipulation}
 
+
+
+/* Unified capacity worksheet visual language */
+.app-entry-head,.v-head-self{
+ background:#183B68;
+ color:#fff !important;
+ border-radius:10px 10px 0 0;
+ padding:11px 8px;
+ min-height:46px;
+}
+.app-entry-head .ml-head,.v-head-self .ml{color:#fff}
+.app-entry-sub,.v-head-units{
+ background:#EAF0F7;
+ color:#344A67;
+ padding:7px 6px;
+ border-radius:0 0 8px 8px;
+}
+.app-entry-row > .liter-col,.v-entry > .liter-col{
+ border-right:2px dashed #AEB8C5;
+ border-radius:10px 0 0 10px;
+ padding-right:10px;
+}
+.app-entry-head .liter-head,.v-head-self .liter-head{
+ border-right:2px dashed #B8C2CE;
+}
+.operation-choice-panel{
+ max-width:760px;margin:14px auto 10px;padding:14px 16px;
+ background:#F2F6FB;border:1px solid #D5DFEB;border-radius:14px;
+ display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.operation-choice-panel strong{font-size:18px;color:#243B5B}
+.operation-choice-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.operation-choice-buttons .op-choice{width:auto;min-width:112px;padding:6px 14px}
+.chosen-op{font-size:26px;font-weight:900;color:#245FB7;display:inline-block;min-width:34px;text-align:center}
+.app-single-answer{justify-content:center}
+.app-single-answer span{font-weight:900}
+.app-single-answer b{font-size:20px;white-space:nowrap}
+.jug-mixed-answer label{flex-direction:row;gap:8px}
+.jug-mixed-answer .answer-input{max-width:150px}
+@media(max-width:650px){
+ .operation-choice-panel{align-items:flex-start}
+ .operation-choice-panel strong{width:100%}
+ .operation-choice-buttons{width:100%}
+ .operation-choice-buttons .op-choice{flex:1;min-width:0}
+ .app-entry-head,.v-head-self{font-size:12px;padding:8px 3px}
+ .app-entry-sub,.v-head-units{font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -258,10 +306,10 @@ const storyBank = [
 
 const capacityAppBank = [
  {title:"家庭果汁時間",q:"星期日全家一起喝果汁。大家喝掉了 2 公升，最後還剩下 3 公升。請問這壺果汁原本共有多少毫升？",displayA:"2 公升",displayB:"3 公升",a:{L:2,m:0},b:{L:3,m:0},op:"+",answer:{L:5,m:0},unit:"毫升",hint:"喝掉的容量和剩下的容量合起來，就是原本的容量。"},
- {title:"野餐飲料準備",q:"媽媽準備了 3 公升 280 毫升的柳橙汁，爸爸又準備了 1 公升 880 毫升的蘋果汁。兩壺合起來共有多少？",displayA:"3 公升 280 毫升",displayB:"1 公升 880 毫升",a:{L:3,m:280},b:{L:1,m:880},op:"+",answer:{L:5,m:160},unit:"公升、毫升",hint:"兩壺合起來要用加法。毫升滿1000毫升時，要換成1公升。"},
- {title:"運動會補充飲水",q:"學校準備了 4 公升 500 毫升的飲用水，上午同學喝掉了 1 公升 800 毫升。還剩下多少？",displayA:"4 公升 500 毫升",displayB:"1 公升 800 毫升",a:{L:4,m:500},b:{L:1,m:800},op:"−",answer:{L:2,m:700},unit:"公升、毫升",hint:"喝掉一部分後求剩下多少，想想看應該用加法還是減法。"},
- {title:"蛋糕烘焙",q:"做蛋糕需要 1 公升牛奶。小安已經倒入 650 毫升，還需要倒入多少毫升才足夠？",displayA:"1 公升",displayB:"650 毫升",a:{L:1,m:0},b:{L:0,m:650},op:"−",answer:{L:0,m:350},unit:"毫升",hint:"總共需要的容量，減掉已經倒入的容量，就是還需要的量。"},
- {title:"太空船水箱",q:"太空船水箱原本有 3 公升 200 毫升的水，補給人員又加入 900 毫升。現在水箱共有多少？",displayA:"3 公升 200 毫升",displayB:"900 毫升",a:{L:3,m:200},b:{L:0,m:900},op:"+",answer:{L:4,m:100},unit:"公升、毫升",hint:"加入水後容量變多，先想想運算符號，再注意毫升是否需要進位。"}
+ {title:"野餐飲料準備",q:"媽媽準備了 3 公升 280 毫升的柳橙汁，爸爸又準備了 1 公升 350 毫升的蘋果汁。兩壺合起來共有多少？",displayA:"3 公升 280 毫升",displayB:"1 公升 350 毫升",a:{L:3,m:280},b:{L:1,m:350},op:"+",answer:{L:4,m:630},unit:"公升、毫升",hint:"兩壺合起來要用加法。先分別計算公升和毫升，這題的毫升不用進位。"},
+ {title:"運動會補充飲水",q:"學校準備了 4 公升 800 毫升的飲用水，上午同學喝掉了 1 公升 300 毫升。還剩下多少？",displayA:"4 公升 800 毫升",displayB:"1 公升 300 毫升",a:{L:4,m:800},b:{L:1,m:300},op:"−",answer:{L:3,m:500},unit:"公升、毫升",hint:"喝掉一部分後求剩下多少，要用減法。這題的毫升可以直接相減，不用向公升借位。"},
+ {title:"蛋糕烘焙",q:"做蛋糕需要 2 公升 900 毫升牛奶，小安已經倒入 650 毫升，還需要倒入多少毫升才足夠？",displayA:"2 公升 900 毫升",displayB:"650 毫升",a:{L:2,m:900},b:{L:0,m:650},op:"−",answer:{L:2,m:250},unit:"公升、毫升",hint:"總共需要的容量，減掉已經倒入的量，就是還需要的量。這題的毫升可以直接相減。"},
+ {title:"太空船水箱",q:"太空船水箱原本有 3 公升 600 毫升的水，補給人員又加入 250 毫升。現在水箱共有多少？",displayA:"3 公升 600 毫升",displayB:"250 毫升",a:{L:3,m:600},b:{L:0,m:250},op:"+",answer:{L:3,m:850},unit:"公升、毫升",hint:"加入水後容量變多，要用加法。這題的毫升相加還不到1000，不需要進位。"}
 ];
 const convertBank = [
  {q:"3 公升等於幾毫升？",answer:3000,unit:"毫升",hint:"1公升等於1000毫升。"},
@@ -321,35 +369,43 @@ function renderStory(){
  const text=item.q.replace(item.displayA,mark(item.displayA,"number-a")).replace(item.displayB,mark(item.displayB,"number-b"));
  const row=(name,key)=>`<div class="app-entry-row">
   <span class="app-entry-label">${name}</span>
-  ${key==="second"?`<div class="op-picker" role="group" aria-label="選擇加法或減法"><button type="button" class="op-choice" data-app-op="+">＋</button><button type="button" class="op-choice" data-app-op="−">－</button></div>`:`<span class="op-placeholder"></span>`}
-  <input class="digit blank" maxlength="1" inputmode="numeric" data-row="${key}" data-pos="L" aria-label="${name}公升">
+  ${key==="second"?`<span class="chosen-op" id="chosenAppOp">—</span>`:`<span class="op-placeholder"></span>`}
+  <input class="digit blank liter-col" maxlength="1" inputmode="numeric" data-row="${key}" data-pos="L" aria-label="${name}公升">
   <input class="digit blank" maxlength="1" inputmode="numeric" data-row="${key}" data-pos="H" aria-label="${name}毫升百位">
   <input class="digit blank" maxlength="1" inputmode="numeric" data-row="${key}" data-pos="T" aria-label="${name}毫升十位">
   <input class="digit blank" maxlength="1" inputmode="numeric" data-row="${key}" data-pos="O" aria-label="${name}毫升個位">
  </div>`;
- const body=`<div class="app-math-panel">
-  <div class="app-entry-head"><span>項目</span><span>運算</span><span>公升</span><span class="ml-head">毫升（mL）</span></div>
+ const body=`<div class="operation-choice-panel">
+  <strong>這題應該用哪個符號？</strong>
+  <div class="operation-choice-buttons">
+   <button type="button" class="op-choice" data-app-op="+">＋ 加法</button>
+   <button type="button" class="op-choice" data-app-op="−">－ 減法</button>
+  </div>
+ </div>
+ <div class="app-math-panel">
+  <div class="app-entry-head"><span>項目</span><span>符號</span><span class="liter-head">公升（L）</span><span class="ml-head">毫升（mL）</span></div>
   <div class="app-entry-sub"><span></span><span></span><span></span><span>百位</span><span>十位</span><span>個位</span></div>
   ${row("第一個數","first")}
   ${row("第二個數","second")}
   <div class="app-entry-rule"></div>
   ${item.unit==="毫升"
-    ? `<div class="app-single-answer"><label for="appAnswer">答案（毫升）</label><input class="answer-input" id="appAnswer" inputmode="numeric" autocomplete="off" aria-label="答案毫升"></div>`
+    ? `<div class="app-single-answer"><span>答案</span><input class="answer-input" id="appAnswer" inputmode="numeric" autocomplete="off" aria-label="答案毫升"><b>毫升</b></div>`
     : `<div class="app-entry-row">
        <span class="app-entry-label">答案</span><span></span>
-       <input class="digit blank" maxlength="1" inputmode="numeric" data-row="answer" data-pos="L" aria-label="答案公升">
+       <input class="digit blank liter-col" maxlength="1" inputmode="numeric" data-row="answer" data-pos="L" aria-label="答案公升">
        <input class="digit blank" maxlength="1" inputmode="numeric" data-row="answer" data-pos="H" aria-label="答案毫升百位">
        <input class="digit blank" maxlength="1" inputmode="numeric" data-row="answer" data-pos="T" aria-label="答案毫升十位">
        <input class="digit blank" maxlength="1" inputmode="numeric" data-row="answer" data-pos="O" aria-label="答案毫升個位">
       </div>`}
  </div>
  <div id="feedback" class="feedback"></div>
- <div class="btn-row"><button class="btn" id="checkApp">確認答案</button><button class="btn secondary" id="hintBtn">給我一點提示</button><button class="btn secondary" id="nextBtn">換一題</button></div>`;
+ <div class="btn-row"><button class="btn" id="checkApp">確認答案</button><button class="btn secondary" id="hintBtn">提示</button><button class="btn secondary" id="nextBtn">換一題</button></div>`;
  $("#main").innerHTML=shell("生活情境應用題",item.title,text,body);
  let op="";
  document.querySelectorAll("[data-app-op]").forEach(btn=>btn.onclick=()=>{
   op=btn.dataset.appOp;
   document.querySelectorAll("[data-app-op]").forEach(x=>x.classList.toggle("selected",x===btn));
+  $("#chosenAppOp").textContent=op==="+"?"＋":"－";
  });
  const inputs=[...document.querySelectorAll(".digit.blank")];
  inputs.forEach((el,i)=>{
@@ -408,31 +464,30 @@ function jugSVG(value,max=1000,step=100,label="量杯"){
  </svg>`;
 }
 const jugBank=[
- {title:"兩杯果汁合起來",values:[200,400],answer:600,mode:"ml",hint:"把兩個量杯的毫升數相加。"},
- {title:"野餐飲料準備",values:[500,700,300],answer:1500,mode:"mixed",hint:"先把三個量杯的毫升數加起來，再換成公升和毫升。"},
- {title:"太空補給水箱",values:[400,600,800],answer:1800,mode:"mixed",hint:"先將三個量杯的容量合併，1000毫升可以換成1公升。"},
- {title:"家庭調製果汁",values:[100,300],answer:400,mode:"ml",hint:"把兩個量杯的容量合起來。"},
- {title:"露營飲水",values:[700,600,900],answer:2200,mode:"mixed",hint:"先加總，再把滿1000毫升的部分換成公升。"}
+ {title:"太空補給任務",values:[1000,1000,1000,350],answer:3350,mode:"mixed",hint:"每個裝滿的量杯都是1000毫升。先數出幾個滿杯，再加上最後一杯的容量。"},
+ {title:"野餐飲料準備",values:[1000,1000,1000,1000,280],answer:4280,mode:"mixed",hint:"先算出四個滿杯共有幾毫升，再加上280毫升。"},
+ {title:"火箭基地儲水",values:[1000,1000,1000,250],answer:3250,mode:"mixed",hint:"三個滿杯各是1000毫升，最後再加上250毫升。"},
+ {title:"月球探險補水",values:[1000,1000,1000,1000,1000,150],answer:5150,mode:"mixed",hint:"先數一數有幾個滿杯，再加上最後一個量杯的150毫升。"},
+ {title:"星際餐廳備料",values:[1000,1000,1000,1000,420],answer:4420,mode:"mixed",hint:"四個滿杯是4000毫升，再加上420毫升。"}
 ];
 function renderJug(){
  const item=jugBank[state.index%jugBank.length];
  const jugCards=item.values.map((v,i)=>`<div class="jug-card"><div class="jug">${jugSVG(v,1000,100,"第${i+1}個量杯")}</div><div class="jug-label">量杯 ${i+1}</div></div>`).join("");
- const answerUI=item.mode==="ml"
-  ?`<div class="answer-row"><input class="answer-input" id="jugAnswer" inputmode="numeric" autocomplete="off" aria-label="答案"><span class="unit">毫升</span></div>`
-  :`<div class="jug-mixed-answer"><label>公升<input class="answer-input" id="jugL" inputmode="numeric" autocomplete="off" aria-label="答案公升"></label><label>毫升<input class="answer-input" id="jugMl" inputmode="numeric" autocomplete="off" aria-label="答案毫升"></label></div>`;
- const q=item.mode==="ml"?"請把所有量杯中的水合起來，共有多少毫升？":"請把所有量杯中的水合起來，共有幾公升幾毫升？";
- const body=`<div class="measuring-area multi-jugs">${jugCards}</div><div class="story">${q}</div>${answerUI}<div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn" id="checkJug">確認答案</button><button class="btn secondary" id="hintBtn">給我一點提示</button><button class="btn secondary" id="nextBtn">換一題</button></div>`;
- $("#main").innerHTML=shell("量杯圖型題",item.title,"觀察每個量杯的水面刻度，再計算全部的容量。",body);
+ const answerUI=`<div class="jug-mixed-answer"><label><input class="answer-input" id="jugL" inputmode="numeric" autocomplete="off" aria-label="答案公升"> 公升</label><label><input class="answer-input" id="jugMl" inputmode="numeric" autocomplete="off" aria-label="答案毫升"> 毫升</label></div>`;
+ const q="請把所有量杯中的水合起來，共有幾公升幾毫升？";
+ const body=`<div class="measuring-area multi-jugs">${jugCards}</div><div class="story">${q}</div>${answerUI}<div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn" id="checkJug">確認答案</button><button class="btn secondary" id="hintBtn">提示</button><button class="btn secondary" id="nextBtn">換一題</button></div>`;
+ $("#main").innerHTML=shell("量杯題",item.title,"觀察每個量杯的水面刻度，再計算全部的容量。",body);
  $("#checkJug").onclick=()=>{
   if(state.answered)return;
   let got;
-  if(item.mode==="ml"){const v=$("#jugAnswer").value.trim();if(v===""){feedback("請輸入答案。","info");return}got=Number(v)}
-  else{const l=$("#jugL").value.trim(),m=$("#jugMl").value.trim();if(l===""||m===""){feedback("公升和毫升都要填寫喔！","info");return}got=Number(l)*1000+Number(m)}
+  const l=$("#jugL").value.trim(),m=$("#jugMl").value.trim();
+  if(l===""||m===""){feedback("公升和毫升都要填寫喔！","info");return}
+  got=Number(l)*1000+Number(m)
   const ok=got===item.answer;
   record(ok,String(got),q,"多量杯合併");
   if(ok)win();else feedback(item.hint,"try");
  };
- ["#jugAnswer","#jugL","#jugMl"].forEach(sel=>{const el=$(sel);if(el)el.addEventListener("keydown",e=>{if(e.key==="Enter")$("#checkJug").click()})});
+ ["#jugL","#jugMl"].forEach(sel=>{const el=$(sel);if(el)el.addEventListener("keydown",e=>{if(e.key==="Enter")$("#checkJug").click()})});
  $("#hintBtn").onclick=()=>feedback(item.hint,"info");
  $("#nextBtn").onclick=()=>{state.index++;render()};
 }
@@ -440,9 +495,9 @@ function renderJug(){
 function renderConvert(){
  const item=convertBank[state.index%convertBank.length];
  const body=item.extraAnswer!==undefined
-  ? `<div class="jug-mixed-answer"><label>公升<input class="answer-input" id="convertL" inputmode="numeric" aria-label="答案公升"></label><label>毫升<input class="answer-input" id="convertMl" inputmode="numeric" aria-label="答案毫升"></label></div>`
+  ? `<div class="jug-mixed-answer"><label><input class="answer-input" id="convertL" inputmode="numeric" aria-label="答案公升"> 公升</label><label><input class="answer-input" id="convertMl" inputmode="numeric" aria-label="答案毫升"> 毫升</label></div>`
   : answerField(item.unit);
- $("#main").innerHTML=shell("單位換算","公升和毫升變身！",item.q,`${body}<div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn" id="checkBtn">確認答案</button><button class="btn secondary" id="hintBtn">給我提示</button><button class="btn secondary" id="nextBtn">換一題</button></div>`);
+ $("#main").innerHTML=shell("單位換算","公升和毫升變身！",item.q,`${body}<div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn" id="checkBtn">確認答案</button><button class="btn secondary" id="hintBtn">提示</button><button class="btn secondary" id="nextBtn">換一題</button></div>`);
  $("#checkBtn").onclick=()=>{
   if(state.answered)return;
   if(item.extraAnswer!==undefined){
@@ -461,33 +516,40 @@ function renderCompare(){const item=compareBank[state.index%compareBank.length];
 const body=`<div class="choice-grid">${item.opts.map(o=>`<button class="choice" data-choice="${o}">${o}</button>`).join("")}</div><div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn secondary" id="hintBtn">提示</button></div>`;$("#main").innerHTML=shell("容量比較","哪一個比較符合題目？",item.q,body);document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{if(state.answered)return;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");const val=b.dataset.choice;const ok=val===item.answer;record(ok,val,item.q,"容量比較");if(ok){b.classList.add("correct");win()}else feedback(item.hint,"try")});$("#hintBtn").onclick=()=>feedback(item.hint,"info")}
 function renderVertical(){
  const add=state.index%2===0;
- const a=add?{L:1,m:280}:{L:3,m:200};
- const b=add?{L:1,m:880}:{L:1,m:500};
+ const a=add?{L:1,m:280}:{L:3,m:800};
+ const b=add?{L:1,m:350}:{L:1,m:300};
  const q=add
-  ?"第一壺有1公升280毫升的果汁，第二壺有1公升880毫升的果汁，兩壺合起來共有多少？"
-  :"水桶原本有3公升200毫升的水，倒出1公升500毫升後，還剩下多少？";
+  ?"第一壺有1公升280毫升的果汁，第二壺有1公升350毫升的果汁，兩壺合起來共有多少？"
+  :"水桶原本有3公升800毫升的水，倒出1公升300毫升後，還剩下多少？";
  const expectedOp=add?"+":"−";
- const answer=add?{L:3,m:160}:{L:1,m:700};
+ const answer=add?{L:2,m:630}:{L:2,m:500};
  const rowInputs=(rowName,prefix)=>`
   <div class="v-row v-entry">
    <div class="unit-label row-name">${rowName}</div>
-   <div class="op-cell">${prefix==="second"?`<div class="op-picker" role="group" aria-label="選擇運算符號"><button type="button" class="op-choice" data-op="+">＋</button><button type="button" class="op-choice" data-op="−">−</button></div>`:""}</div>
-   <input class="digit blank" maxlength="1" inputmode="numeric" data-row="${prefix}" data-pos="L" aria-label="${rowName}公升">
+   <div class="op-cell">${prefix==="second"?`<span class="chosen-op" id="chosenVerticalOp">—</span>`:""}</div>
+   <input class="digit blank liter-col" maxlength="1" inputmode="numeric" data-row="${prefix}" data-pos="L" aria-label="${rowName}公升">
    <input class="digit blank" maxlength="1" inputmode="numeric" data-row="${prefix}" data-pos="H" aria-label="${rowName}毫升百位">
    <input class="digit blank" maxlength="1" inputmode="numeric" data-row="${prefix}" data-pos="T" aria-label="${rowName}毫升十位">
    <input class="digit blank" maxlength="1" inputmode="numeric" data-row="${prefix}" data-pos="O" aria-label="${rowName}毫升個位">
   </div>`;
  const body=`
-  <p class="sub">請從故事中找出兩個容量，自己填入直式；再選擇「＋」或「－」，最後填寫答案。所有數字格都由你完成。</p>
+  <div class="operation-choice-panel">
+   <strong>這題應該用哪個符號？</strong>
+   <div class="operation-choice-buttons">
+    <button type="button" class="op-choice" data-op="+">＋ 加法</button>
+    <button type="button" class="op-choice" data-op="−">－ 減法</button>
+   </div>
+  </div>
+  <p class="sub">先判斷加法或減法，再把題目中的數字填入直式。</p>
   <div class="vertical-wrap"><div class="vertical vertical-self">
-   <div class="v-head v-head-self"><span></span><span>符號</span><span>公升</span><span class="ml">毫升（mL）</span></div>
+   <div class="v-head v-head-self"><span>項目</span><span>符號</span><span class="liter-head">公升（L）</span><span class="ml">毫升（mL）</span></div>
    <div class="v-head v-head-units"><span></span><span></span><span></span><span>百位</span><span>十位</span><span>個位</span></div>
    ${rowInputs("第一個數","first")}
    ${rowInputs("第二個數","second")}
    <div class="v-rule-self"></div>
    <div class="v-row v-entry">
     <div class="unit-label row-name">答案</div><div class="op-cell"></div>
-    <input class="digit blank" maxlength="1" inputmode="numeric" data-row="answer" data-pos="L" aria-label="答案公升">
+    <input class="digit blank liter-col" maxlength="1" inputmode="numeric" data-row="answer" data-pos="L" aria-label="答案公升">
     <input class="digit blank" maxlength="1" inputmode="numeric" data-row="answer" data-pos="H" aria-label="答案毫升百位">
     <input class="digit blank" maxlength="1" inputmode="numeric" data-row="answer" data-pos="T" aria-label="答案毫升十位">
     <input class="digit blank" maxlength="1" inputmode="numeric" data-row="answer" data-pos="O" aria-label="答案毫升個位">
@@ -495,13 +557,14 @@ function renderVertical(){
    <div class="v-caption">每一格都要自己填寫；毫升固定百位、十位、個位，不足三位時百位可填 0。</div>
   </div></div>
   <div id="feedback" class="feedback"></div>
-  <div class="btn-row"><button class="btn" id="checkVertical">確認答案</button><button class="btn secondary" id="carryHint">計算提示</button><button class="btn secondary" id="nextBtn">換一題</button></div>`;
+  <div class="btn-row"><button class="btn" id="checkVertical">確認答案</button><button class="btn secondary" id="carryHint">提示</button><button class="btn secondary" id="nextBtn">換一題</button></div>`;
  $("#main").innerHTML=shell("直式計算","容量直式計算",q,body);
- const opButtons=[...document.querySelectorAll(".op-choice")];
+ const opButtons=[...document.querySelectorAll("[data-op]")];
  let chosenOp="";
  opButtons.forEach(btn=>btn.addEventListener("click",()=>{
   chosenOp=btn.dataset.op;
   opButtons.forEach(x=>x.classList.toggle("selected",x===btn));
+  $("#chosenVerticalOp").textContent=chosenOp==="+"?"＋":"－";
  }));
  const inputs=[...document.querySelectorAll(".digit.blank")];
  inputs.forEach((el,i)=>{
@@ -524,7 +587,7 @@ function renderVertical(){
  $("#checkVertical").onclick=()=>{
   if(state.answered)return;
   const first=readRow("first"),second=readRow("second"),ans=readRow("answer");
-  if(!chosenOp){feedback("先選擇你認為正確的運算符號：＋ 或 −。","info");return}
+  if(!chosenOp){feedback("先選擇你認為正確的符號：＋ 或 −。","info");return}
   const rows=[first,second,ans];
   if(rows.some(r=>Object.values(r).every(x=>x===""))){feedback("每一列至少填一個數字，其他空格可以留白喔！","info");return}
   const fillZero=r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[k,v===""?"0":v]));
@@ -542,9 +605,9 @@ function renderVertical(){
   if(ok){win();return}
   if(!firstOK||!secondOK)feedback("先回到故事中找數字，確認第一個數和第二個數的公升、毫升有沒有放對位置。","try");
   else if(!opOK)feedback("再想想故事的意思：兩壺合起來，還是倒出後剩下？應該選哪個符號？","try");
-  else if(!answerOK)feedback(add?"列式正確！再檢查毫升相加是否滿1000，需要進位成1公升。":"列式正確！毫升不夠減時，記得向公升借1000毫升。","try");
+  else if(!answerOK)feedback("列式正確！再分別檢查公升和毫升的計算。","try");
  };
- $("#carryHint").onclick=()=>feedback(add?"兩壺合起來是把容量合併；先選運算符號，再把280毫升和880毫升相加，滿1000毫升要換成1公升。":"倒出後要找剩下的容量；先想應該用哪個符號。200毫升不夠減500毫升時，可以向公升借1000毫升。","info");
+ $("#carryHint").onclick=()=>feedback(add?"兩壺合起來要用加法。先把公升和公升相加，再把毫升和毫升相加。這題的毫升不需要進位。":"倒出後要找剩下的容量，要用減法。公升和公升相減，毫升和毫升相減。這題的毫升不需要借位。","info");
  $("#nextBtn").onclick=()=>{state.index++;render()};
 }
 function renderParent(){const total=state.logs.length,correct=state.logs.filter(x=>x.correct).length,rate=total?Math.round(correct/total*100):0;const counts={};state.logs.forEach(x=>{counts[x.kind]??={n:0,c:0};counts[x.kind].n++;if(x.correct)counts[x.kind].c++});const rows=Object.entries(counts).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${Math.round(v.c/v.n*100)}%</td></tr>`).join("");const logs=[...state.logs].reverse().slice(0,20).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.kind)}</td><td>${esc(x.question)}</td><td>${x.correct?"答對":"需訂正"}</td></tr>`).join("");$("#main").innerHTML=`<section class="card"><div class="question-tag">家長專區</div><h2>學習紀錄</h2><div class="stat-grid"><div class="stat"><strong>${total}</strong><span>作答次數</span></div><div class="stat"><strong>${rate}%</strong><span>正確率</span></div><div class="stat"><strong>${state.stars} ⭐</strong><span>累積星星</span></div></div><h3 style="margin-top:22px">各題型表現</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>題型</th><th>作答</th><th>正確率</th></tr></thead><tbody>${rows||"<tr><td colspan='3'>目前尚無紀錄</td></tr>"}</tbody></table></div><h3 style="margin-top:22px">最近作答紀錄</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>時間</th><th>題型</th><th>題目</th><th>結果</th></tr></thead><tbody>${logs||"<tr><td colspan='4'>目前尚無紀錄</td></tr>"}</tbody></table></div><div class="btn-row"><button class="btn" id="exportBtn">匯出紀錄 JSON</button><button class="btn secondary" id="resetBtn">清除本機紀錄</button></div><p class="small-note">紀錄保存在目前瀏覽器的本機儲存空間。清除紀錄後無法復原，匯出前請先下載備份。</p></section>`;$("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({stars:state.stars,xp:state.xp,logs:state.logs},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="space-math-capacity-records.json";a.click();URL.revokeObjectURL(a.href)};$("#resetBtn").onclick=()=>{if(confirm("確定清除所有本機學習紀錄嗎？此操作無法復原。")){state.logs=[];state.stars=0;state.xp=0;save();renderParent()}}}
