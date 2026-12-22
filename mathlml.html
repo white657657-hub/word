@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b3d">
+<title>太空數學冒險｜容量補給站 V36</title>
+<style>
+:root{
+  --navy:#101b3d;--navy2:#192952;--panel:#ffffff;--ink:#17213d;--muted:#64708a;
+  --blue:#3478e5;--cyan:#4ec9df;--purple:#8b70e8;--green:#2aaf83;--orange:#f29b45;
+  --pink:#f17ca7;--line:#dce4f1;--soft:#f3f6fc;--shadow:0 12px 34px rgba(18,35,76,.12);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:ui-rounded,"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);
+ background:radial-gradient(circle at 15% 10%,#31477d 0,transparent 28%),radial-gradient(circle at 90% 20%,#253d70 0,transparent 24%),linear-gradient(145deg,#0c1634,#17284e 55%,#101b3d);min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{max-width:1100px;margin:auto;padding:18px 18px 42px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;color:white;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:clamp(20px,3vw,28px)}
+.logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#67d9ef,#4a82ec);font-size:27px;box-shadow:0 6px 18px #0004}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ghost{background:#ffffff18;border:1px solid #ffffff40;color:#fff;border-radius:13px;padding:10px 14px;font-weight:800}
+.hero{background:linear-gradient(110deg,#ffffff 0%,#f4f8ff 100%);border-radius:28px;padding:clamp(18px,3vw,30px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;right:7%;top:8%;font-size:78px;color:#dbe9ff;transform:rotate(15deg);pointer-events:none}
+.hero-row{display:flex;justify-content:space-between;gap:18px;align-items:center;position:relative;z-index:1}
+.kicker{color:#4b76bd;font-weight:900;letter-spacing:.08em;font-size:14px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:7px 0 10px}
+.hero p{font-size:19px;line-height:1.65;color:#53617b;margin:0;max-width:650px}
+.mascot{font-size:clamp(65px,10vw,100px);filter:drop-shadow(0 8px 7px #22365b25)}
+.progress-wrap{margin-top:22px}
+.progress-meta{display:flex;justify-content:space-between;font-weight:800;font-size:15px;margin-bottom:8px}
+.progress{height:11px;border-radius:20px;background:#e6edf8;overflow:hidden}
+.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#39bde0,#477ce8);border-radius:20px;transition:width .3s}
+.tabs{display:flex;gap:8px;overflow:auto;padding:16px 2px 4px;scrollbar-width:thin}
+.tab{border:1px solid #ffffff40;background:#ffffff12;color:#e9f0ff;padding:11px 16px;border-radius:14px;white-space:nowrap;font-weight:800;font-size:15px}
+.tab.active{background:white;color:#234477;border-color:white}
+main{margin-top:12px}
+.card{background:var(--panel);border-radius:var(--radius);padding:clamp(17px,3vw,28px);box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{font-size:clamp(23px,3vw,30px);margin:0 0 12px}
+.card h3{font-size:21px;margin:0 0 10px}
+.sub{color:var(--muted);font-size:16px;line-height:1.6}
+.question-tag{display:inline-flex;align-items:center;gap:7px;background:#eaf3ff;color:#2c66bd;padding:7px 12px;border-radius:99px;font-weight:900;font-size:14px;margin-bottom:12px}
+.story{font-size:clamp(20px,2.6vw,24px);line-height:1.75;font-weight:650;margin:12px 0 20px}
+.answer-row{display:flex;align-items:center;gap:12px;max-width:560px}
+.answer-input{width:100%;min-width:0;border:2px solid #cbd7ea;border-radius:15px;padding:13px 16px;font-size:28px;font-weight:850;text-align:center;outline:none;background:#fff;color:#15254a}
+.answer-input:focus,.digit:focus{border-color:var(--blue);box-shadow:0 0 0 4px #3478e51b}
+.unit{font-size:21px;font-weight:900;white-space:nowrap}
+.btn{border:0;border-radius:15px;padding:14px 22px;font-size:19px;font-weight:900;background:var(--blue);color:#fff;box-shadow:0 5px 0 #245ab0;transition:.15s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #245ab0}
+.btn.secondary{background:#eaf1fc;color:#285a9e;box-shadow:0 4px 0 #d0def2}
+.btn.green{background:var(--green);box-shadow:0 5px 0 #168260}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.feedback{margin-top:16px;padding:15px 17px;border-radius:16px;font-size:18px;font-weight:800;line-height:1.6;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#e8f8f1;color:#137451}
+.feedback.try{background:#fff5e8;color:#925411}
+.feedback.info{background:#edf4ff;color:#285a9e}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{border:2px solid var(--line);border-radius:18px;padding:16px;background:#fff}
+.tile strong{font-size:21px}
+.choice{border:2px solid #d6e0ef;border-radius:15px;background:#fff;padding:15px 18px;font-size:20px;font-weight:850;color:#26395e;text-align:left}
+.choice:hover{border-color:#6d9eea;background:#f4f8ff}
+.choice.selected{border-color:var(--blue);background:#edf4ff}
+.choice.correct{border-color:var(--green);background:#e8f8f1}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.order-list{display:grid;gap:9px;max-width:600px}
+.order-item{display:flex;align-items:center;gap:12px;border:2px solid var(--line);padding:12px 14px;border-radius:14px;background:#fff}
+.order-item button{border:0;border-radius:10px;background:#edf3fc;padding:8px 12px;font-weight:900;color:#315c9a}
+.order-item b{font-size:21px;flex:1}
+.vertical-wrap{overflow-x:auto;padding-bottom:6px}
+.vertical{width:min(100%,590px);margin:8px auto 0;border:2px solid #e2e9f4;border-radius:18px;padding:16px;background:#fbfcff}
+.v-head,.v-row{display:grid;grid-template-columns: minmax(76px,1fr) repeat(3,minmax(48px,1fr));gap:7px;align-items:center}
+.v-head{margin-bottom:8px;text-align:center;color:#50617f;font-size:16px;font-weight:900}
+.v-head .ml{grid-column:2/5}
+.v-row{margin:8px 0}
+.v-row .unit-label{font-size:16px;font-weight:900;text-align:center;color:#566783}
+.digit{width:100%;min-width:0;height:58px;border:2px solid #d4deed;border-radius:12px;text-align:center;font-size:28px;font-weight:900;color:#1b2b4e;background:#fff;outline:none}
+.digit.given{background:#f0f4fb;border-color:#e0e7f2}
+.digit.blank{border-color:#82a8e8;background:#fff}
+.v-rule{height:3px;background:#273c61;margin:8px 0 8px 25%}
+.operator{position:absolute;margin-left:-23px;font-size:25px;font-weight:900}
+.v-answer{position:relative}
+.v-caption{text-align:center;font-size:14px;color:#65738b;margin-top:12px}
+.carry{font-size:14px;color:#d56b28;font-weight:900;text-align:center;min-height:20px}
+.measuring-area{display:flex;justify-content:center;align-items:end;gap:24px;flex-wrap:wrap;padding:10px 0}
+.jug{width:min(100%,220px);height:280px}
+.jug svg{width:100%;height:100%;overflow:visible}
+.jug-label{text-align:center;font-weight:900;font-size:17px;margin-top:3px}
+.confetti-layer{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden;display:none}
+.confetti-layer.show{display:block}
+.confetti{position:absolute;top:-20px;width:10px;height:16px;animation:fall 1.7s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(780deg);opacity:.15}}
+.win-modal{position:fixed;inset:0;display:none;place-items:center;background:#09142c99;z-index:60;padding:18px}
+.win-modal.show{display:grid}
+.win-box{background:white;border-radius:26px;padding:28px;text-align:center;max-width:440px;width:100%;box-shadow:0 20px 60px #0005;animation:pop .28s ease-out}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.win-emoji{font-size:65px}
+.win-box h2{font-size:29px;margin:8px 0}
+.win-praise{font-size:22px;font-weight:900;line-height:1.5;color:#236eaa;margin:12px 0}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#f1f5fc;border-radius:16px;padding:14px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#285da5}
+.stat span{font-size:14px;color:#61708b}
+.small-note{font-size:14px;color:#77839a;line-height:1.6}
+.hidden{display:none!important}
+footer{color:#d7e2f8;text-align:center;font-size:13px;padding:18px}
+
+.vertical-self{width:min(100%,760px)}
+.v-head-self,.v-head-units,.v-entry{display:grid;grid-template-columns:minmax(82px,1.1fr) minmax(70px,.8fr) repeat(4,minmax(48px,1fr));gap:7px;align-items:center}
+.v-head-self{text-align:center;font-weight:900;color:#50617f;font-size:15px}
+.v-head-self .ml{grid-column:4/7}
+.v-head-units{text-align:center;color:#64728b;font-size:14px;font-weight:850;margin:5px 0 10px}
+.v-entry{margin:10px 0}
+.v-entry .row-name{font-size:15px}
+.op-cell{display:flex;justify-content:center;align-items:center;min-width:0}
+.op-picker{display:flex;gap:4px}
+.op-choice{border:2px solid #d4deed;background:#fff;color:#344866;border-radius:10px;width:38px;height:48px;font-size:24px;font-weight:900}
+.op-choice.selected{background:#eaf2ff;border-color:#3478e5;color:#245fb7;box-shadow:0 0 0 3px #3478e51b}
+.v-rule-self{height:3px;background:#273c61;margin:12px 0 12px 31%}
+
+.story-number{display:inline-block;vertical-align:baseline;border:2px solid #78a9ef;border-radius:9px;background:#edf5ff;color:#205eb4;font-weight:900;font-size:.94em;line-height:1.35;padding:1px 8px;margin:0 2px;cursor:pointer;box-shadow:0 2px 0 #d6e6fc}
+.story-number.number-b{border-color:#e9a34b;background:#fff5e8;color:#a95b13;box-shadow:0 2px 0 #f7dfbd}
+.story-number.selected{outline:3px solid #3478e533;transform:translateY(-1px)}
+.app-math-panel{max-width:760px;margin:14px auto 0;padding:16px;border:2px solid #e0e7f1;border-radius:18px;background:#fbfcff}
+.app-place-head,.app-place-row{display:grid;grid-template-columns:minmax(90px,1.1fr) 58px repeat(4,minmax(46px,1fr));gap:7px;align-items:center}
+.app-place-head{text-align:center;font-weight:900;color:#53627d;font-size:15px}
+.app-place-head .ml-head{grid-column:4/7}
+.app-place-sub{font-size:13px;color:#71809a;margin:5px 0 10px}
+.app-place-row{margin:10px 0}
+.row-label{font-size:14px;font-weight:900;color:#53627d;text-align:center}
+.app-target{grid-column:3/7;min-height:58px;border:2px dashed #9baec8;border-radius:12px;background:#fff;color:#8491a6;font-size:15px;font-weight:800;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:4px;padding:5px}
+.app-target.filled{border-style:solid;border-color:#58ae91;background:#edfaf4;color:#176f53}
+.placed-quantity{display:flex;flex-direction:column;align-items:center;gap:1px}
+.placed-quantity b{font-size:23px}
+.placed-quantity small{font-size:11px}
+.op-toggle{width:48px;height:52px;border:0;border-radius:12px;background:#2563eb;color:white;font-size:29px;font-weight:900;box-shadow:0 4px 0 #1d4ed8}
+.op-toggle.minus{background:#dc2626;box-shadow:0 4px 0 #b91c1c}
+.app-underline{height:3px;background:#334155;margin:12px 0 12px 31%}
+.answer-place-inputs{grid-column:3/7;display:grid;grid-template-columns:repeat(4,minmax(46px,1fr));gap:7px}
+.answer-place-inputs .digit{height:58px}
+
+
+.carry-row{margin:0 0 6px!important}
+.carry-row .carry-digit{height:38px;min-height:38px;border:1.5px dashed #aab6c8;background:#fff;color:#e18b20;font-size:20px;font-weight:900}
+.op-switch{border:0;background:#2868df;color:#fff;border-radius:12px;width:44px;height:48px;font-size:27px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #194ca8}
+.op-switch:active{transform:translateY(2px);box-shadow:0 1px 0 #194ca8}
+\n/* Capacity story: students enter every digit; no tap-to-place chips */
+.app-entry-head,.app-entry-sub,.app-entry-row{display:grid;grid-template-columns:minmax(86px,1fr) 54px repeat(4,minmax(45px,1fr));gap:7px;align-items:center}
+.app-entry-head{text-align:center;font-weight:900;color:#53627d;font-size:15px}
+.app-entry-head .ml-head{grid-column:4/7}
+.app-entry-sub{text-align:center;color:#71809a;font-size:13px;font-weight:850;margin:5px 0 10px}
+.app-entry-row{margin:10px 0}
+.app-entry-label{text-align:center;font-weight:900;color:#53627d;font-size:15px}
+.op-placeholder{display:block}
+.app-entry-row .op-toggle{grid-column:2;justify-self:center}
+.app-entry-rule{height:3px;background:#334155;margin:12px 0 12px 29%}
+.multi-jugs{align-items:flex-end;gap:18px}
+.jug-card{width:min(28%,210px);min-width:145px;text-align:center}
+.jug-card .jug{height:250px}
+.jug-mixed-answer{display:flex;gap:14px;flex-wrap:wrap;max-width:580px}
+.jug-mixed-answer label{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:900}
+.jug-mixed-answer .answer-input{max-width:180px}
+
+.app-single-answer{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px auto;max-width:520px}
+.app-single-answer label{font-weight:900;font-size:18px;color:#40516e}
+.app-single-answer .answer-input{max-width:300px}
+.op-picker{display:flex;justify-content:center;gap:5px}
+.op-choice{width:34px;height:44px;border:2px solid #cbd5e1;border-radius:9px;background:#fff;color:#40516e;font-size:23px;font-weight:900}
+.op-choice.selected{background:#eaf2ff;border-color:#3478e5;color:#245fb7;box-shadow:0 0 0 3px #3478e51b}
+@media(max-width:650px){.app-single-answer{gap:8px}.app-single-answer label{font-size:15px}.app-single-answer .answer-input{max-width:170px}}
+
+@media(max-width:650px){
+ .app-entry-head,.app-entry-sub,.app-entry-row{grid-template-columns:minmax(60px,.9fr) 38px repeat(4,minmax(34px,1fr));gap:4px}
+ .app-entry-label{font-size:12px}.app-entry-head{font-size:12px}.app-entry-sub{font-size:11px}
+ .app-entry-row .digit{height:48px;font-size:22px}
+ .app-entry-row .op-toggle{width:34px;height:43px;font-size:22px}
+ .jug-card{min-width:115px;width:44%}.jug-card .jug{height:210px}
+ .jug-mixed-answer label{font-size:17px}.jug-mixed-answer .answer-input{max-width:130px}
+}
+
+@media(max-width:650px){
+ .app-math-panel{padding:10px 7px}
+ .app-place-head,.app-place-row{grid-template-columns:minmax(62px,.95fr) 42px repeat(4,minmax(34px,1fr));gap:4px}
+ .app-place-head{font-size:13px}.app-place-sub{font-size:11px}
+ .row-label{font-size:12px}.op-toggle{width:38px;height:48px;font-size:25px}
+ .app-target{min-height:54px;font-size:12px;padding:3px}
+ .placed-quantity b{font-size:19px}.placed-quantity small{font-size:10px}
+ .answer-place-inputs{gap:4px}.answer-place-inputs .digit{height:52px;font-size:23px}
+ }
+
+@media(max-width:650px){
+ .v-head-self,.v-head-units,.v-entry{grid-template-columns:minmax(66px,.95fr) minmax(58px,.75fr) repeat(4,minmax(38px,1fr));gap:4px}
+ .op-choice{width:29px;height:46px;font-size:20px}
+ .v-entry .row-name{font-size:13px}
+ .v-head-self{font-size:13px}.v-head-units{font-size:12px}
+ .v-rule-self{margin-left:30%}
+}
+@media(max-width:650px){
+ .app{padding:12px 11px 30px}.topbar{align-items:flex-start}.brand{font-size:19px}.logo{width:42px;height:42px}
+ .hero-row{align-items:flex-start}.mascot{font-size:62px}.hero p{font-size:17px}
+ .grid-2{grid-template-columns:1fr}.choice-grid{grid-template-columns:1fr}
+ .answer-row{align-items:stretch}.unit{align-self:center}
+ .card{border-radius:19px}.v-head,.v-row{grid-template-columns:minmax(68px,.9fr) repeat(3,minmax(43px,1fr));gap:5px}
+ .digit{height:54px;font-size:25px}.v-head{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.op-choice{min-width:40px;min-height:46px;touch-action:manipulation}
+.op-choice:focus-visible,.digit:focus-visible,.answer-input:focus-visible{outline:3px solid #f0b84b;outline-offset:2px}
+button{touch-action:manipulation}
+
+
+
+/* Unified capacity worksheet visual language */
+.app-entry-head,.v-head-self{
+ background:#183B68;
+ color:#fff !important;
+ border-radius:10px 10px 0 0;
+ padding:11px 8px;
+ min-height:46px;
+}
+.app-entry-head .ml-head,.v-head-self .ml{color:#fff}
+.app-entry-sub,.v-head-units{
+ background:#EAF0F7;
+ color:#344A67;
+ padding:7px 6px;
+ border-radius:0 0 8px 8px;
+}
+.app-entry-row > .liter-col,.v-entry > .liter-col{
+ border-right:2px dashed #AEB8C5;
+ border-radius:10px 0 0 10px;
+ padding-right:10px;
+}
+.app-entry-head .liter-head,.v-head-self .liter-head{
+ border-right:2px dashed #B8C2CE;
+}
+.operation-choice-panel{
+ max-width:760px;margin:14px auto 10px;padding:14px 16px;
+ background:#F2F6FB;border:1px solid #D5DFEB;border-radius:14px;
+ display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.operation-choice-panel strong{font-size:18px;color:#243B5B}
+.operation-choice-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.operation-choice-buttons .op-choice{width:auto;min-width:112px;padding:6px 14px}
+.chosen-op{font-size:26px;font-weight:900;color:#245FB7;display:inline-block;min-width:34px;text-align:center}
+.app-single-answer{justify-content:center}
+.app-single-answer span{font-weight:900}
+.app-single-answer b{font-size:20px;white-space:nowrap}
+.jug-mixed-answer label{flex-direction:row;gap:8px}
+.jug-mixed-answer .answer-input{max-width:150px}
+@media(max-width:650px){
+ .operation-choice-panel{align-items:flex-start}
+ .operation-choice-panel strong{width:100%}
+ .operation-choice-buttons{width:100%}
+ .operation-choice-buttons .op-choice{flex:1;min-width:0}
+ .app-entry-head,.v-head-self{font-size:12px;padding:8px 3px}
+ .app-entry-sub,.v-head-units{font-size:11px}
+}
+
+
+/* Consistent child-friendly capacity layout */
+.app-entry-head{
+ background:#183F68;color:#fff;border-radius:10px 10px 0 0;
+ padding:12px 8px;font-size:16px;min-height:48px;
+}
+.app-entry-head .liter-head,.app-entry-head .ml-head{color:#fff}
+.app-entry-head .liter-head{grid-column:3}
+.app-entry-head .ml-head{grid-column:4/7}
+.app-entry-sub{background:#EAF0F7;border-radius:0 0 9px 9px;padding:8px 4px;color:#40516B}
+.app-entry-head,.app-entry-sub,.app-entry-row{grid-template-columns:minmax(90px,1fr) 48px minmax(72px,1fr) repeat(3,minmax(58px,1fr))}
+.app-entry-head span:nth-child(2){grid-column:2}
+.app-entry-head span:nth-child(3){grid-column:3}
+.app-entry-head .ml-head{grid-column:4/7}
+.app-entry-sub span:nth-child(3){border-right:2px dashed #AAB4C2;height:100%}
+.app-entry-row .liter-col{border-right:2px dashed #AAB4C2}
+.operation-choice-panel.priority-choice{
+ order:-1;position:relative;background:#EAF2FF;border:2px solid #8DB4E8;
+ padding:18px 20px;margin:8px auto 18px;box-shadow:0 3px 0 #D5E5FA;
+}
+.operation-choice-panel.priority-choice strong{font-size:21px;color:#173F68}
+.operation-choice-panel.priority-choice .op-choice{min-width:128px;min-height:54px;font-size:21px}
+.story-after-choice{font-size:20px;line-height:1.65;margin:12px 0 16px}
+.app-entry-rule{border-top:2px solid #39485C;margin:12px 0}
+.final-answer-line{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:18px auto 8px;font-size:19px;font-weight:900}
+.final-answer-line .answer-input{width:min(260px,35vw);min-height:56px;text-align:center}
+.final-answer-line label{display:flex;align-items:center;gap:8px}
+.convert-inline-question{font-size:27px;font-weight:900;line-height:1.8;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:28px auto;max-width:760px}
+.inline-answer{width:190px;min-height:58px;text-align:center}
+.measuring-scroll{width:100%;overflow-x:auto;padding:8px 4px 16px}
+.measuring-area.multi-jugs{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-end;gap:12px;width:max-content;min-width:100%;padding:8px 4px}
+.measuring-area.multi-jugs .jug-card{flex:0 0 150px;width:150px;min-width:150px}
+.measuring-area.multi-jugs .jug-card .jug{width:150px;height:220px}
+.measuring-area.multi-jugs .jug-card .jug-label{font-size:15px}
+.app-single-answer{display:flex;align-items:center;justify-content:center;gap:12px}
+@media(max-width:650px){
+ .app-entry-head,.app-entry-sub,.app-entry-row{grid-template-columns:72px 32px 58px repeat(3,minmax(48px,1fr));gap:4px}
+ .app-entry-head{font-size:12px;padding:8px 3px}
+ .app-entry-sub{font-size:11px}
+ .digit{min-width:0}
+ .operation-choice-panel.priority-choice{display:flex;flex-direction:column;align-items:stretch}
+ .operation-choice-panel.priority-choice .operation-choice-buttons{display:grid;grid-template-columns:1fr 1fr}
+ .story-after-choice{font-size:18px}
+ .convert-inline-question{font-size:21px;gap:6px}
+ .inline-answer{width:105px;min-height:52px}
+ .final-answer-line .answer-input{width:110px}
+}
+
+
+.story-before-choice{margin-bottom:22px}
+.priority-choice{margin:18px 0 22px}
+#appMathPanel[hidden]{display:none!important}
+#appMathPanel{animation:panelReveal .28s ease-out}
+@keyframes panelReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+
+#verticalPanel[hidden]{display:none!important}
+#verticalPanel{animation:panelReveal .28s ease-out}
+
+/* V9 story teaching flow */
+.step-card{border:2px solid #dce7f5;border-radius:20px;padding:clamp(16px,3vw,24px);margin:18px 0;background:linear-gradient(145deg,#fff,#f8fbff)}
+.step-card[hidden]{display:none!important}
+.step-heading{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.step-number{display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#45c6df,#3478e5);color:white;font-size:25px;font-weight:950;box-shadow:0 4px 0 #255db5}
+.step-heading small{font-size:13px;color:#6b7c97;font-weight:850}
+.step-heading h3{font-size:24px;margin:2px 0;color:#173f68}
+.step-instruction{font-size:19px;line-height:1.65;font-weight:800;color:#304665}
+.story-prompt{padding:18px 20px;border-radius:16px;background:#edf5ff;border:2px solid #d6e7fb}
+.read-check{padding:14px 16px;border-radius:14px;background:#fff8e5;color:#78551b;font-weight:800;font-size:17px}
+.flow-progress{display:flex;justify-content:space-between;gap:7px;margin:18px 0 22px}
+.flow-progress span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#e8edf5;color:#687891;font-weight:900;border:2px solid #d7e0ed}
+.flow-progress span.active{background:#3478e5;color:white;border-color:#3478e5;box-shadow:0 0 0 4px #3478e522}
+.flow-progress span.done{background:#e4f7ee;color:#18835f;border-color:#8bd4b5}
+.step-choice-grid{max-width:650px}
+.step-choice-grid .choice{min-height:66px;text-align:center}
+.step-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.step-actions .btn{min-height:58px}
+.step-feedback{display:none;margin-top:14px;padding:13px 16px;border-radius:14px;font-size:17px;line-height:1.55;font-weight:850}
+.step-feedback.show{display:block}
+.step-feedback.good{background:#e8f8f1;color:#137451}
+.step-feedback.try{background:#fff5e8;color:#925411}
+.hint-text{margin-top:12px;padding:14px 16px;border-radius:14px;background:#fff8df;border-left:5px solid #efbd4d;color:#6e511b;font-weight:750;line-height:1.65;font-size:16px}
+.story-flow-card .app-math-panel{max-width:100%;margin:12px 0}
+.story-flow-card .app-entry-row .digit{height:62px}
+.story-flow-card .final-answer-line .answer-input{min-height:64px}
+.diagnostic-summary{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;background:#eef5ff;border-radius:14px;color:#294d7d;font-weight:850}
+.diagnostic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.diagnostic-row{padding:14px;border:1px solid #dce5f1;border-radius:14px;background:#fbfcff}
+.diagnostic-row>div:first-child{display:flex;justify-content:space-between;gap:8px;font-weight:850}
+.diagnostic-row>div:first-child span{color:#315f9d}
+.diagnostic-track{height:10px;border-radius:20px;background:#e7edf5;margin:10px 0 6px;overflow:hidden}
+.diagnostic-track i{display:block;height:100%;background:linear-gradient(90deg,#48c4d8,#3978e5);border-radius:20px}
+.diagnostic-row p{margin:4px 0 0;color:#65738b;font-size:14px}
+.hint-summary{padding:13px 15px;background:#fff8e5;border-radius:12px;line-height:1.8;color:#6e511b;font-weight:750}
+@media(max-width:900px){
+ .btn{min-height:72px;padding:15px 20px}
+ .digit{height:72px!important;font-size:30px}
+ .answer-input{min-height:72px;font-size:30px}
+ .choice{min-height:72px}
+}
+@media(max-width:650px){
+ .step-heading h3{font-size:21px}
+ .step-instruction{font-size:17px}
+ .flow-progress span{width:34px;height:34px}
+ .diagnostic-grid{grid-template-columns:1fr}
+ .story-flow-card .app-entry-head,.story-flow-card .app-entry-sub,.story-flow-card .app-entry-row{grid-template-columns:72px 32px 58px repeat(3,minmax(43px,1fr));gap:4px}
+ .story-flow-card .app-entry-row .digit{height:58px!important;font-size:24px}
+ .step-actions .btn{width:100%}
+}
+
+
+/* V10：題目固定顯示、教師式引導、減少不必要選擇 */
+.story-fixed-panel{border:2px solid #cfe0f7;border-radius:20px;padding:20px 22px;background:linear-gradient(135deg,#f5f9ff,#fff);margin:12px 0 16px;}
+.story-fixed-title,.guide-title{font-size:22px;font-weight:950;color:#173f68;margin-bottom:10px}
+.story-fixed-panel h2{font-size:25px;margin:0 0 8px}
+.story-fixed-panel .story{margin:8px 0 10px;white-space:normal}
+.story-read-note{font-size:15px;color:#65738b;font-weight:750}
+.teacher-guide-panel,.story-work-panel,.story-answer-panel{border:2px solid #dce7f5;border-radius:18px;padding:18px 20px;margin:14px 0;background:#fff}
+.teacher-guide-panel{background:#fff9e9;border-color:#f2dfaa}
+.teacher-guide-panel p{font-size:19px;line-height:1.65;font-weight:800;margin:7px 0;color:#34445f}
+.teacher-guide-panel .guide-operation{color:#1c5b9f}
+.story-work-panel{background:#f8fbff}
+.story-answer-panel{background:#f6fcf9;border-color:#cdebdc}
+.story-flow-card .story-hint{min-height:52px;margin-top:8px}
+.story-flow-card .digit{height:72px!important;font-size:30px}
+.story-flow-card .answer-input{min-height:72px!important;font-size:30px}
+.story-flow-card .btn{min-height:60px}
+.story-flow-card .final-answer-line{gap:12px}
+.story-flow-card .app-math-panel{overflow-x:auto}
+.story-flow-card .app-entry-head,.story-flow-card .app-entry-sub,.story-flow-card .app-entry-row{min-width:510px}
+@media(max-width:650px){
+ .story-fixed-panel,.teacher-guide-panel,.story-work-panel,.story-answer-panel{padding:14px 12px}
+ .story-fixed-panel h2{font-size:22px}
+ .story-fixed-panel .story{font-size:19px;line-height:1.7}
+ .teacher-guide-panel p{font-size:17px}
+ .story-flow-card .digit{height:64px!important;font-size:26px}
+ .story-flow-card .answer-input{min-height:64px!important;font-size:27px}
+ .story-flow-card .app-entry-head,.story-flow-card .app-entry-sub,.story-flow-card .app-entry-row{min-width:490px}
+ .story-flow-card .btn{min-height:60px;width:100%}
+}
+
+
+/* V13 tablet-first practice layout */
+.hero{display:none!important}
+.story-flow-card{padding:clamp(12px,2vw,22px)}
+.story-fixed-panel{margin:0 0 12px;padding:14px 16px;background:#fff;border:2px solid #dbe5f3}
+.story-fixed-title{display:none}
+.story-fixed-panel h2{display:none}
+.story-fixed-panel .story{margin:0;font-size:clamp(20px,2.8vw,27px);line-height:1.55}
+.story-work-panel{margin:0;padding:14px 12px;background:#f8fbff}
+.story-work-panel .guide-title,.story-work-panel .step-instruction,.story-work-panel .small-note,.story-answer-panel .guide-title,.story-answer-panel .step-instruction{display:none}
+.story-hint,.hint-text,.teacher-guide-panel,.story-read-note{display:none!important}
+.app-math-panel{max-width:760px;margin:0 auto;padding:12px;border:1px solid #dce6f3;border-radius:18px;background:#fff}
+.app-entry-head,.app-entry-sub,.app-entry-row{grid-template-columns:minmax(72px,1fr) 48px repeat(4,minmax(48px,1fr));gap:7px}
+.app-entry-row .digit{height:clamp(52px,8vw,68px);font-size:clamp(24px,4vw,32px)}
+.carry-row .carry-digit{height:42px}
+.app-entry-label{font-size:14px}
+.liter-head{color:#e58a20}.ml-head{color:#2878d8}
+.app-entry-head .liter-head{border:2px solid #f0b15f;border-radius:9px;padding:5px;color:#d77b12}
+.app-entry-head .ml-head{border:2px solid #7eafe9;border-radius:9px;padding:5px;color:#236bc3}
+.story-number{border-color:#e9a34b;background:#fff5e8;color:#a95b13}
+.story-number.number-b{border-color:#78a9ef;background:#edf5ff;color:#205eb4}
+.story-number .unit-l{color:#d77b12;border:1px solid #e9a34b;border-radius:6px;padding:0 4px;background:#fff5e8}
+.story-number .unit-ml{color:#236bc3;border:1px solid #78a9ef;border-radius:6px;padding:0 4px;background:#edf5ff}
+.compare-equation{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,20px);flex-wrap:wrap;font-size:clamp(22px,4vw,34px);font-weight:900;padding:24px 8px}
+.compare-side{border:2px solid #d9e4f3;border-radius:14px;padding:14px 16px;background:#fff;min-width:110px;text-align:center}
+.compare-toggle{width:66px;height:62px;border:0;border-radius:12px;background:#2864dc;color:#fff;font-size:34px;font-weight:950;box-shadow:0 3px 0 #1748a8}
+.compare-toggle:active{transform:scale(.96)}
+.story-answer-panel{margin-top:12px;padding:12px;border:0;background:transparent}
+@media(max-width:650px){.app{padding:8px 8px 22px}.topbar{margin-bottom:8px}.tabs{padding:8px 0 2px}.app-math-panel{padding:8px 5px}.app-entry-head,.app-entry-sub,.app-entry-row{grid-template-columns:minmax(54px,.9fr) 34px repeat(4,minmax(35px,1fr));gap:4px}.app-entry-label{font-size:11px}.app-entry-head{font-size:11px}.app-entry-sub{font-size:10px}.app-entry-row .digit{height:54px;font-size:24px}.compare-side{min-width:100px;padding:12px 8px}}
+
+/* Inline operation switch beside the vertical sign */
+.op-switch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:54px;min-height:54px;border:0;border-radius:10px;background:#2864dc;color:#fff;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #1748a8;padding:3px 2px}
+.op-switch span{font-size:27px;line-height:1}
+.op-switch small{font-size:9px;white-space:nowrap;font-weight:700}
+.op-switch:active{transform:translateY(2px);box-shadow:0 1px 0 #1748a8}
+@media(max-width:650px){.op-switch{width:34px;min-height:48px;border-radius:8px}.op-switch span{font-size:23px}.op-switch small{font-size:7px}}
+
+.compare-instruction{font-size:16px;line-height:1.5;text-align:center;color:#405575;font-weight:800;margin:8px auto 4px}
+.compare-instruction strong{display:inline-block;color:#205eb4;font-size:19px;margin:0 4px}
+.compare-instruction.subtle{font-size:13px;font-weight:700;color:#71809a;margin:0 auto 10px}
+
+/* V36：容量直式欄位標題，依使用者參考圖調整 */
+.app-entry-head{
+ background:#1c4269;color:#fff;border-radius:9px 9px 0 0;
+ min-height:52px;padding:10px 6px;margin:0;
+}
+.app-entry-head .liter-head{
+ color:#f3a43b;border-right:2px dashed #d2dbe7;
+}
+.app-entry-head .ml-head{color:#fff}
+.app-entry-sub{
+ background:#eaf0f8;margin:0 0 10px;padding:9px 6px;
+ color:#42536d;border-radius:0 0 8px 8px;
+ min-height:40px;
+}
+.app-entry-sub span:nth-child(4),
+.app-entry-sub span:nth-child(5),
+.app-entry-sub span:nth-child(6){font-weight:900}
+
+/* V36：表頭、位值列、輸入列使用完全相同的六欄網格 */
+.story-flow-card .app-entry-head,
+.story-flow-card .app-entry-sub,
+.story-flow-card .app-entry-row{
+ display:grid;
+ grid-template-columns:minmax(90px,1fr) 48px minmax(72px,1fr) repeat(3,minmax(58px,1fr));
+ column-gap:7px;
+ align-items:center;
+ width:100%;
+}
+.story-flow-card .app-entry-head > span:nth-child(1),
+.story-flow-card .app-entry-sub > span:nth-child(1){grid-column:1}
+.story-flow-card .app-entry-head > span:nth-child(2),
+.story-flow-card .app-entry-sub > span:nth-child(2){grid-column:2}
+.story-flow-card .app-entry-head > .liter-head,
+.story-flow-card .app-entry-sub > span:nth-child(3){grid-column:3}
+.story-flow-card .app-entry-head > .ml-head{grid-column:4 / 7}
+.story-flow-card .app-entry-sub > span:nth-child(4){grid-column:4}
+.story-flow-card .app-entry-sub > span:nth-child(5){grid-column:5}
+.story-flow-card .app-entry-sub > span:nth-child(6){grid-column:6}
+.story-flow-card .app-entry-head > span,
+.story-flow-card .app-entry-sub > span{min-width:0;text-align:center}
+@media(max-width:650px){
+ .story-flow-card .app-entry-head,
+ .story-flow-card .app-entry-sub,
+ .story-flow-card .app-entry-row{
+  grid-template-columns:72px 32px 58px repeat(3,minmax(48px,1fr));
+  column-gap:4px;
+ }
+}
+
+
+/* V36：比較符號操作提示，直接置於符號下方 */
+.compare-symbol-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:66px}
+.compare-tap-hint{font-size:12px;line-height:1.2;font-weight:900;color:#d93636;white-space:nowrap}
+.compare-toggle{display:block;flex:0 0 auto}
+
+/* V36：加減與大小比較切換控制採一致的藍色按鈕、紅色提示 */
+.op-switch{width:66px;min-height:62px;border:0;border-radius:12px;background:#2864dc;color:#fff;
+ box-shadow:0 3px 0 #1748a8;padding:5px 3px;gap:2px}
+.op-switch span{font-size:30px;line-height:1;color:#fff}
+.op-switch small{font-size:12px;line-height:1.2;color:#d93636;font-weight:900;white-space:nowrap}
+.op-switch:active{transform:translateY(2px);box-shadow:0 1px 0 #1748a8}
+.compare-toggle{width:66px;height:62px;border:0;border-radius:12px;background:#2864dc;color:#fff;
+ box-shadow:0 3px 0 #1748a8}
+.compare-tap-hint{font-size:12px;line-height:1.2;font-weight:900;color:#d93636;white-space:nowrap}
+@media(max-width:650px){
+ .op-switch{width:58px;min-height:58px}
+ .op-switch span{font-size:27px}
+ .op-switch small,.compare-tap-hint{font-size:11px}
+ .compare-toggle{width:58px;height:58px}
+}
+
+
+/* V36：兩種切換提示統一放在按鈕外、正下方 */
+.op-control-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.op-switch{width:66px;height:62px;min-height:62px;padding:0;display:flex;align-items:center;justify-content:center;
+ border:0;border-radius:12px;background:#2864dc;color:#fff;font-size:34px;font-weight:950;
+ box-shadow:0 3px 0 #1748a8}
+.op-switch span{font-size:inherit;line-height:1;color:#fff}
+.op-tap-hint,.compare-tap-hint{display:block;font-size:12px;line-height:1.2;font-weight:900;color:#d93636;white-space:nowrap}
+.op-switch:active,.compare-toggle:active{transform:translateY(2px);box-shadow:0 1px 0 #1748a8}
+.compare-symbol-wrap{gap:3px}
+.compare-toggle{width:66px;height:62px;border:0;border-radius:12px;background:#2864dc;color:#fff;
+ font-size:34px;font-weight:950;box-shadow:0 3px 0 #1748a8}
+@media(max-width:650px){
+ .op-switch,.compare-toggle{width:58px;height:58px;min-height:58px;font-size:30px}
+ .op-tap-hint,.compare-tap-hint{font-size:11px}
+}
+
+
+/* V36：加減符號欄獨立保留足夠寬度，按鈕不壓到第一個數字欄 */
+.story-flow-card .app-entry-head,
+.story-flow-card .app-entry-sub,
+.story-flow-card .app-entry-row{
+ grid-template-columns:minmax(90px,1fr) 76px minmax(72px,1fr) repeat(3,minmax(58px,1fr));
+ column-gap:7px;
+}
+.story-flow-card .op-placeholder{display:flex;justify-content:center;align-items:center;min-width:0}
+.story-flow-card .op-control-wrap{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.story-flow-card .op-switch{width:64px;height:54px;min-height:54px;flex:0 0 auto;border-radius:11px;font-size:30px}
+.story-flow-card .op-tap-hint{font-size:11px;line-height:1.1;margin:0;color:#d93636}
+@media(max-width:650px){
+ .story-flow-card .app-entry-head,
+ .story-flow-card .app-entry-sub,
+ .story-flow-card .app-entry-row{
+  grid-template-columns:72px 66px 58px repeat(3,minmax(43px,1fr));
+  column-gap:4px;
+ }
+ .story-flow-card .op-switch{width:58px;height:50px;min-height:50px}
+ .story-flow-card .op-tap-hint{font-size:10px}
+}
+
+
+.compare-side .compare-l{color:#d77b12}
+.compare-side .compare-ml{color:#236bc3}
+
+
+/* V36：直式操作欄重新平衡，避免按鈕擠壓輸入格 */
+.story-flow-card .app-entry-head,
+.story-flow-card .app-entry-sub,
+.story-flow-card .app-entry-row{
+ display:grid;
+ grid-template-columns:minmax(78px,1fr) 68px minmax(64px,.9fr) repeat(3,minmax(52px,1fr));
+ column-gap:6px;
+ align-items:center;
+ width:100%;
+}
+.story-flow-card .op-placeholder{
+ min-width:0;display:flex;align-items:center;justify-content:center;
+}
+.story-flow-card .op-control-wrap{
+ width:100%;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:2px;
+}
+.story-flow-card .op-switch{
+ width:52px;height:50px;min-height:50px;flex:0 0 auto;
+ display:flex;align-items:center;justify-content:center;
+ border:0;border-radius:11px;background:#2864dc;color:#fff;
+ font-size:30px;font-weight:950;line-height:1;
+ box-shadow:0 3px 0 #1748a8;padding:0;
+}
+.story-flow-card .op-tap-hint{
+ display:block;margin:0;color:#d93636;font-size:10px;
+ font-weight:900;line-height:1.1;white-space:nowrap;
+}
+.story-flow-card .app-entry-row .digit{min-width:0}
+.compare-equation{
+ display:grid;grid-template-columns:minmax(0,1fr) 66px minmax(0,1fr);
+ align-items:center;justify-items:stretch;gap:12px;
+ padding:18px 6px;font-size:clamp(21px,3vw,30px);
+}
+.compare-side{
+ min-width:0;width:100%;box-sizing:border-box;
+ padding:14px 8px;overflow-wrap:anywhere;
+}
+.compare-symbol-wrap{
+ min-width:0;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:3px;
+}
+.compare-toggle{
+ width:58px;height:54px;display:flex;align-items:center;justify-content:center;
+ border:0;border-radius:11px;background:#2864dc;color:#fff;
+ font-size:31px;font-weight:950;box-shadow:0 3px 0 #1748a8;
+}
+.compare-tap-hint{font-size:10px;line-height:1.1;color:#d93636;font-weight:900;white-space:nowrap}
+.compare-side .compare-l{color:#d77b12}
+.compare-side .compare-ml{color:#236bc3}
+@media(max-width:650px){
+ .story-flow-card .app-entry-head,
+ .story-flow-card .app-entry-sub,
+ .story-flow-card .app-entry-row{
+  grid-template-columns:64px 58px 52px repeat(3,minmax(42px,1fr));
+  column-gap:4px;
+ }
+ .story-flow-card .op-switch{width:48px;height:48px;min-height:48px;font-size:28px}
+ .story-flow-card .op-tap-hint{font-size:9px}
+ .compare-equation{grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);gap:6px;padding:14px 2px}
+ .compare-side{padding:12px 5px;font-size:clamp(16px,3.4vw,22px);border-radius:11px}
+ .compare-toggle{width:50px;height:48px;font-size:28px}
+ .compare-tap-hint{font-size:9px}
+}
+
+
+/* V36：單位顏色延伸到直式輸入框；結果列從個位開始輸入 */
+.story-flow-card .app-entry-row input[data-pos="L"]{
+ border-color:#E9A34B;background:#FFFAF3;
+}
+.story-flow-card .app-entry-row input[data-pos="H"],
+.story-flow-card .app-entry-row input[data-pos="T"],
+.story-flow-card .app-entry-row input[data-pos="O"]{
+ border-color:#82A8E8;background:#F7FAFF;
+}
+.story-flow-card .app-entry-row input[data-pos="L"]:focus{
+ border-color:#D77B12;box-shadow:0 0 0 3px rgba(215,123,18,.16);
+}
+.story-flow-card .app-entry-row input[data-pos="H"]:focus,
+.story-flow-card .app-entry-row input[data-pos="T"]:focus,
+.story-flow-card .app-entry-row input[data-pos="O"]:focus{
+ border-color:#236BC3;box-shadow:0 0 0 3px rgba(35,107,195,.15);
+}
+
+
+/* V36：練習範圍設定，讓家長可依目前課程切換題庫 */
+.practice-filter{display:flex;align-items:center;justify-content:flex-start;gap:10px;
+ flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;background:#f3f6fb;
+ border:1px solid #dce5f1;border-radius:12px}
+.practice-filter label{font-size:14px;font-weight:900;color:#354966}
+.practice-select{min-height:40px;max-width:100%;padding:7px 32px 7px 11px;
+ border:2px solid #9db5d5;border-radius:9px;background:#fff;color:#233650;
+ font-size:15px;font-weight:800}
+.practice-select:focus{outline:3px solid rgba(40,100,220,.16);border-color:#2864dc}
+.practice-count{font-size:12px;font-weight:800;color:#687b95;margin-left:auto}
+@media(max-width:650px){.practice-filter{gap:7px;padding:8px}.practice-filter label{font-size:13px}.practice-select{flex:1;min-width:0;font-size:14px}.practice-count{margin-left:0}}
+
+
+/* V36：進退位開關併入頂部工具列，節省 iPad 練習空間 */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap}
+.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.regroup-control{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.regroup-label{font-size:14px;font-weight:900;color:#30445f}
+.regroup-switch{width:66px;height:32px;position:relative;display:flex;align-items:center;
+ justify-content:flex-end;padding:0 7px 0 27px;border:0;border-radius:999px;
+ background:#aeb9c8;color:#fff;font-size:12px;font-weight:900;cursor:pointer;
+ transition:background .16s ease;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+.regroup-switch .switch-knob{position:absolute;left:3px;top:3px;width:26px;height:26px;
+ border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .16s ease}
+.regroup-switch.is-on{background:#2864dc;justify-content:flex-start;padding:0 7px 0 34px}
+.regroup-switch.is-on .switch-knob{transform:translateX(34px)}
+.regroup-switch:focus-visible{outline:3px solid rgba(40,100,220,.25);outline-offset:2px}
+@media(max-width:650px){
+ .topbar{gap:6px;padding:8px 10px}
+ .brand{gap:5px;font-size:14px;white-space:nowrap}
+ .brand .logo{font-size:20px}
+ .top-actions{gap:6px}
+ .regroup-control{gap:4px}
+ .regroup-label{font-size:12px}
+ .regroup-switch{width:56px;height:29px;font-size:11px}
+ .regroup-switch .switch-knob{width:23px;height:23px;top:3px;left:3px}
+ .regroup-switch.is-on .switch-knob{transform:translateX(27px)}
+ .top-actions .ghost{padding:6px 7px;font-size:11px;white-space:nowrap}
+}
+
+
+/* V36：左側可收合單元導覽，減少平板操作與垂直捲動 */
+.workspace-layout{display:flex;align-items:stretch;gap:14px;min-height:calc(100vh - 110px)}
+.side-nav{width:214px;flex:0 0 214px;align-self:stretch;background:linear-gradient(180deg,#14284d,#1b3765);
+ border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:10px 9px;color:#eef4ff;
+ display:flex;flex-direction:column;gap:12px;transition:width .18s ease,flex-basis .18s ease}
+.side-collapse{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:8px 12px;
+ border:1px solid #ffffff25;border-radius:12px;background:#ffffff12;color:#fff;font-weight:850;text-align:left}
+.collapse-glyph{font-size:21px;line-height:1;min-width:22px;text-align:center}
+.side-nav-items{display:flex;flex-direction:column;gap:7px}
+.side-item{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:9px 12px;
+ border:1px solid transparent;border-radius:13px;background:transparent;color:#e8efff;
+ text-align:left;font-size:15px;font-weight:850;white-space:nowrap}
+.side-icon{display:grid;place-items:center;min-width:24px;height:24px;font-size:22px;line-height:1;color:#d8e7ff}
+.side-item.active{background:#fff;color:#244878;border-color:#fff;box-shadow:0 3px 10px #071b3d35}
+.side-item.active .side-icon{color:#2864dc}
+.side-item:focus-visible,.side-collapse:focus-visible{outline:3px solid #8fc8ff;outline-offset:2px}
+.workspace-main{min-width:0;flex:1;display:flex;flex-direction:column}
+.workspace-main #main{margin-top:0;flex:1;min-width:0}
+.workspace-main footer{padding:10px 4px 0}
+.sidebar-collapsed .side-nav{width:66px;flex-basis:66px;padding:10px 7px}
+.sidebar-collapsed .side-collapse{justify-content:center;padding:8px 4px}
+.sidebar-collapsed .collapse-text,.sidebar-collapsed .side-label{display:none}
+.sidebar-collapsed .side-item{justify-content:center;padding:9px 4px}
+.sidebar-collapsed .side-icon{font-size:23px}
+.hero{padding:14px 20px;border-radius:18px;margin-bottom:10px}
+.hero-row{align-items:center}
+.hero .kicker{font-size:11px;margin-bottom:3px}
+.hero h1{font-size:clamp(22px,2.5vw,30px);margin:0 0 3px}
+.hero p{font-size:13px;line-height:1.35;margin:0}
+.hero .mascot{font-size:34px}
+.hero .progress-wrap{margin-top:8px}
+.hero .progress-meta{font-size:12px}
+.hero .progress{height:7px}
+.topbar{margin-bottom:10px}
+@media(max-width:800px){
+ .app{padding:10px 10px 18px}
+ .workspace-layout{gap:8px;min-height:calc(100vh - 82px)}
+ .side-nav{width:164px;flex-basis:164px;padding:8px 6px;border-radius:14px}
+ .side-item{min-height:48px;font-size:13px;padding:8px}
+ .side-collapse{min-height:42px;font-size:12px}
+ .sidebar-collapsed .side-nav{width:54px;flex-basis:54px}
+ .hero{padding:10px 14px}
+}
+@media(max-width:560px){
+ .side-nav{width:54px;flex-basis:54px;padding:7px 5px}
+ .side-nav .collapse-text,.side-nav .side-label{display:none}
+ .side-collapse,.side-item{justify-content:center;padding:8px 3px}
+ .side-item{min-height:46px}
+ .workspace-layout{gap:6px}
+ .hero .mascot,.hero p,.hero .kicker{display:none}
+ .hero h1{font-size:21px}
+ .hero .progress-wrap{margin-top:5px}
+}
+
+
+/* V36：修正頂部「進退位」標籤對比與開關文字重疊 */
+.regroup-control{
+ display:flex;align-items:center;gap:8px;white-space:nowrap;
+ padding:5px 9px;border:1px solid rgba(255,255,255,.2);
+ border-radius:12px;background:rgba(255,255,255,.08);
+}
+.regroup-label{
+ display:inline-block!important;color:#FFFFFF!important;
+ font-size:15px!important;font-weight:900;letter-spacing:.04em;
+ text-shadow:0 1px 3px rgba(0,0,0,.35);
+}
+.regroup-switch{
+ width:48px;height:28px;min-width:48px;flex:0 0 48px;
+ position:relative;display:block;padding:0;border:0;border-radius:999px;
+ background:#8492a8;box-shadow:inset 0 1px 3px rgba(0,0,0,.22);
+}
+.regroup-switch .switch-knob{
+ position:absolute;left:3px;top:3px;width:22px;height:22px;
+ border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);
+ transform:none!important;transition:left .16s ease;
+}
+.regroup-switch.is-on{background:#2864dc}
+.regroup-switch.is-on .switch-knob{left:23px}
+.regroup-status{
+ min-width:28px;color:#FFFFFF;font-size:12px;font-weight:850;
+ text-shadow:0 1px 2px rgba(0,0,0,.3)
+}
+@media(max-width:650px){
+ .regroup-control{gap:5px;padding:4px 6px}
+ .regroup-label{font-size:13px!important}
+ .regroup-switch{width:44px;height:26px;min-width:44px;flex-basis:44px}
+ .regroup-switch .switch-knob{width:20px;height:20px;top:3px;left:3px}
+ .regroup-switch.is-on .switch-knob{left:21px}
+ .regroup-status{font-size:11px;min-width:25px}
+}
+
+
+/* V36：更直覺的側欄收合控制，並降低計算格的視覺重量 */
+.side-collapse{
+ min-height:44px;justify-content:flex-start;padding:8px 12px;
+ background:#ffffff18;border:1px solid #ffffff45;
+ color:#fff;font-size:14px;font-weight:900;
+}
+.collapse-glyph{
+ display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;
+ border-radius:8px;background:#ffffff20;color:#fff;
+ font-size:24px;font-weight:900;line-height:1;
+}
+.sidebar-collapsed .side-collapse{justify-content:center;padding:7px 4px}
+.sidebar-collapsed .collapse-glyph{font-size:22px}
+.side-collapse:hover{background:#ffffff28}
+.side-collapse:active{transform:scale(.98)}
+/* 計算欄位保留足夠觸控尺寸，但不再佔滿畫面 */
+.story-flow-card .app-entry-row .digit{
+ height:56px!important;min-height:56px;
+ font-size:25px!important;border-radius:12px;
+ border-width:2px;
+}
+.story-flow-card .carry-row .carry-digit{
+ height:38px!important;min-height:38px;font-size:19px!important;
+}
+.story-flow-card .app-entry-head{min-height:42px;padding-top:7px;padding-bottom:7px}
+.story-flow-card .app-entry-sub{min-height:34px;padding-top:5px;padding-bottom:5px}
+.story-flow-card .app-entry-row{margin:5px 0;gap:6px}
+.story-flow-card .app-math-panel{padding:10px}
+.story-flow-card .app-entry-label{font-size:13px}
+.story-flow-card .op-switch{width:48px;height:46px;min-height:46px;font-size:27px}
+.story-flow-card .op-tap-hint{font-size:10px}
+@media(max-width:800px){
+ .side-collapse{min-height:46px}
+ .story-flow-card .app-entry-row .digit{height:54px!important;min-height:54px;font-size:24px!important}
+ .story-flow-card .app-math-panel{padding:8px}
+}
+@media(max-width:560px){
+ .side-nav{width:58px;flex-basis:58px}
+ .sidebar-collapsed .side-nav{width:48px;flex-basis:48px}
+ .side-collapse{min-height:44px}
+ .story-flow-card .app-entry-row .digit{height:50px!important;min-height:50px;font-size:22px!important}
+ .story-flow-card .app-entry-row{gap:4px}
+}
+
+
+/* V36：目前單元標題併入品牌列，節省垂直版面 */
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-name{white-space:nowrap}
+.mode-title{
+ display:inline-flex;align-items:center;min-width:0;
+ margin-left:4px;padding:5px 10px;border-left:1px solid rgba(255,255,255,.35);
+ color:#d9e8ff;font-size:15px;font-weight:850;white-space:nowrap;
+}
+.mode-title::before{content:"／";color:#8eb7ee;margin-right:6px}
+@media(max-width:650px){
+ .brand{gap:6px}
+ .brand-name{font-size:15px}
+ .mode-title{font-size:12px;padding:4px 6px;margin-left:0}
+ .mode-title::before{margin-right:3px}
+ .topbar{min-height:54px}
+}
+@media(max-width:430px){
+ .brand .logo{display:none}
+ .brand-name{font-size:13px}
+ .mode-title{font-size:11px;padding:3px 4px}
+}
+
+
+/* V36：iPad 直向單頁練習版，減少垂直捲動 */
+@media (orientation: portrait), (max-width: 820px) {
+  html, body { height: 100dvh; overflow: hidden; }
+  .app { height: 100dvh; display: flex; flex-direction: column; padding: 8px 10px 10px; gap: 6px; }
+  .workspace-layout { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+  .side-nav { width: 100%; flex: 0 0 auto; flex-direction: row; overflow-x: auto; padding: 4px 6px; border-radius: 12px; }
+  .side-collapse, .collapse-text { display: none; }
+  .side-nav-items { flex-direction: row; gap: 6px; }
+  .side-item { min-height: 36px; padding: 6px 10px; font-size: 13px; }
+  .workspace-main { flex: 1; min-height: 0; display: flex; }
+  #main, .story-flow-card { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 10px; gap: 8px; }
+  .story-fixed-panel { padding: 8px 10px; margin: 0; }
+  .story-fixed-panel .story { font-size: clamp(16px, 2.3vw, 20px); line-height: 1.35; }
+  .story-work-panel, .story-answer-panel { padding: 6px; margin: 0; }
+  .app-math-panel { overflow: visible; padding: 8px 6px; }
+  .story-flow-card .app-entry-head,
+  .story-flow-card .app-entry-sub,
+  .story-flow-card .app-entry-row {
+    min-width: 0;
+    grid-template-columns: 46px 44px minmax(44px, 1fr) repeat(3, minmax(40px, 1fr));
+    column-gap: 4px;
+  }
+  .story-flow-card .app-entry-row .digit { height: 46px !important; min-height: 46px; font-size: 21px !important; }
+  .story-flow-card .carry-row .carry-digit { height: 30px !important; min-height: 30px; font-size: 15px !important; }
+  .story-flow-card .op-switch { width: 42px; height: 40px; min-height: 40px; font-size: 22px; }
+  .final-answer-line { margin: 4px 0; gap: 8px; font-size: 16px; }
+  .story-flow-card .answer-input { min-height: 44px !important; height: 44px; font-size: 20px !important; width: 110px; }
+  .btn-row { margin-top: 6px; gap: 8px; }
+  .story-flow-card .btn { min-height: 44px; padding: 8px 14px; font-size: 16px; flex: 1; }
+  footer { display: none; }
+}
+
+
+/* V36：iPad 直向優先版，確保直式欄位不觸發橫向捲動 */
+@media (orientation: portrait) and (max-width: 1024px), (max-width: 768px) {
+  html, body { width:100%; height:100dvh; overflow:hidden; }
+  .app { width:100%; max-width:none; height:100dvh; min-height:0; overflow:hidden;
+    display:flex; flex-direction:column; padding:6px 8px; gap:5px; }
+  .topbar { flex:0 0 auto; min-height:42px; margin:0; align-items:center; gap:5px; }
+  .brand { min-width:0; flex:1 1 auto; gap:5px; overflow:hidden; }
+  .brand-name { font-size:clamp(13px,2.2vw,17px); overflow:hidden; text-overflow:ellipsis; }
+  .brand .logo { width:32px; height:32px; flex:0 0 32px; border-radius:10px; font-size:19px; }
+  .mode-title { font-size:12px; padding:3px 5px; overflow:hidden; text-overflow:ellipsis; }
+  .top-actions { flex:0 0 auto; gap:4px; }
+  .top-actions .ghost { padding:5px 7px; font-size:11px; white-space:nowrap; }
+  .regroup-control { gap:4px; padding:3px 5px; }
+  .regroup-label { font-size:11px!important; }
+  .regroup-switch { width:42px; min-width:42px; flex-basis:42px; height:25px; }
+  .regroup-switch .switch-knob { width:19px; height:19px; top:3px; left:3px; }
+  .regroup-switch.is-on .switch-knob { left:20px; }
+  .regroup-status { font-size:10px; min-width:0; }
+  .workspace-layout { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; gap:5px; }
+  /* 直向改成上方精簡單元膠囊列，計算時不占左側寬度 */
+  .side-nav { order:0; width:100%; min-width:0; flex:0 0 auto; height:38px;
+    flex-direction:row; overflow-x:auto; overflow-y:hidden; padding:3px 4px;
+    border-radius:10px; gap:4px; scrollbar-width:none; }
+  .side-nav::-webkit-scrollbar { display:none; }
+  .side-collapse, .collapse-text { display:none!important; }
+  .side-nav-items { display:flex; flex-direction:row; flex-wrap:nowrap; gap:4px; min-width:max-content; }
+  .side-item { min-height:30px; height:30px; padding:4px 9px; gap:5px;
+    font-size:11px; border-radius:8px; white-space:nowrap; }
+  .side-icon { min-width:16px; width:16px; height:18px; font-size:15px; }
+  .workspace-main { flex:1 1 auto; min-height:0; min-width:0; display:flex; overflow:hidden; }
+  .workspace-main #main { flex:1 1 auto; min-height:0; min-width:0; overflow:hidden; margin:0; }
+  .story-flow-card { flex:1 1 auto; min-height:0; min-width:0; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:flex-start; gap:6px; padding:7px; }
+  .story-fixed-panel { flex:0 0 auto; padding:6px 8px; margin:0; }
+  .story-fixed-panel .story { font-size:clamp(14px,2.1vw,18px); line-height:1.3; }
+  .story-work-panel, .story-answer-panel { flex:0 0 auto; min-width:0; padding:5px; margin:0; }
+  .app-math-panel { flex:0 0 auto; min-width:0; width:100%; max-width:100%;
+    overflow:visible!important; padding:5px 2px; margin:3px 0!important; }
+  /* 移除舊版 490/510px 最小寬度，優先保留 L、百、十、個四個數字欄 */
+  .story-flow-card .app-entry-head,
+  .story-flow-card .app-entry-sub,
+  .story-flow-card .app-entry-row {
+    width:100%; min-width:0!important; max-width:100%;
+    grid-template-columns:minmax(48px,.85fr) 42px minmax(42px,.8fr) repeat(3,minmax(0,1fr));
+    column-gap:3px; box-sizing:border-box;
+  }
+  .story-flow-card .app-entry-head > *,
+  .story-flow-card .app-entry-sub > *,
+  .story-flow-card .app-entry-row > * { min-width:0; }
+  .story-flow-card .app-entry-row { margin:3px 0; gap:3px; }
+  .story-flow-card .app-entry-label { font-size:11px; overflow:hidden; }
+  .story-flow-card .app-entry-row .digit {
+    width:100%; min-width:0; height:42px!important; min-height:42px;
+    padding:0; font-size:20px!important; border-radius:9px;
+  }
+  .story-flow-card .carry-row .carry-digit {
+    width:100%; min-width:0; height:25px!important; min-height:25px;
+    padding:0; font-size:14px!important;
+  }
+  .story-flow-card .op-placeholder { min-width:0; width:100%; }
+  .story-flow-card .op-control-wrap { width:100%; gap:1px; }
+  .story-flow-card .op-switch { width:38px; height:36px; min-height:36px; font-size:21px; }
+  .story-flow-card .op-tap-hint { font-size:9px; }
+  .app-entry-rule { margin-top:6px; margin-bottom:6px; }
+  .final-answer-line { display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin:3px 0; font-size:14px; }
+  .story-flow-card .answer-input, .final-answer-line .answer-input {
+    width:clamp(64px,16vw,100px); min-width:0; height:40px!important; min-height:40px!important;
+    padding:3px 5px; font-size:18px!important;
+  }
+  .btn-row { flex:0 0 auto; display:flex; flex-wrap:nowrap; margin:3px 0 0; gap:6px; }
+  .story-flow-card .btn { min-width:0; min-height:40px; padding:6px 9px; font-size:14px; flex:1 1 0; }
+  .compare-equation {
+    display:grid; grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);
+    align-items:center; gap:4px; width:100%; padding:10px 0;
+    font-size:clamp(14px,2.5vw,19px);
+  }
+  .compare-side { min-width:0; width:100%; padding:8px 4px; font-size:inherit;
+    line-height:1.25; overflow-wrap:anywhere; word-break:normal; }
+  .compare-toggle { width:42px; height:40px; font-size:23px; }
+  .compare-tap-hint { font-size:8px; }
+  .final-answer-line > * { max-width:100%; }
+  footer { display:none!important; }
+}
+
+
+/* V36：進／退位填寫區統一使用中性灰色虛線 */
+.story-flow-card .carry-row .carry-digit,
+.story-flow-card .app-entry-row.carry-row input[data-pos="L"],
+.story-flow-card .app-entry-row.carry-row input[data-pos="H"],
+.story-flow-card .app-entry-row.carry-row input[data-pos="T"],
+.story-flow-card .app-entry-row.carry-row input[data-pos="O"]{
+  border:2px dashed #AEB7C2!important;
+  background:#FFFFFF!important;
+  color:#344054!important;
+  box-shadow:none;
+}
+.story-flow-card .carry-row .carry-digit:focus{
+  border-color:#778596!important;
+  outline:2px solid rgba(119,133,150,.16);
+  outline-offset:1px;
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="topbar">
+  <div class="brand"><div class="logo">🚀</div><span class="brand-name">太空數學冒險</span><span class="mode-title" id="modeTitle">故事應用題</span></div>
+  <div class="top-actions">
+   <div class="regroup-control"><span class="regroup-label">進退位</span><button type="button" class="regroup-switch" id="regroupSwitch" role="switch" aria-checked="true" aria-label="切換進退位練習"><span class="switch-knob"></span></button><span class="regroup-status" id="regroupStatus">只練進退位</span></div>
+   <button class="ghost" id="homeBtn">任務首頁</button><button class="ghost" id="parentBtn">家長紀錄</button>
+  </div>
+ </header>
+ <section class="hero">
+  <div class="hero-row">
+   <div><div class="kicker">SPACE SUPPLY MISSION｜太空補給任務</div><h1>容量補給站</h1><p>讀懂容量、看懂刻度，完成每一項補給挑戰！每一次思考與修正，都是進步。</p></div>
+   <div class="mascot" aria-hidden="true">🧑‍🚀</div>
+  </div>
+  <div class="progress-wrap"><div class="progress-meta"><span id="progressLabel">今日練習進度</span><span id="progressText">0 / 8 題</span></div><div class="progress"><span id="progressBar"></span></div></div>
+ </section>
+ <div class="workspace-layout" id="workspaceLayout">
+  <aside class="side-nav" aria-label="練習單元">
+   <button type="button" class="side-collapse" id="sideCollapse" aria-label="收合或展開單元選單" title="收合／展開選單"><span class="collapse-glyph" aria-hidden="true">‹‹</span><span class="collapse-text">收合單元選單</span></button>
+   <div class="side-nav-items" id="tabs">
+    <button class="side-item active" data-mode="story" title="故事應用題"><span class="side-icon">▤</span><span class="side-label">故事應用題</span></button>
+    <button class="side-item" data-mode="jug" title="量杯讀刻度"><span class="side-icon">◫</span><span class="side-label">量杯讀刻度</span></button>
+    <button class="side-item" data-mode="convert" title="單位換算"><span class="side-icon">⇄</span><span class="side-label">單位換算</span></button>
+    <button class="side-item" data-mode="compare" title="比較排序"><span class="side-icon">⇋</span><span class="side-label">比較排序</span></button>
+    <button class="side-item" data-mode="parent" title="學習紀錄"><span class="side-icon">▥</span><span class="side-label">學習紀錄</span></button>
+   </div>
+  </aside>
+  <div class="workspace-main">
+   <main id="main"></main>
+   <footer>太空補給站・慢慢想、仔細看，每一次修正都是成長。</footer>
+  </div>
+ </div>
+</div>
+<div class="confetti-layer" id="confetti"></div>
+<div class="win-modal" id="winModal" role="dialog" aria-modal="true">
+ <div class="win-box"><div class="win-emoji">🎉⭐🚀</div><h2>太棒了！任務成功！</h2><div class="win-praise" id="winPraise"></div><p>獲得 1 顆星星與成長經驗！</p><button class="btn green" id="continueBtn">下一題</button></div>
+</div>
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const praises = [
+"太厲害了！你完全答對了！","哇！你的數學腦袋好靈活！","答對啦！這題難不倒你！","太棒了！你真的很會思考！","漂亮！又成功完成一項任務！",
+"好聰明！你找到正確的方法了！","耶！這次計算非常準確！","太優秀了！繼續保持！","你真的很有數學家的架勢！","哇！這個答案又快又準！",
+"成功！太空船又獲得一份補給！","你觀察得真仔細！","好棒！你越來越熟練了！","這題有難度，你還是成功了！","太神奇了！你的思考力又升級了！",
+"答對！這顆星星是你努力得來的！","非常棒！你把單位也記得很清楚！","你真的很厲害，值得一個大大的掌聲！","恭喜過關！再接再厲！","超級棒！今天的你又進步了！"
+];
+const storyBank = [
+ {type:"故事應用題",title:"家庭果汁時間",q:"星期日全家一起喝果汁，喝掉了 2 公升，最後還剩下 3 公升。請問這壺果汁原本共有幾毫升？",answer:5000,unit:"毫升",hint:"先想想：原本的容量要把「喝掉的」和「剩下的」合起來。最後別忘了換成毫升。",wrong:{5:"你算出的是幾公升呢？題目問的是幾毫升，再想一想！"}},
+ {type:"故事應用題",title:"野餐飲料準備",q:"媽媽準備了 3 公升的柳橙汁，爸爸又買了 2 公升的蘋果汁。兩種果汁合起來共有幾毫升？",answer:5000,unit:"毫升",hint:"先把兩種果汁的公升數合起來，再換算成毫升。"},
+ {type:"故事應用題",title:"運動會補充飲水",q:"學校準備了 4 公升 500 毫升的飲用水，上午同學喝掉了 1 公升 800 毫升，還剩下多少毫升？",answer:2700,unit:"毫升",hint:"先算剩下的容量。毫升不夠減時，可以向公升借 1000 毫升。"},
+ {type:"故事應用題",title:"飲料店備料",q:"飲料店早上有 5 公升的紅茶，中午又煮了 2 公升。下午賣出 3 公升，請問最後還剩下幾公升？",answer:4,unit:"公升",hint:"先把早上和中午的紅茶合起來，再減掉賣出的容量。"},
+ {type:"故事應用題",title:"蛋糕烘焙",q:"做蛋糕需要 1 公升牛奶。小安已經倒入 650 毫升，還需要倒入多少毫升才足夠？",answer:350,unit:"毫升",hint:"1公升是多少毫升？用需要的總量減掉已經倒入的量。"},
+ {type:"故事應用題",title:"太空船水箱",q:"太空船水箱原本有 3 公升 200 毫升的水，補給人員又加入 900 毫升。現在水箱共有多少毫升？",answer:4100,unit:"毫升",hint:"把公升換成毫升，再加上新加入的水。"}
+];
+
+const capacityAppBank = [
+ {title:"家庭果汁時間",q:"星期日全家準備果汁，原本有 2 公升，後來又倒入 3 公升。現在家裡有多少果汁？",displayA:"2 公升",displayB:"3 公升",a:{L:2,m:0},b:{L:3,m:0},op:"+",answer:{L:5,m:0},unit:"公升、毫升",goal:"now",change:"more",hint:"先看兩個容量的關係，再分別計算公升和毫升。"},
+ {title:"野餐飲料準備",q:"媽媽準備了 3 公升 280 毫升的柳橙汁，爸爸又準備了 1 公升 350 毫升的蘋果汁。現在有多少飲料？",displayA:"3 公升 280 毫升",displayB:"1 公升 350 毫升",a:{L:3,m:280},b:{L:1,m:350},op:"+",answer:{L:4,m:630},unit:"公升、毫升",goal:"now",change:"more",hint:"兩種飲料都加入準備，容量會增加。先分別計算公升和毫升。"},
+ {title:"運動會補充飲水",q:"學校準備了 4 公升 800 毫升的飲用水，上午同學喝掉了 1 公升 300 毫升。現在還有多少飲用水？",displayA:"4 公升 800 毫升",displayB:"1 公升 300 毫升",a:{L:4,m:800},b:{L:1,m:300},op:"−",answer:{L:3,m:500},unit:"公升、毫升",goal:"remaining",change:"less",hint:"喝掉一部分後，要從原有容量中扣除喝掉的容量。"},
+ {title:"蛋糕烘焙",q:"做蛋糕需要 2 公升 900 毫升牛奶，小安已經倒入 650 毫升。還需要倒入多少牛奶才足夠？",displayA:"2 公升 900 毫升",displayB:"650 毫升",a:{L:2,m:900},b:{L:0,m:650},op:"−",answer:{L:2,m:250},unit:"公升、毫升",goal:"need",change:"less",hint:"目標容量扣掉已經倒入的容量，就是還需要補入的量。"},
+ {title:"太空船水箱",q:"太空船水箱原本有 3 公升 600 毫升的水，補給人員又加入 250 毫升。補給後水箱裡有多少水？",displayA:"3 公升 600 毫升",displayB:"250 毫升",a:{L:3,m:600},b:{L:0,m:250},op:"+",answer:{L:3,m:850},unit:"公升、毫升",goal:"now",change:"more",hint:"加入水後容量增加。先算公升，再算毫升。"},
+ {title:"太空站飲水補給（毫升進位）",q:"太空站原本有 2 公升 780 毫升的飲用水，補給船又送來 1 公升 650 毫升。補給後共有多少飲用水？",displayA:"2 公升 780 毫升",displayB:"1 公升 650 毫升",a:{L:2,m:780},b:{L:1,m:650},op:"+",answer:{L:4,m:430},unit:"公升、毫升",goal:"now",change:"more",hint:"先算毫升：780＋650＝1430毫升。1000毫升可以換成1公升，剩下430毫升；再把這1公升加到公升欄。"},
+ {title:"水箱清潔（毫升借位）",q:"大型水箱原本有 4 公升 200 毫升的水，清潔時取出 1 公升 650 毫升。水箱裡還有多少水？",displayA:"4 公升 200 毫升",displayB:"1 公升 650 毫升",a:{L:4,m:200},b:{L:1,m:650},op:"−",answer:{L:2,m:550},unit:"公升、毫升",goal:"remaining",change:"less",hint:"200毫升不夠減650毫升，可以向公升欄借1公升，也就是1000毫升。變成3公升和1200毫升，再計算1200－650。"},
+ {title:"太空站氧氣飲水補給",q:"太空站原有 1 公升 680 毫升的飲用水，補給船送來 2 公升 750 毫升。現在共有多少水？",displayA:"1 公升 680 毫升",displayB:"2 公升 750 毫升",a:{L:1,m:680},b:{L:2,m:750},op:"+",answer:{L:4,m:430},unit:"公升、毫升",goal:"now",change:"more"},
+ {title:"火箭發射前補水",q:"火箭水箱原有 3 公升 450 毫升，又加入 850 毫升。現在共有多少水？",displayA:"3 公升 450 毫升",displayB:"850 毫升",a:{L:3,m:450},b:{L:0,m:850},op:"+",answer:{L:4,m:300},unit:"公升、毫升",goal:"now",change:"more"},
+ {title:"實驗室調配溶液",q:"實驗室先倒入 2 公升 350 毫升，再加入 1 公升 420 毫升。總共有多少溶液？",displayA:"2 公升 350 毫升",displayB:"1 公升 420 毫升",a:{L:2,m:350},b:{L:1,m:420},op:"+",answer:{L:3,m:770},unit:"公升、毫升",goal:"now",change:"more"},
+ {title:"月球基地用水",q:"月球基地原有 5 公升 100 毫升的水，用掉 2 公升 650 毫升。還剩下多少水？",displayA:"5 公升 100 毫升",displayB:"2 公升 650 毫升",a:{L:5,m:100},b:{L:2,m:650},op:"−",answer:{L:2,m:450},unit:"公升、毫升",goal:"remaining",change:"less"},
+ {title:"清洗太空裝備",q:"清洗設備原本有 4 公升 300 毫升的水，使用了 1 公升 750 毫升。還剩下多少水？",displayA:"4 公升 300 毫升",displayB:"1 公升 750 毫升",a:{L:4,m:300},b:{L:1,m:750},op:"−",answer:{L:2,m:550},unit:"公升、毫升",goal:"remaining",change:"less"},
+ {title:"餐廳飲料備料",q:"餐廳早上準備 3 公升 900 毫升紅茶，午餐時賣出 1 公升 250 毫升。還剩下多少紅茶？",displayA:"3 公升 900 毫升",displayB:"1 公升 250 毫升",a:{L:3,m:900},b:{L:1,m:250},op:"−",answer:{L:2,m:650},unit:"公升、毫升",goal:"remaining",change:"less"},
+ {title:"研究艙水量補給",q:"研究艙原有 2 公升 50 毫升的水，又補進 1 公升 980 毫升。現在共有多少水？",displayA:"2 公升 50 毫升",displayB:"1 公升 980 毫升",a:{L:2,m:50},b:{L:1,m:980},op:"+",answer:{L:4,m:30},unit:"公升、毫升",goal:"now",change:"more"},
+ {title:"太空農場灌溉",q:"太空農場有 6 公升 20 毫升的水，灌溉後用了 2 公升 780 毫升。還剩下多少水？",displayA:"6 公升 20 毫升",displayB:"2 公升 780 毫升",a:{L:6,m:20},b:{L:2,m:780},op:"−",answer:{L:3,m:240},unit:"公升、毫升",goal:"remaining",change:"less"},
+ {title:"兩瓶飲料合併",q:"一瓶有 750 毫升，另一瓶有 680 毫升。合起來共有多少容量？",displayA:"750 毫升",displayB:"680 毫升",a:{L:0,m:750},b:{L:0,m:680},op:"+",answer:{L:1,m:430},unit:"公升、毫升",goal:"now",change:"more"},
+ {title:"水壺剩餘容量",q:"水壺原本有 1 公升 500 毫升，倒出 750 毫升後，還剩下多少毫升？",displayA:"1 公升 500 毫升",displayB:"750 毫升",a:{L:1,m:500},b:{L:0,m:750},op:"−",answer:{L:0,m:750},unit:"毫升",goal:"remaining",change:"less"},
+ {title:"登月任務飲水",q:"登月任務準備 2 公升飲用水，途中使用了 850 毫升。還剩下多少容量？",displayA:"2 公升",displayB:"850 毫升",a:{L:2,m:0},b:{L:0,m:850},op:"−",answer:{L:1,m:150},unit:"公升、毫升",goal:"remaining",change:"less"},
+ {title:"太空溫室補水",q:"太空溫室原有 3 公升 250 毫升的水，又加入 900 毫升。現在共有多少水？",displayA:"3 公升 250 毫升",displayB:"900 毫升",a:{L:3,m:250},b:{L:0,m:900},op:"+",answer:{L:4,m:150},unit:"公升、毫升",goal:"now",change:"more"},
+ {title:"飲水站整理",q:"飲水站有 5 公升水，取出 2 公升 750 毫升後，還剩下多少水？",displayA:"5 公升",displayB:"2 公升 750 毫升",a:{L:5,m:0},b:{L:2,m:750},op:"−",answer:{L:2,m:250},unit:"公升、毫升",goal:"remaining",change:"less"},
+ {title:"實驗材料混合",q:"實驗材料有 1 公升 75 毫升，再加入 2 公升 925 毫升。合計多少容量？",displayA:"1 公升 75 毫升",displayB:"2 公升 925 毫升",a:{L:1,m:75},b:{L:2,m:925},op:"+",answer:{L:4,m:0},unit:"公升、毫升",goal:"now",change:"more"},
+ {title:"基地水庫清點",q:"基地水庫原有 7 公升水，使用了 3 公升 850 毫升。還剩下多少水？",displayA:"7 公升",displayB:"3 公升 850 毫升",a:{L:7,m:0},b:{L:3,m:850},op:"−",answer:{L:3,m:150},unit:"公升、毫升",goal:"remaining",change:"less"},
+ {title:"太空船水箱補滿",q:"太空船水箱原有 2 公升 640 毫升，補給人員又加入 2 公升 360 毫升。現在共有多少水？",displayA:"2 公升 640 毫升",displayB:"2 公升 360 毫升",a:{L:2,m:640},b:{L:2,m:360},op:"+",answer:{L:5,m:0},unit:"公升、毫升",goal:"now",change:"more"},
+
+ /* V36：依序安排「無進退位 → 單次進位／退位 → 跨單位混合」 */
+ {title:"果汁分裝",q:"果汁壺有 2 公升 120 毫升，又倒入 1 公升 230 毫升。現在有多少果汁？",displayA:"2 公升 120 毫升",displayB:"1 公升 230 毫升",a:{L:2,m:120},b:{L:1,m:230},op:"+",answer:{L:3,m:350},unit:"公升、毫升",goal:"now",change:"more"},
+ {title:"水壺補水",q:"水壺原有 3 公升 450 毫升，又加入 200 毫升。現在有多少水？",displayA:"3 公升 450 毫升",displayB:"200 毫升",a:{L:3,m:450},b:{L:0,m:200},op:"+",answer:{L:3,m:650},unit:"公升、毫升",goal:"now",change:"more"},
+ {title:"飲料分裝",q:"大瓶有 4 公升 760 毫升，倒出 2 公升 130 毫升後，還剩多少？",displayA:"4 公升 760 毫升",displayB:"2 公升 130 毫升",a:{L:4,m:760},b:{L:2,m:130},op:"−",answer:{L:2,m:630},unit:"公升、毫升",goal:"remaining",change:"less"},
+ {title:"水箱用水",q:"水箱原有 5 公升 680 毫升，用掉 1 公升 240 毫升，還剩多少？",displayA:"5 公升 680 毫升",displayB:"1 公升 240 毫升",a:{L:5,m:680},b:{L:1,m:240},op:"−",answer:{L:4,m:440},unit:"公升、毫升",goal:"remaining",change:"less"},
+ {title:"兩瓶合併",q:"一瓶有 680 毫升，另一瓶有 570 毫升。合起來是多少？",displayA:"680 毫升",displayB:"570 毫升",a:{L:0,m:680},b:{L:0,m:570},op:"+",answer:{L:1,m:250},unit:"公升、毫升",goal:"now",change:"more"},
+ {title:"實驗補水",q:"量杯有 1 公升 850 毫升，再加入 350 毫升。現在有多少？",displayA:"1 公升 850 毫升",displayB:"350 毫升",a:{L:1,m:850},b:{L:0,m:350},op:"+",answer:{L:2,m:200},unit:"公升、毫升",goal:"now",change:"more"},
+ {title:"基地水桶",q:"水桶原有 3 公升 150 毫升，倒出 780 毫升後，還剩多少？",displayA:"3 公升 150 毫升",displayB:"780 毫升",a:{L:3,m:150},b:{L:0,m:780},op:"−",answer:{L:2,m:370},unit:"公升、毫升",goal:"remaining",change:"less"},
+ {title:"飲水機清潔",q:"飲水機有 4 公升 80 毫升，清潔時取出 1 公升 290 毫升，還剩多少？",displayA:"4 公升 80 毫升",displayB:"1 公升 290 毫升",a:{L:4,m:80},b:{L:1,m:290},op:"−",answer:{L:2,m:790},unit:"公升、毫升",goal:"remaining",change:"less"},
+ {title:"太空站補給",q:"太空站有 2 公升 560 毫升，又送來 1 公升 780 毫升。現在共有多少？",displayA:"2 公升 560 毫升",displayB:"1 公升 780 毫升",a:{L:2,m:560},b:{L:1,m:780},op:"+",answer:{L:4,m:340},unit:"公升、毫升",goal:"now",change:"more"},
+ {title:"農場灌溉",q:"農場水槽有 6 公升 120 毫升，灌溉用掉 2 公升 850 毫升，還剩多少？",displayA:"6 公升 120 毫升",displayB:"2 公升 850 毫升",a:{L:6,m:120},b:{L:2,m:850},op:"−",answer:{L:3,m:270},unit:"公升、毫升",goal:"remaining",change:"less"},
+ {title:"飲料調配",q:"先倒入 1 公升 275 毫升，再倒入 2 公升 825 毫升。總共多少？",displayA:"1 公升 275 毫升",displayB:"2 公升 825 毫升",a:{L:1,m:275},b:{L:2,m:825},op:"+",answer:{L:4,m:100},unit:"公升、毫升",goal:"now",change:"more"},
+ {title:"清洗器材",q:"清洗器材原有 5 公升 40 毫升，用掉 2 公升 680 毫升，還剩多少？",displayA:"5 公升 40 毫升",displayB:"2 公升 680 毫升",a:{L:5,m:40},b:{L:2,m:680},op:"−",answer:{L:2,m:360},unit:"公升、毫升",goal:"remaining",change:"less"}
+
+];
+const convertBank = [
+ {q:"3 公升等於幾毫升？",answer:3000,unit:"毫升",hint:"1公升等於1000毫升。"},
+ {q:"2500 毫升等於幾公升幾毫升？",answer:2,extraAnswer:500,unit:"公升",hint:"1000毫升可以換成1公升，剩下的毫升再寫出來。"},
+ {q:"2 公升 80 毫升，一共是多少毫升？",answer:2080,unit:"毫升",hint:"先把2公升換成毫升，再加上80毫升。"},
+ {q:"5000 毫升等於幾公升？",answer:5,unit:"公升",hint:"每1000毫升可以換成1公升。"},
+ {q:"1 公升 350 毫升等於幾毫升？",answer:1350,unit:"毫升",hint:"1公升先換成1000毫升。"}
+];
+const compareBank = [
+ {q:"1 公升 250 毫升 − 500 毫升",left:"1L250mL − 500mL",right:"500mL",relation:">",hint:"先算左邊：1L250mL－500mL＝750mL，再比較750和500。"},
+ {q:"1850 毫升和 1 公升 850 毫升，哪個比較大？",left:"1850mL",right:"1L850mL",relation:"=",hint:"1L850mL換成毫升是1850mL。"},
+ {q:"2 公升 80 毫升和 2080 毫升",left:"2L80mL",right:"2080mL",relation:"=",hint:"2L80mL就是2080mL。"},
+ {q:"1 公升 80 毫升和 980 毫升",left:"1L80mL",right:"980mL",relation:">"},
+ {q:"2 公升 350 毫升和 2350 毫升",left:"2L350mL",right:"2350mL",relation:"="},
+ {q:"1 公升 250 毫升－500毫升和 700 毫升",left:"1L250mL－500mL",right:"700mL",relation:">"},
+ {q:"3 公升和 2850 毫升",left:"3L",right:"2850mL",relation:">"},
+ {q:"1750 毫升和 1 公升 750 毫升",left:"1750mL",right:"1L750mL",relation:"="},
+ {q:"2 公升 40 毫升和 2040 毫升",left:"2L40mL",right:"2040mL",relation:"="},
+ {q:"950 毫升和 1 公升 50 毫升",left:"950mL",right:"1L50mL",relation:"<"},
+ {q:"900 毫升和 1 公升",left:"900mL",right:"1L",relation:"<",hint:"1L等於1000mL。"},
+ {q:"哪一個容量比較大？",opts:["2公升","1800毫升"],answer:"2公升",hint:"先把兩個容量換成相同單位再比較。"},
+ {q:"哪一個容量比較小？",opts:["950毫升","1公升"],answer:"950毫升",hint:"1公升等於1000毫升。"},
+ {q:"由小到大排列：",order:["800毫升","2公升","1500毫升"],answer:["800毫升","1500毫升","2公升"],hint:"先把公升換成毫升，再依照數量排序。"}
+];
+const state = {mode:"story",index:0,correct:0,attempts:0,stars:load("space_stars",0),xp:load("space_xp",0),logs:load("space_logs",[]),storyLog:load("space_story_log_v9",[]),answered:false,bank:[],current:null,appPlaced:[null,null],appChosenOp:"+",appSelected:null};
+let regroupMode=load("capacity_regroup_mode","both");
+function load(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch{return d}}
+function save(){localStorage.setItem("space_stars",JSON.stringify(state.stars));localStorage.setItem("space_xp",JSON.stringify(state.xp));localStorage.setItem("space_logs",JSON.stringify(state.logs.slice(-300)));localStorage.setItem("space_story_log_v9",JSON.stringify(state.storyLog.slice(-300)))}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function setMode(mode){
+ if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null}
+ $("#winModal").classList.remove("show");
+ state.mode=mode;state.index=0;state.answered=false;
+ const modeNames={story:"故事應用題",jug:"量杯讀刻度",convert:"單位換算",compare:"比較排序",parent:"學習紀錄"};
+ $("#modeTitle").textContent=modeNames[mode]||"";
+ document.querySelectorAll(".side-item").forEach(t=>t.classList.toggle("active",t.dataset.mode===mode));
+ render();
+}
+function updateProgress(){
+ const totals={story:getStoryPracticeBank().length,jug:5,convert:convertBank.length,compare:compareBank.length,parent:0};
+ const total=totals[state.mode]??0;
+ $("#progressText").textContent=total?`${Math.min(state.index+1,total)} / ${total} 題`:"學習紀錄";
+ $("#progressBar").style.width=total?`${Math.min((state.index+1)/total*100,100)}%`:"0%";
+}
+function shell(tag,title,story,body){return `<section class="card"><div class="question-tag">✦ ${tag}</div><h2>${title}</h2><div class="story">${story}</div>${body}</section>`}
+function answerField(unit=""){return `<div class="answer-row"><input class="answer-input" id="answerInput" inputmode="numeric" autocomplete="off" aria-label="答案"><span class="unit">${unit}</span></div>`}
+function feedback(msg,kind="info"){const el=$("#feedback");if(el){el.textContent=msg;el.className=`feedback show ${kind}`}}
+function record(correct,answer,question,kind){state.attempts++;if(correct){state.correct++;state.stars++;state.xp+=10}else state.xp+=2;state.logs.push({date:new Date().toLocaleString("zh-TW"),kind,question,answer:String(answer),correct});save();updateProgress()}
+function celebrate(){const layer=$("#confetti");layer.innerHTML="";layer.classList.add("show");const colors=["#f5bd4f","#ed78a6","#52c6df","#8c78e8","#55bd91"];for(let i=0;i<95;i++){const p=document.createElement("i");p.className="confetti";p.style.left=Math.random()*100+"%";p.style.background=colors[i%colors.length];p.style.animationDelay=Math.random()*.45+"s";p.style.setProperty("--drift",(Math.random()*220-110)+"px");p.style.transform=`rotate(${Math.random()*180}deg)`;layer.appendChild(p)}setTimeout(()=>layer.classList.remove("show"),2100)}
+let advanceTimer=null;
+function win(){
+ if(state.answered)return;
+ state.answered=true;
+ celebrate();
+ $("#winPraise").textContent=praises[Math.floor(Math.random()*praises.length)];
+ $("#winModal").classList.add("show");
+ if(advanceTimer)clearTimeout(advanceTimer);
+ advanceTimer=setTimeout(closeWin,2600);
+}
+function closeWin(){
+ if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null}
+ $("#winModal").classList.remove("show");
+ state.index++;state.answered=false;render();
+}
+function checkNumber(expected,question,kind,customWrong={}){if(state.answered)return;const input=$("#answerInput");if(!input)return;const raw=input.value.trim();if(raw===""){feedback("先填入你的答案，再按確認喔！","info");input.focus();return}const val=Number(raw);if(!Number.isFinite(val))return;const ok=val===expected;record(ok,raw,question,kind);if(ok){win()}else{const msg=customWrong[raw]||"再仔細想一想！可以先看看題目問的是公升還是毫升，再試一次。";feedback(msg,"try");input.select();}}
+function saveRegroupMode(){try{localStorage.setItem("capacity_regroup_mode",JSON.stringify(regroupMode))}catch{}}
+function getStoryPracticeBank(){
+ const needsCarry=item=>item.op==="+"&&item.a.m+item.b.m>=1000;
+ const needsBorrow=item=>item.op==="−"&&item.a.m<item.b.m;
+ if(regroupMode==="carry")return capacityAppBank.filter(needsCarry);
+ if(regroupMode==="borrow")return capacityAppBank.filter(needsBorrow);
+ if(regroupMode==="all")return capacityAppBank.filter(item=>!needsCarry(item)&&!needsBorrow(item));
+ return capacityAppBank.filter(item=>needsCarry(item)||needsBorrow(item));
+}
+function renderStory(){
+ const practiceBank=getStoryPracticeBank();
+ const item=practiceBank[state.index%practiceBank.length];state.current=item;
+ const startedAt=Date.now();
+ const flow={placeValueCorrect:null,calcCorrect:null,finalAnswerCorrect:null,hints:{reading:0,calculation:0,answer:0},wrongAttempts:0,logged:false};
+ let selectedOp=item.op;
+ const row=(label,key)=>`<div class="app-entry-row"><span class="app-entry-label">${label}</span><span class="op-placeholder">${key==="second"?`<span class="op-control-wrap"><button type="button" class="op-switch" id="opSwitch" aria-label="切換加減">${selectedOp==="+"?"＋":"－"}</button><small class="op-tap-hint">點我切換</small></span>`:""}</span><input class="digit blank" maxlength="1" inputmode="numeric" pattern="[0-9]*" data-row="${key}" data-pos="L" aria-label="${label} L"><input class="digit blank" maxlength="1" inputmode="numeric" pattern="[0-9]*" data-row="${key}" data-pos="H" aria-label="${label} mL百位"><input class="digit blank" maxlength="1" inputmode="numeric" pattern="[0-9]*" data-row="${key}" data-pos="T" aria-label="${label} mL十位"><input class="digit blank" maxlength="1" inputmode="numeric" pattern="[0-9]*" data-row="${key}" data-pos="O" aria-label="${label} mL個位"></div>`;
+ const fmt=(l,m)=>`${l?`<span class="unit-l">${l}公升</span>`:""}${m?`<span class="unit-ml">${m}毫升</span>`:""}`;
+ const qHtml=esc(item.q).replace(/(\d+) 公升(?: (\d+) 毫升)?/g,(_,l,m)=>fmt(l,m||0)).replace(/(\d+) 毫升/g,(_,m)=>fmt(0,m));
+ const storyPanel=`<section class="story-fixed-panel"><div class="story story-prompt">${qHtml}</div></section>`;
+ const answer=item.unit==="毫升"?`<div class="final-answer-line"><strong>答案</strong><label><input class="answer-input" id="appAnswer" inputmode="numeric" autocomplete="off" aria-label="答案"> mL</label></div>`:`<div class="final-answer-line"><strong>答案</strong><label><input class="answer-input" id="appAnswerL" inputmode="numeric" autocomplete="off" aria-label="答案 L"> L</label><label><input class="answer-input" id="appAnswerMl" inputmode="numeric" autocomplete="off" aria-label="答案 mL"> mL</label></div>`;
+ const mathPanel=`<section class="story-work-panel"><div class="app-math-panel"><div class="app-entry-head"><span>項目</span><span>符號</span><span class="liter-head">公升（L）</span><span class="ml-head">毫升（mL）</span></div><div class="app-entry-sub"><span></span><span></span><span></span><span>百位</span><span>十位</span><span>個位</span></div><div class="app-entry-row carry-row"><span class="app-entry-label">進／退位</span><span></span>${["L","H","T","O"].map(pos=>`<input class="digit carry-digit" maxlength="1" inputmode="numeric" pattern="[0-9]*" data-row="carry" data-pos="${pos}" aria-label="進退位${pos}">`).join("")}</div>${row("第一個數","first")}${row("第二個數","second")}<div class="app-entry-rule"></div>${row("計算結果","calc")}</div></section>`;
+ const answerPanel=`<section class="story-answer-panel">${answer}<div id="storyFeedback" class="feedback" aria-live="polite"></div><div class="btn-row"><button type="button" class="btn green" id="checkApp">確認答案</button><button type="button" class="btn secondary" id="nextBtn">下一題</button></div></section>`;
+ $("#main").innerHTML=`<section class="card story-flow-card">${storyPanel}${mathPanel}${answerPanel}</section>`;
+ const msg=(text,good=false)=>{const el=$("#storyFeedback");el.textContent=text;el.className="feedback show "+(good?"good":"try")};
+ const logStoryAttempt=(correct,placeOK,calcOK,carryOK,answerOK,answerText="")=>{
+  const elapsed=Date.now()-startedAt;
+  const log={schemaVersion:11,startTime:startedAt,timeSpent:elapsed,placeValueCorrect:placeOK,calcCorrect:calcOK,carryMarkCorrect:carryOK,finalAnswerCorrect:answerOK,question:item.q,answer:answerText,correct,wrongAttempts:flow.wrongAttempts,elapsedSeconds:Math.round(elapsed/1000),loggedAt:new Date().toISOString()};
+  state.storyLog.push(log);flow.logged=correct;record(correct,answerText||"尚未完成",item.q,"故事應用題");save();
+ };
+ const readDigits=name=>["L","H","T","O"].map(pos=>document.querySelector(`[data-row="${name}"][data-pos="${pos}"]`).value);
+ const toNumber=arr=>{const v=arr.map(x=>x===""?"0":x);return Number(v[0])*1000+Number(v.slice(1).join(""))};
+ const opSwitch=$("#opSwitch");if(opSwitch)opSwitch.onclick=()=>{selectedOp=selectedOp==="+"?"−":"+";opSwitch.textContent=selectedOp==="+"?"＋":"－"};
+ const digitInputs=[...document.querySelectorAll(".digit.blank,.carry-digit")];
+ const resultOrder=["O","T","H","L"].map(pos=>document.querySelector(`[data-row="calc"][data-pos="${pos}"]`));
+ digitInputs.forEach((el,i)=>{el.addEventListener("input",()=>{
+   el.value=el.value.replace(/\D/g,"").slice(-1);
+   if(!el.value)return;
+   if(el.dataset.row==="second"&&el.dataset.pos==="O"){resultOrder[0].focus();return}
+   if(el.dataset.row==="calc"){
+    const idx=resultOrder.indexOf(el);
+    if(idx>=0&&resultOrder[idx+1]){resultOrder[idx+1].focus();return}
+   }
+   if(digitInputs[i+1])digitInputs[i+1].focus();
+  });
+  el.addEventListener("keydown",e=>{
+   if(e.key==="Backspace"&&!el.value){
+    const resultIndex=resultOrder.indexOf(el);
+    if(resultIndex>=0&&resultOrder[resultIndex+1]){e.preventDefault();resultOrder[resultIndex+1].focus();return}
+    if(digitInputs[i-1])digitInputs[i-1].focus();
+   }
+   if(e.key==="ArrowLeft"&&digitInputs[i-1]){e.preventDefault();digitInputs[i-1].focus()}
+   if(e.key==="ArrowRight"&&digitInputs[i+1]){e.preventDefault();digitInputs[i+1].focus()}
+  });
+ });
+ ["#appAnswer","#appAnswerL","#appAnswerMl"].forEach(sel=>{const el=$(sel);if(el)el.addEventListener("input",()=>el.value=el.value.replace(/\D/g,""))});
+ $("#nextBtn").onclick=()=>{state.index++;state.answered=false;render()};
+ $("#checkApp").onclick=()=>{
+  if(state.answered||flow.logged)return;
+  const f=readDigits("first"),ss=readDigits("second"),c=readDigits("calc"),carry=readDigits("carry");
+  if(f.every(x=>!x)||ss.every(x=>!x)||c.every(x=>!x)){
+   flow.wrongAttempts++;logStoryAttempt(false,false,false,null,null);
+   msg("請完成直式數字，再檢查進位或退位標記。");return;
+  }
+  const firstOK=toNumber(f)===item.a.L*1000+item.a.m;
+  const secondOK=toNumber(ss)===item.b.L*1000+item.b.m;
+  flow.placeValueCorrect=firstOK&&secondOK;
+  const av=item.a.L*1000+item.a.m,bv=item.b.L*1000+item.b.m;
+  if(selectedOp!==item.op){
+   flow.wrongAttempts++;logStoryAttempt(false,flow.placeValueCorrect,false,null,null);
+   msg("請再看一次題目，確認應該使用加法還是減法。");return;
+  }
+  const computedTotal=item.op==="+"?av+bv:av-bv;
+  flow.calcCorrect=toNumber(c)===computedTotal;
+  const needMark=(item.op==="+"&&item.a.m+item.b.m>=1000)||(item.op==="−"&&item.a.m<item.b.m);
+  const markOK=needMark?carry[0]==="1":null;
+  if(!flow.placeValueCorrect){
+   flow.wrongAttempts++;logStoryAttempt(false,false,flow.calcCorrect,markOK,null);
+   msg("請對照題目，檢查 L 和 mL 的數字是否放在正確欄位。");return;
+  }
+  if(!flow.calcCorrect||markOK===false){
+   flow.wrongAttempts++;logStoryAttempt(false,true,flow.calcCorrect,markOK,null);
+   msg(markOK===false?"再檢查進位／退位：需要時在 L 欄上方填入 1。":"再檢查直式的計算結果。");return;
+  }
+  const single=item.unit==="毫升";
+  const raw=single?$("#appAnswer").value.trim():($("#appAnswerL").value.trim()!==""&&$("#appAnswerMl").value.trim()!==""?`${$("#appAnswerL").value.trim()},${$("#appAnswerMl").value.trim()}`:"");
+  if(!raw){
+   flow.wrongAttempts++;logStoryAttempt(false,true,true,markOK,null);
+   msg("直式完成了，再填入答案。");return;
+  }
+  let finalOK=false,display="";
+  if(single){finalOK=Number(raw)===item.answer.L*1000+item.answer.m;display=raw+"mL"}
+  else{const [l,m]=raw.split(",").map(Number);finalOK=l===item.answer.L&&m===item.answer.m;display=`${l}L${m}mL`}
+  flow.finalAnswerCorrect=finalOK;
+  if(!finalOK){
+   flow.wrongAttempts++;logStoryAttempt(false,true,true,markOK,false,display);
+   msg("答案還差一點，再檢查數字和單位。");return;
+  }
+  logStoryAttempt(true,true,true,markOK,true,display);
+  msg("完成！",true);win();
+ };
+}
+
+let jugSvgCounter=0;
+function jugSVG(value,max=1000,step=100,label="量杯"){
+ const clipId=`jugClip${++jugSvgCounter}`;
+ const W=190,H=270,x=38,y=15,w=104,h=220;
+ let marks="";
+ for(let v=0;v<=max;v+=step){
+  const yy=y+h-(v/max)*h;
+  const major=v%200===0;
+  marks+=`<line x1="${x+w}" y1="${yy}" x2="${x+w+(major?28:15)}" y2="${yy}" stroke="#52627d" stroke-width="${major?2.4:2}"/>`;
+  if(major)marks+=`<text x="${x+w+34}" y="${yy+5}" font-size="12" fill="#34445f">${v}</text>`;
+ }
+ const waterY=y+h-(value/max)*h;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}，水量${value}毫升">
+ <defs><clipPath id="${clipId}"><rect x="${x+3}" y="${y+3}" width="${w-6}" height="${h-6}"/></clipPath></defs>
+ <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#f7fcff" stroke="#6c89ad" stroke-width="4"/>
+ <rect x="${x+3}" y="${waterY}" width="${w-6}" height="${y+h-waterY-3}" fill="#66c8e8" opacity=".82" clip-path="url(#${clipId})"/>
+ <line x1="${x+3}" y1="${waterY}" x2="${x+w-3}" y2="${waterY}" stroke="#278dbb" stroke-width="3"/>
+ ${marks}
+ <text x="${x+w/2}" y="${y+h+24}" text-anchor="middle" font-size="12" fill="#52627d">mL</text>
+ </svg>`;
+}
+const jugBank=[
+ {title:"太空補給任務",values:[1000,1000,1000,300],answer:3300,mode:"ml",hint:"三個滿杯各是1000毫升，再加上300毫升。題目要你用毫升回答。"},
+ {title:"野餐飲料準備",values:[1000,1000,1000,1000,200],answer:4200,mode:"mixed",hint:"四個滿杯是4000毫升，再加上200毫升。"},
+ {title:"火箭基地儲水",values:[1000,1000,1000,400],answer:3400,mode:"mixed",hint:"三個滿杯各是1000毫升，最後再加上400毫升。"},
+ {title:"月球探險補水",values:[1000,1000,1000,1000,1000,600],answer:5600,mode:"ml",hint:"先算出五個滿杯，再加上600毫升，答案用毫升表示。"},
+ {title:"星際餐廳備料",values:[1000,1000,1000,1000,800],answer:4800,mode:"mixed",hint:"四個滿杯是4000毫升，再加上800毫升。"}
+];
+function renderJug(){
+ const item=jugBank[state.index%jugBank.length];
+ const jugCards=item.values.map((v,i)=>`<div class="jug-card"><div class="jug">${jugSVG(v,1000,100,`第${i+1}個量杯`)}</div><div class="jug-label">量杯 ${i+1}</div></div>`).join("");
+ const answerUI=item.mode==="ml"
+  ? `<div class="final-answer-line"><strong>答案</strong><input class="answer-input" id="jugAnswer" inputmode="numeric" autocomplete="off" aria-label="答案"></div>`
+  : `<div class="final-answer-line"><strong>答案</strong><label><input class="answer-input" id="jugL" inputmode="numeric" autocomplete="off" aria-label="答案公升"> 公升</label><label><input class="answer-input" id="jugMl" inputmode="numeric" autocomplete="off" aria-label="答案毫升"> 毫升</label></div>`;
+ const q=item.mode==="ml"?"請問所有量杯合起來共有多少毫升？":"請問所有量杯合起來共有幾公升幾毫升？";
+ const body=`<div class="measuring-scroll"><div class="measuring-area multi-jugs">${jugCards}</div></div><div class="story">${q}</div>${answerUI}<div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn" id="checkJug">確認答案</button><button class="btn secondary" id="hintBtn">提示</button><button class="btn secondary" id="nextBtn">下一題</button></div>`;
+ $("#main").innerHTML=shell("量杯題",item.title,"觀察每個量杯的水面刻度，再計算全部的容量。",body);
+ $("#checkJug").onclick=()=>{
+  if(state.answered)return;
+  let got,display;
+  if(item.mode==="ml"){
+   const v=$("#jugAnswer").value.trim();if(v===""){feedback("請輸入答案喔！","info");return}
+   got=Number(v);display=`${v}毫升`;
+  }else{
+   const l=$("#jugL").value.trim(),m=$("#jugMl").value.trim();
+   if(l===""||m===""){feedback("公升和毫升都要填寫喔！","info");return}
+   got=Number(l)*1000+Number(m);display=`${l}公升${m}毫升`;
+  }
+  const ok=got===item.answer;
+  record(ok,display,item.title,"量杯題");
+  if(ok){win();return}
+  feedback(item.hint,"try");
+ };
+ ["#jugAnswer","#jugL","#jugMl"].forEach(sel=>{const el=$(sel);if(el)el.addEventListener("keydown",e=>{if(e.key==="Enter")$("#checkJug").click()})});
+ $("#hintBtn").onclick=()=>feedback(item.hint,"info");
+ $("#nextBtn").onclick=()=>{state.index++;render()};
+}
+function renderConvert(){
+ const item=convertBank[state.index%convertBank.length];
+ const body=item.extraAnswer!==undefined
+  ? `<div class="convert-inline-question">${item.q.replace(/等於幾公升幾毫升[？?]?/,`等於 <input class="answer-input inline-answer" id="convertL" inputmode="numeric" autocomplete="off" aria-label="答案公升"> 公升 <input class="answer-input inline-answer" id="convertMl" inputmode="numeric" autocomplete="off" aria-label="答案毫升"> 毫升`)}</div>`
+  : `<div class="convert-inline-question">${item.q.replace(/幾(毫升|公升)/,(_match,unit)=>`<input class="answer-input inline-answer" id="answerInput" inputmode="numeric" autocomplete="off" aria-label="答案"> ${unit}`)}</div>`;
+ $("#main").innerHTML=shell("單位換算","公升和毫升變身！","",`${body}<div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn" id="checkBtn">確認答案</button><button class="btn secondary" id="hintBtn">提示</button><button class="btn secondary" id="nextBtn">下一題</button></div>`);
+ $("#checkBtn").onclick=()=>{
+  if(state.answered)return;
+  if(item.extraAnswer!==undefined){
+   const l=$("#convertL").value.trim(),m=$("#convertMl").value.trim();
+   if(l===""||m===""){feedback("公升和毫升都要填寫喔！","info");return}
+   const ok=Number(l)===item.answer&&Number(m)===item.extraAnswer;
+   record(ok,`${l}公升${m}毫升`,item.q,"單位換算");
+   if(ok){win()}else feedback(item.hint,"try");
+  }else checkNumber(item.answer,item.q,"單位換算");
+ };
+ ["#answerInput","#convertL","#convertMl"].forEach(sel=>{const el=$(sel);if(el)el.addEventListener("keydown",e=>{if(e.key==="Enter")$("#checkBtn").click()})});
+ $("#hintBtn").onclick=()=>feedback(item.hint,"info");
+ $("#nextBtn").onclick=()=>{state.index++;render()};
+}
+function renderCompare(){const item=compareBank[state.index%compareBank.length];if(item.relation){let relation="<";const colorUnits=(v)=>String(v).replace(/(\d+(?:\.\d+)?)L/g,'<span class="compare-l">$1L</span>').replace(/(\d+(?:\.\d+)?)mL/g,'<span class="compare-ml">$1mL</span>');const body=`<div class="compare-equation"><div class="compare-side">${colorUnits(item.left)}</div><div class="compare-symbol-wrap"><button class="compare-toggle" id="relationToggle" aria-label="點擊切換比較符號">&lt;</button><span class="compare-tap-hint">點我切換</span></div><div class="compare-side">${colorUnits(item.right)}</div></div><div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn green" id="checkRelation">確認答案</button><button class="btn secondary" id="nextCompare">下一題</button></div>`;$("#main").innerHTML=shell("容量比大小","選出正確的符號",item.q,body);$("#relationToggle").onclick=()=>{relation=relation==="<"?">":relation===">"?"=":"<";$("#relationToggle").textContent=relation};$("#checkRelation").onclick=()=>{if(state.answered)return;const ok=relation===item.relation;record(ok,relation,item.q,"容量比大小");if(ok)win();else feedback("再把兩邊換成相同單位，比較看看。","try")};$("#nextCompare").onclick=()=>{state.index++;state.answered=false;render()};return}
+ if(item.order){const arr=shuffle(item.order);const body=`<p class="sub">請使用上下按鈕，將容量由小到大排列。</p><div class="order-list" id="orderList">${arr.map(v=>`<div class="order-item" data-value="${v}"><button aria-label="往上" class="up">↑</button><button aria-label="往下" class="down">↓</button><b>${v}</b></div>`).join("")}</div><div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn" id="checkOrder">確認排序</button></div>`;$("#main").innerHTML=shell("容量排序","排排看，誰最小？",item.q,body);$("#orderList").onclick=e=>{const row=e.target.closest(".order-item");if(!row)return;const prev=e.target.classList.contains("up")?row.previousElementSibling:e.target.classList.contains("down")?row.nextElementSibling:null;if(prev){if(e.target.classList.contains("up"))row.parentNode.insertBefore(row,prev);else row.parentNode.insertBefore(prev,row)}};$("#checkOrder").onclick=()=>{const vals=[...document.querySelectorAll(".order-item")].map(x=>x.dataset.value);const ok=vals.every((v,i)=>v===item.answer[i]);record(ok,vals.join("、"),item.q,"容量排序");if(ok)win();else feedback(item.hint,"try")};return}
+ const body=`<div class="choice-grid">${item.opts.map(o=>`<button class="choice" data-choice="${o}">${o}</button>`).join("")}</div><div id="feedback" class="feedback"></div>`;$("#main").innerHTML=shell("容量比較","哪一個比較符合題目？",item.q,body);document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{if(state.answered)return;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");const val=b.dataset.choice;const ok=val===item.answer;record(ok,val,item.q,"容量比較");if(ok){b.classList.add("correct");win()}else feedback(item.hint,"try")})}
+
+function renderVertical(){
+ const add=state.index%2===0;
+ const a=add?{L:1,m:280}:{L:3,m:800};
+ const b=add?{L:1,m:350}:{L:1,m:300};
+ const plainQ=add
+  ?"第一壺有1公升280毫升的果汁，第二壺有1公升350毫升的果汁，兩壺合起來共有多少？"
+  :"水桶原本有3公升800毫升的水，倒出1公升300毫升後，還剩下多少？";
+ const colorNum=(txt,cls)=>`<span class="story-number ${cls}">${txt}</span>`;
+ const q=add
+  ?`第一壺有${colorNum("1公升280毫升","number-a")}的果汁，第二壺有${colorNum("1公升350毫升","number-b")}的果汁，兩壺合起來共有多少？`
+  :`水桶原本有${colorNum("3公升800毫升","number-a")}的水，倒出${colorNum("1公升300毫升","number-b")}後，還剩下多少？`;
+ const expectedOp=add?"+":"−";
+ const answer=add?{L:2,m:630}:{L:2,m:500};
+ const rowInputs=(rowName,prefix)=>`
+  <div class="v-row v-entry">
+   <div class="unit-label row-name">${rowName}</div>
+   <div class="op-cell">${prefix==="second"?`<button type="button" class="op-switch" id="opSwitch" aria-label="切換加減"><span id="opSymbol">${expectedOp==="+"?"＋":"－"}</span><small>切換加減</small></button>`:""}</div>
+   <input class="digit blank liter-col" maxlength="1" inputmode="numeric" data-row="${prefix}" data-pos="L" aria-label="${rowName} L">
+   <input class="digit blank" maxlength="1" inputmode="numeric" data-row="${prefix}" data-pos="H" aria-label="${rowName} mL百位">
+   <input class="digit blank" maxlength="1" inputmode="numeric" data-row="${prefix}" data-pos="T" aria-label="${rowName} mL十位">
+   <input class="digit blank" maxlength="1" inputmode="numeric" data-row="${prefix}" data-pos="O" aria-label="${rowName} mL個位">
+  </div>`;
+ const verticalPanel=`
+  <div class="vertical-wrap"><div class="vertical vertical-self">
+   <div class="v-head v-head-self"><span>項目</span><span>符號</span><span class="liter-head">公升（L）</span><span class="ml">毫升（mL）</span></div>
+   <div class="v-head v-head-units"><span></span><span></span><span></span><span>百位</span><span>十位</span><span>個位</span></div>
+   ${rowInputs("第一個數","first")}
+   ${rowInputs("第二個數","second")}
+   <div class="v-rule-self"></div>
+   <div class="v-row v-entry">
+    <div class="unit-label row-name">答案</div><div class="op-cell"></div>
+    <input class="digit blank liter-col" maxlength="1" inputmode="numeric" data-row="answer" data-pos="L" aria-label="答案 L">
+    <input class="digit blank" maxlength="1" inputmode="numeric" data-row="answer" data-pos="H" aria-label="答案 mL百位">
+    <input class="digit blank" maxlength="1" inputmode="numeric" data-row="answer" data-pos="T" aria-label="答案 mL十位">
+    <input class="digit blank" maxlength="1" inputmode="numeric" data-row="answer" data-pos="O" aria-label="答案 mL個位">
+   </div>
+   <div class="v-caption">加法滿 1000mL 進位 1L；減法不夠減時，向公升借 1L（1000mL）。</div>
+  </div></div>
+  <div id="feedback" class="feedback"></div>
+  <div class="btn-row"><button class="btn" id="checkVertical">確認答案</button><button class="btn secondary" id="nextBtn">下一題</button></div>`;
+ const body=verticalPanel;
+ $("#main").innerHTML=shell("直式計算","容量直式計算",q,body);
+ let chosenOp=expectedOp;
+ $("#opSwitch").addEventListener("click",()=>{
+  chosenOp=chosenOp==="+"?"−":"+";
+  $("#opSymbol").textContent=chosenOp==="+"?"＋":"－";
+  $("#opSwitch").setAttribute("aria-label",chosenOp==="+"?"目前加法，點擊切換減法":"目前減法，點擊切換加法");
+ });
+ const inputs=[...document.querySelectorAll("#verticalPanel .digit.blank")];
+ inputs.forEach((el,i)=>{
+  el.addEventListener("input",()=>{
+   el.value=el.value.replace(/\D/g,"").slice(-1);
+   if(el.value&&inputs[i+1])inputs[i+1].focus();
+  });
+  el.addEventListener("keydown",e=>{
+   if(e.key==="Backspace"&&!el.value&&inputs[i-1])inputs[i-1].focus();
+   if(e.key==="ArrowLeft"&&inputs[i-1]){e.preventDefault();inputs[i-1].focus()}
+   if(e.key==="ArrowRight"&&inputs[i+1]){e.preventDefault();inputs[i+1].focus()}
+  });
+ });
+ const readRow=name=>{
+  const vals={};
+  ["L","H","T","O"].forEach(pos=>vals[pos]=document.querySelector(`[data-row="${name}"][data-pos="${pos}"]`).value);
+  return vals;
+ };
+ const rowToNumber=r=>Number(r.L)*1000+Number(r.H+r.T+r.O);
+ $("#checkVertical").onclick=()=>{
+  if(state.answered)return;
+  const first=readRow("first"),second=readRow("second"),ans=readRow("answer");
+  if(!chosenOp){feedback("先選擇你認為正確的符號：＋ 或 −。","info");return}
+  const rows=[first,second,ans];
+  if(rows.some(r=>Object.values(r).every(x=>x===""))){feedback("每一列至少填一個數字就可以；沒有填寫的位值，系統會自動當作 0，不用特別輸入 0 喔！","info");return}
+  const fillZero=r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[k,v===""?"0":v]));
+  const f=fillZero(first),ss=fillZero(second),out=fillZero(ans);
+  const expectedFirst={L:String(a.L),H:String(Math.floor(a.m/100)),T:String(Math.floor(a.m/10)%10),O:String(a.m%10)};
+  const expectedSecond={L:String(b.L),H:String(Math.floor(b.m/100)),T:String(Math.floor(b.m/10)%10),O:String(b.m%10)};
+  const firstOK=Object.keys(f).every(k=>f[k]===expectedFirst[k]);
+  const secondOK=Object.keys(ss).every(k=>ss[k]===expectedSecond[k]);
+  const ansNumber=rowToNumber(out);
+  const expectedTotal=answer.L*1000+answer.m;
+  const answerOK=ansNumber===expectedTotal;
+  const opOK=chosenOp===expectedOp;
+  const ok=firstOK&&secondOK&&answerOK&&opOK;
+  record(ok,`第一數:${JSON.stringify(first)}；第二數:${JSON.stringify(second)}；符號:${chosenOp}；答案:${JSON.stringify(ans)}`,plainQ,"直式列式與計算");
+  if(ok){win();return}
+  if(!firstOK||!secondOK)feedback("先回到題目中找數字，確認第一個數和第二個數的公升、毫升有沒有放對位置。","try");
+  else if(!opOK)feedback("再想想題目的意思：兩壺合起來，還是倒出後剩下？應該選哪個符號？","try");
+  else if(!answerOK)feedback("列式正確！再分別檢查公升和毫升的計算。","try");
+ };
+ $("#nextBtn").onclick=()=>{state.index++;render()};
+}
+function renderParent(){
+ const total=state.logs.length,correct=state.logs.filter(x=>x.correct).length,rate=total?Math.round(correct/total*100):0;
+ const counts={};state.logs.forEach(x=>{counts[x.kind]??={n:0,c:0};counts[x.kind].n++;if(x.correct)counts[x.kind].c++});
+ const rows=Object.entries(counts).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${Math.round(v.c/v.n*100)}%</td></tr>`).join("");
+ const logs=[...state.logs].reverse().slice(0,20).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.kind)}</td><td>${esc(x.question)}</td><td>${x.correct?"答對":"需訂正"}</td></tr>`).join("");
+ const allStory=state.storyLog||[],sl=allStory.filter(x=>x.schemaVersion>=10),n=sl.length;
+ const fields=[["公升、毫升位值排列","placeValueCorrect"],["直式計算能力","calcCorrect"],["進位／退位標記","carryMarkCorrect"],["最後答案與單位","finalAnswerCorrect"]];
+ const metric=key=>n?Math.round(sl.filter(x=>x[key]===true).length/n*100):0;
+ const diagnosis=fields.map(([label,key])=>{const r=metric(key);return `<div class="diagnostic-row"><div><strong>${label}</strong><span>${n?r+"%":"尚無資料"}</span></div><div class="diagnostic-track"><i style="width:${r}%"></i></div><p>${!n?"完成故事題後會顯示分析。":r>=80?"✅ 目前表現穩定":r>=60?"🔎 可以再多練習幾題":"⚠️ 這個步驟可能需要加強"}</p></div>`}).join("");
+ const avg=n?Math.round(sl.reduce((a,x)=>a+(x.elapsedSeconds||0),0)/n):0;
+
+ $("#main").innerHTML=`<section class="card"><div class="question-tag">家長專區</div><h2>學習紀錄</h2><div class="stat-grid"><div class="stat"><strong>${total}</strong><span>作答次數</span></div><div class="stat"><strong>${rate}%</strong><span>整體正確率</span></div><div class="stat"><strong>${state.stars} ⭐</strong><span>累積星星</span></div></div>
+ <h3 style="margin-top:22px">📊 學習診斷｜故事應用題</h3><p class="sub">題目固定顯示，老師式引導不設選擇題；因此只統計可客觀觀察的位值、計算與答案表現。</p>
+ <div class="diagnostic-summary"><strong>${n?`已分析 ${n} 次故事題紀錄`:"目前尚無故事題診斷資料"}</strong><span>${n?`平均作答時間 ${avg} 秒`:"開始練習後會自動累積"}</span></div>
+ <div class="diagnostic-grid">${diagnosis}</div>
+
+ <h3 style="margin-top:22px">各題型表現</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>題型</th><th>作答</th><th>正確率</th></tr></thead><tbody>${rows||"<tr><td colspan='3'>目前尚無紀錄</td></tr>"}</tbody></table></div>
+ <h3 style="margin-top:22px">最近作答紀錄</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>時間</th><th>題型</th><th>題目</th><th>結果</th></tr></thead><tbody>${logs||"<tr><td colspan='4'>目前尚無紀錄</td></tr>"}</tbody></table></div>
+ <div class="btn-row"><button class="btn" id="exportBtn">匯出完整紀錄 JSON</button><button class="btn secondary" id="resetBtn">清除本機紀錄</button></div><p class="small-note">紀錄保存在目前瀏覽器的本機儲存空間。完整匯出包含一般作答紀錄及故事題學習歷程；清除後無法復原，請先下載備份。</p></section>`;
+ $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="space-math-capacity-v10-records.json";a.click();URL.revokeObjectURL(a.href)};
+ $("#resetBtn").onclick=()=>{if(confirm("確定清除所有本機學習紀錄嗎？此操作無法復原。")){state.logs=[];state.storyLog=[];state.stars=0;state.xp=0;save();renderParent()}};
+}
+function render(){updateProgress();if(state.mode==="story")renderStory();else if(state.mode==="jug")renderJug();else if(state.mode==="convert")renderConvert();else if(state.mode==="compare")renderCompare();else renderParent()}
+function syncRegroupSwitch(){
+ const btn=$("#regroupSwitch");if(!btn)return;
+ const on=regroupMode!=="all";
+ btn.setAttribute("aria-checked",String(on));
+ btn.classList.toggle("is-on",on);
+ $("#regroupStatus").textContent=on?"只練進退位":"不進退位";
+}
+$("#regroupSwitch").addEventListener("click",()=>{
+ regroupMode=regroupMode==="all"?"both":"all";
+ saveRegroupMode();syncRegroupSwitch();
+ if(state.mode==="story"){state.index=0;state.answered=false;renderStory();updateProgress()}
+});
+syncRegroupSwitch();
+$("#tabs").addEventListener("click",e=>{const t=e.target.closest(".side-item");if(t)setMode(t.dataset.mode)});
+const sideCollapsed=load("capacity_sidebar_collapsed",false);
+if(sideCollapsed)$("#workspaceLayout").classList.add("sidebar-collapsed");
+$("#sideCollapse").setAttribute("aria-label",sideCollapsed?"展開單元選單":"收合單元選單");
+$("#sideCollapse").setAttribute("title",sideCollapsed?"展開單元選單":"收合單元選單");
+$(".collapse-glyph").textContent=sideCollapsed?"››":"‹‹";
+$(".collapse-text").textContent=sideCollapsed?"展開單元選單":"收合單元選單";
+$("#sideCollapse").addEventListener("click",()=>{
+ const collapsed=$("#workspaceLayout").classList.toggle("sidebar-collapsed");
+ try{localStorage.setItem("capacity_sidebar_collapsed",JSON.stringify(collapsed))}catch{}
+ $("#sideCollapse").setAttribute("aria-label",collapsed?"展開單元選單":"收合單元選單");
+ $("#sideCollapse").setAttribute("title",collapsed?"展開單元選單":"收合單元選單");
+ $(".collapse-glyph").textContent=collapsed?"››":"‹‹";
+ $(".collapse-text").textContent=collapsed?"展開單元選單":"收合單元選單";
+});
+$("#parentBtn").onclick=()=>setMode("parent");$("#homeBtn").onclick=()=>setMode("story");$("#continueBtn").onclick=closeWin;
+render();
+})();
+</script>
+</body>
+</html>
