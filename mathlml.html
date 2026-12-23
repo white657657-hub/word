@@ -1,456 +1,10 @@
-
-Gemini
-新對話
-媒體庫
-已排定
-自訂
-
-顯示更多
-新增筆記本
-Untitled notebook
-Family Dispute and Housing Conflicts
-Untitled notebook
-所有筆記本
-程式碼檢視與修正
-每日練習題排程
-程式碼文法訂正與檢查
-寶可夢英語學習程式碼審查
-英文單字遊戲程式碼審查與修正
-英文 Prompt 文法修正與建議
-屁屁偵探精裝本適合年齡
-書本封面角色化为真人
-無法產生漫畫封面
-調整娃娃髮型
-建立練習計畫
-復古電影海報製作
-兒童專注力精油配方建議
-資安採購職缺家庭背景潤飾
-西瓜與蘋果大小比較
-柳丁變色的科學原理
-甲魚介紹與圖片
-兒童問題解答請求
-和 Gemini 的對話
-幫我確認一下
-
-2026/12/22 11:55
-
-這份《太空數學冒險｜容量補給站 V31》(math3_v31.html) 整體架構與介面設計非常完整，針對平板操作、位值對齊與進退位練習的體驗都考慮得很周到。   
-math3_v31.html
-
-幫你仔細檢查了程式碼邏輯、資料結構與 UI 行為，以下是需要注意的錯誤與潛在問題：
-
-1. 程式碼與邏輯錯誤（建議優先修正）
-CSS 裡有一個多餘的 \n 字元
-
-在 /* Capacity story: students enter every digit... */ 前面多了一個純文字的 \n，這會導致緊接在後面的 .app-entry-head, .app-entry-sub, .app-entry-row 樣式規則被瀏覽器忽略。
-
-「進退位」開關與 capacityAppBank 篩選邏輯衝突
-
-renderStory() 會依 regroupMode 篩選題庫：開啟（both）時只會出現需要進位或退位的題目；關閉（all）時是全部題目（含進退位），而不是「關閉進退位只出不進退位題目」。
-
-頂部開關文字顯示「進退位：開啟／關閉」，家長或孩子可能會以為關閉後就不會出現進退位題，建議把關閉時的篩選條件改成 !needsCarry(item) && !needsBorrow(item)，或將文案調整得更精確。
-
-家長紀錄中的「提示使用次數」永遠是 0
-
-renderParent() 會加總 readingHints、calcHints、answerHints，但 renderStory() 裡建立的 log 物件是 hints:{reading:0, calculation:0, answer:0}（且 V13 版面已隱藏提示按鈕，也沒有寫入這三個欄位），因此家長專區永遠會顯示 讀題 0 次｜計算 0 次｜答案 0 次。
-
-單位換算第二題寫死題目文字
-
-renderConvert() 裡當 item.extraAnswer !== undefined 時，HTML 直接寫死 "2500 毫升等於 ... 公升 ... 毫升"，沒有讀取 item.q。未來如果新增同類型的雙格換算題，畫面還是會顯示 2500 毫升。
-
-故事應用題 storyLog 沒有處理「錯誤作答」紀錄
-
-checkApp 只在答對時才把資料 push 進 state.storyLog 與呼叫 record(true, ...)；如果孩子答錯很多次但最後沒按下一題或放棄，學習紀錄與正確率統計會完全失真（看起來像 100% 正確率）。
-
-直式計算 checkApp 的 opSwitch 驗證漏洞
-
-在 renderStory() 中，系統允許孩子點擊 opSwitch 切換 ＋ / －，但檢查時是用 selectedOp === "+" ? av + bv : av - bv 去比對孩子的直式結果。如果題目原本是加法，孩子把符號切成減法並算出減法結果，只要最後「答案框」填對（或剛好沒被擋），calcCorrect 還是會判定為 true，沒有驗證 selectedOp === item.op。
-
-
-math3_v31.html
-2. 操作體驗與小瑕疵（可視需求調整）
-直式輸入框 inputmode="numeric" 跳格順序
-
-目前在 second 的個位（O）填完後會跳到 calc 的個位（O），接著從右往左填（個→十→百→L），這很符合直式計算習慣。但若孩子按 Backspace 刪空 calc 的十位，程式是往 digitInputs[i-1]（即左邊的百位）跳，而不是往右跳回個位，刪除時游標方向會跟輸入相反。
-
-側邊欄初始狀態圖示未同步
-
-若使用者上次把側邊欄收合了，重新整理頁面時雖然會加上 .sidebar-collapsed 樣式，但按鈕上的箭頭文字仍停留在 ‹‹（收合單元選單），建議在初始化時同步更新箭頭與 aria-label。
-
-未使用的舊程式碼與變數
-
-storyBank 與 renderVertical() 在目前的流程中完全沒有被呼叫到，留在檔案裡不影響執行，但之後維護時可以先清理或備份。
-
-
-math3_v31.html
-如果你想直接修好這些地方，我可以幫你把修正後的完整程式碼段或特定函式整理出來！請問你想先從哪個部分開始調整？
-
-UIUX的部分呢
-
-2026/12/22 12:40
-
-從實際給孩子在平板上做題的角度來看，這份 UI/UX 其實已經把直式對齊、單位分色、側欄可收合這幾件最影響低年級手感的事做得不錯；不過因為歷代版本（V9/V10/V13/V31）層層覆蓋，目前也殘留了一些互動與視覺細節會影響體驗：
-
-1. 互動與操作手感（最影響做題順暢度）
-自動跳格與退刪方向不一致：直式結果列改成從個位往公升填很貼合算數習慣，但按退格鍵（Backspace）時卻照 DOM 順序往回跳，孩子改數字時容易覺得游標「暴衝」。
-
-加減切換鈕缺少狀態回饋：opSwitch 只有換符號文字，沒有明顯的視覺差異（例如顏色或按壓狀態），且只出現在第二列左側；對剛學減法的孩子來說，偶爾會不確定目前到底是在做加還是減。
-
-答對彈窗自動關閉偏快：winModal 會在 2.6 秒後自動跳下一題，孩子還沒看清楚稱讚或想自己按「下一題」時畫面就切走了；若改為保留手動按鈕（或拉長並顯示倒數提示），親子共學會更從容。
-
-比較題預設符號帶有暗示性：大小比較一開始固定顯示 <，孩子有時會直接按確認碰運氣；若改成 ? 或空白框（未選不能送出），測驗效度會更好。
-
-排序題的 ↑/↓ 按鈕其實很加分：在平板瀏覽器上，上下鍵通常比原生拖曳更穩、不易誤觸，這點可以保留，只要把按鈕間距再拉開一点即可。
-
-2. 版面架構與樣式疊加問題
-CSS 覆蓋鏈過長、殘留死元件：檔案裡有 .hero{display:none!important} 與多個隱藏提示的規則，畫面雖然乾淨，但進度條等 DOM 仍在更新，後續改版很容易出現「改了沒效」或意外被蓋掉的情況。
-
-頂部與側欄入口微幅重疊：上方已有「家長紀錄」，側欄又有「學習紀錄」；在較窄的平板或分割畫面下，頂部開關＋按鈕＋標題會滿緊湊。
-
-直式表頭與輸入框的視覺節奏：公升（橘色）與毫升（藍色）分色很清楚，但 carry-row（進／退位列）的虛線格與一般輸入格長相接近，初次使用時孩子可能會把進位格當成一般數字格。
-
-3. 回饋文案與無障礙細節
-答對／卡關回饋偏簡短：故事題的回饋多為「完成！」或「再檢查直式的計算結果」，少了一點能指出「哪一個位值或哪一步」的具體線索。
-
-彈窗焦點與鍵盤支援：winModal 開啟時沒有把焦點移到「下一題」按鈕，關閉後也未回到原本操作區；另外部分按鈕的 aria-label 在切換狀態後沒有同步更新。
-
-如果你打算針對彥勛平常使用的裝置（例如 iPad 橫向或直向）做一輪微調，最值得先動的是「修正退刪跳格＋答對彈窗改手動／延長＋比較題預設改 ?」；你平常主要是讓他在哪種螢幕尺寸上操作？
-
-直向
-
-2026/12/22 12:40
-
-如果以直向（像 iPad 直拿或手機直立）來看 math3_v31.html，最先會卡住的不是「美不美」，而是橫向空間被切掉之後的連鎖反應。
-
-1. 直向最容易出事的地方
-直式計算列容易擠爆或觸發橫向捲動：在 <= 650px 裡，.story-flow-card .app-entry-row 排了「項目、符號、L、百位、十位、個位」六欄，加上 .story-flow-card .app-entry-head, .app-entry-sub, .app-entry-row{min-width:510px}（或 490px）與 op-switch 的寬度，直向螢幕很容易出現左右擠壓、按鈕靠太近、甚至需要滑動才看得到最右邊的個位格。
-
-側邊欄在直向吃掉太多寬度：.side-nav 即使縮到 54px~58px，在直向畫面裡還是會把作答區壓縮；若沒有主動收合，直式六欄與「答案」輸入框會更緊。
-
-比較題左右兩側易換行斷字：.compare-equation 採三欄網格，直向時 1公升250毫升 − 500毫升 這類字串若塞在狹窄卡片裡，容易折成多行、視覺重心散掉。
-
-頂部工具列容易擠成一排高壓帶：品牌名稱、模式標題、進退位開關、任務首頁、家長紀錄在窄寬度下會互相搶空間，直向時上方「看題目＋算直式」的可視高度會被進一步吃掉。
-
-2. 針對直向最值得做的 3 個調整
-直式改用更緊湊的直向比例：把「項目」欄縮短或合併成更精簡的列標（例如「第 1 數」「第 2 數」「結果」），並讓 op-switch 高度略降、拿掉過大的 min-width，優先保住 L / 百 / 十 / 個四個數字格的寬度。
-
-直向預設收合側欄（或改為上方精簡膠囊列）：讓作答區吃到完整寬度；單元切換只在需要跳題時打開。
-
-答案區改為直向堆疊：公升 與 毫升 兩格在窄螢幕上改上下或自適應換行，避免輸入框被壓到太窄而看不全位數。
-
-如果你要我直接改這份檔案，我可以先幫你把直向響應式（<= 768px / portrait）的直式六欄、比較題與頂部列整理成可直接替換的 CSS/HTML 片段；你希望保留側欄收合，還是直向時讓單元列改成上方可滑動？
-
-希望可以在同一頁面中完成所有計算跟答題
-
-不用滑捲軸
-
-2026/12/22 12:41
-
-要在直向螢幕上同一頁完成計算與答題、不用滑捲軸，關鍵不是把字變小，而是把「垂直高度預算」重新切分（以 100dvh 為主軸），並把原本分散在上下、左右的三塊內容收進一張一屏能放下的卡片裡。
-
-1. 直向一屏版面配置（目標高度預算）
-頂部列（約 48–54px）：保留品牌、目前單元、進退位開關；「任務首頁」與「家長紀錄」在直向收合進選單或精簡圖示，避免折成兩層。
-
-單元切換（約 40–44px）：直向預設收合側欄，改為頂部單行可滑動膠囊或抽屜按鈕，把左右寬度全還給作答區。
-
-題目列（約 68–84px）：固定 2–3 行內顯示，拿掉多餘標題與裝飾留白，公升／毫升用徽章分色。
-
-直式計算區（約 270–320px）：拿掉 min-width: 510px 的強制橫向撐開，列標縮成「1st / 2nd / 答」或「甲 / 乙 / 答」，carry-row 壓到 30–34px、數字格 44–50px，讓六欄在直向剛好貼齊不觸發橫向捲動。
-
-答案與按鈕列（約 86–104px）：答案框與「確認／下一題」併排或緊湊雙欄，回饋訊息改成固定高度的單行條（不撐開版面）。
-
-2. 順手一起修掉的「不用滑」地雷
-取消 overflow-x: auto 造成的雙向拉扯：直式外層若仍保留橫向捲動，孩子在直向觸控時很容易誤滑。
-
-修正 Backspace 退格方向：結果列改成從個位往公升填時，退格也往反方向回退，減少改字時的停頓。
-
-答對回饋改為頁內膠囊或輕量提示：避免彈窗遮住畫面還要等自動跳題；若保留星星慶祝，用角落動畫即可。
-
-3. 可直接替換的直向一屏 CSS 骨架
-CSS
-@media (orientation: portrait), (max-width: 820px) {
-  html, body { height: 100dvh; overflow: hidden; }
-  .app { height: 100dvh; display: flex; flex-direction: column; padding: 8px 10px 10px; gap: 6px; }
-  .workspace-layout { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
-  .side-nav { width: 100%; flex: 0 0 auto; flex-direction: row; overflow-x: auto; padding: 4px 6px; border-radius: 12px; }
-  .side-collapse, .collapse-text { display: none; }
-  .side-nav-items { flex-direction: row; gap: 6px; }
-  .side-item { min-height: 36px; padding: 6px 10px; font-size: 13px; }
-  .workspace-main { flex: 1; min-height: 0; display: flex; }
-  #main, .story-flow-card { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 10px; gap: 8px; }
-  .story-fixed-panel { padding: 8px 10px; margin: 0; }
-  .story-fixed-panel .story { font-size: clamp(16px, 2.3vw, 20px); line-height: 1.35; }
-  .story-work-panel, .story-answer-panel { padding: 6px; margin: 0; }
-  .app-math-panel { overflow: visible; padding: 8px 6px; }
-  .story-flow-card .app-entry-head,
-  .story-flow-card .app-entry-sub,
-  .story-flow-card .app-entry-row {
-    min-width: 0;
-    grid-template-columns: 46px 44px minmax(44px, 1fr) repeat(3, minmax(40px, 1fr));
-    column-gap: 4px;
-  }
-  .story-flow-card .app-entry-row .digit { height: 46px !important; min-height: 46px; font-size: 21px !important; }
-  .story-flow-card .carry-row .carry-digit { height: 30px !important; min-height: 30px; font-size: 15px !important; }
-  .story-flow-card .op-switch { width: 42px; height: 40px; min-height: 40px; font-size: 22px; }
-  .final-answer-line { margin: 4px 0; gap: 8px; font-size: 16px; }
-  .story-flow-card .answer-input { min-height: 44px !important; height: 44px; font-size: 20px !important; width: 110px; }
-  .btn-row { margin-top: 6px; gap: 8px; }
-  .story-flow-card .btn { min-height: 44px; padding: 8px 14px; font-size: 16px; flex: 1; }
-  footer { display: none; }
-}
-4. 實務提醒
-像 iPad 直向（約 768×1024 或 820×1180）通常能完整塞進一屏；若是較矮的手機直向，題目太長仍可能微幅壓縮，這時可把「進／退位」列改成點一下才展開，或把「答案」與「確認」排在同一列。
-
-要不要我直接幫你把這段直向一屏樣式整合進 math3_v31.html（順便把 CSS 裡多餘的 \n 與退格方向一起修好）？
-
-這版 math3_v35.html 已經把上一輪提到的幾個核心問題修得非常乾淨，尤其是邏輯與直向一屏排版都有明顯進步：
-
-已經修好的重點
-直向一屏版面到位：加入了 100dvh、overflow: hidden 與直向專用 @media 規則，並將側邊欄在直向轉為上方橫向膠囊列、移除了原本 min-width: 510px 的限制，讓六欄直式與答案區能塞進同一畫面而不觸發捲軸。
-
-進退位開關邏輯一致：getStoryPracticeBank() 現在關閉（all）時改為篩選 !needsCarry && !needsBorrow，開關文字也改成「只練進退位／不進退位」，與實際題庫完全吻合。
-
-作答紀錄與診斷更準確：新增了 logStoryAttempt()，答錯也會寫入 storyLog 並紀錄 carryMarkCorrect；同時在 checkApp 補上了 selectedOp !== item.op 的驗證，堵住了切換符號矇對的漏洞。
-
-退格方向與側欄狀態同步：結果列按 Backspace 時現在會照 resultOrder 往回跳（從個位往十、百、公升退），側邊欄初始化時也會同步更新收合箭頭與文字。
-
-單位換算不再寫死題目：renderConvert() 已改用 item.q.replace(...) 動態帶入題目文字。
-
-移除無效提示統計：家長專區拿掉了永遠顯示 0 的提示使用次數區塊，改為顯示更有參考價值的「進位／退位標記」指標。   
-math3_v35.html
-
-還剩下幾個可以微調的小地方
-CSS 裡多餘的 \n 還在：在 /* Capacity story: students enter every digit... */ 前面仍有一個純文字的 \n，雖然後面有 V35 的規則覆蓋大部分版面，但清掉會更保險。
-
-家長專區的 renderParent() 高度與捲動：因為直向樣式把 html, body 與 .workspace-main 設成了 overflow: hidden，切換到「學習紀錄」或「量杯讀刻度」時，如果內容超過一屏高度，可能會被裁切而無法往下滑看完整表格。
-
-建議只在「故事應用題」卡片鎖定一屏（或給 #main / .card 加上 overflow-y: auto 作為保險），這樣做題時不用捲動，家長看紀錄表格時也能順暢往下滑。
-
-頂部「進退位」狀態文字偏長：直向窄螢幕上「只練進退位／不進退位」五個字放在頂部工具列可能會稍微擠壓品牌標題，若覺得太緊可以縮成「進退位／基礎」。
-
-比較題預設符號與答對彈窗：大小比較一開始仍預設顯示 <，而答對後的 winModal 仍是 2.6 秒自動跳下一題；這兩點比較偏向個人操作習慣，覺得順手的話可以維持現狀。   
-math3_v35.html
-
-整體來說，這版已經可以直接拿給孩子在直向平板上實測了；只要補上「學習紀錄頁可垂直捲動」的保險規則（並順手刪掉那個 \n），體驗就會非常完整。需要我直接給你那幾行 CSS 修補嗎？
-
-幫忙QA
-
-2026/12/22 16:36
-
-這版 math3_v37.html 在直式六欄對齊、加減／比較切換按鈕與提示位置、進退位開關整合上都比 V35 更成熟；不過實際跑 QA 檢視程式與版面規則時，仍揪出 1 個高風險版面問題 與幾個 互動／資料細節。   
-math3_v35.html
-+ 1
-
-高風險問題（建議優先修）
-直向／窄螢幕鎖死捲軸，導致非故事題與「家長紀錄」被裁切：在 @media (orientation: portrait) and (max-width: 1024px), (max-width: 768px) 中將 html, body 與 .workspace-main #main 設為 overflow: hidden，但只有 .story-flow-card 做了單頁壓縮；切換到「量杯讀刻度」（多杯橫向捲動）、排序題或「家長紀錄」（統計表與匯出／清除按鈕）時，超出高度的內容會滑不到也點不到。
-
-修法：讓 .card 或非 story 模式的 #main 允許 overflow-y: auto（或只對 story 啟用鎖高），家長專區才能完整操作。
-
-
-math3_v37.html
-功能與互動細節
-排序題缺少「下一題」按鈕：renderCompare() 的比大小模式有 nextCompare，但 order（由小到大排列）只給了「確認排序」；若卡住或想跳題，只能靠切換單元重進。
-
-故事題進退位標記只驗 carry[0] 且未擋多餘填寫：needMark 為 false 時 markOK 會是 null，即使孩子在不需進退位的題目亂填 1 也不會被提醒；另外 renderVertical() 仍在檔案內但未被 render() 呼叫，且其輸入查詢指向不存在的 #verticalPanel（屬殘留程式，建議清理或併入測試）。
-
-CSS 殘留字面 \n：/* Capacity story... */ 前面仍有 \n，雖不致讓整份樣式失效，順手刪掉會更乾淨。
-
-
-math3_v37.html
-已確認運作正常的項目
-故事題作答紀錄與防呆：logStoryAttempt() 會記錄 placeValueCorrect、calcCorrect、carryMarkCorrect、finalAnswerCorrect 與耗時；答錯時 flow.logged 維持 false，可繼續訂正。
-
-單位換算輸入欄：renderConvert() 對 extraAnswer（公升＋毫升）與單一單位題都有對應輸入框與 Enter 送出。
-
-進退位篩選與本機儲存：getStoryPracticeBank() 與 syncRegroupSwitch() 狀態一致，且 localStorage 有包 try/catch。
-
-
-math3_v37.html
-如果你要直接上平板給彥勛測，建議先解掉 家長紀錄／非故事題捲動被鎖死 這一項；需要我直接輸出修補後的片段或整份 V38 嗎？
-
-有一些題目是否沒有答案框
-
-2026/12/22 16:37
-
-沒有「文字輸入框」的題目主要在「比較排序」這一頁，但那是刻意設計的互動元件，不是漏掉作答區；其他目前會用到的題型（故事應用題、量杯讀刻度、單位換算）都有提供數字輸入欄。   
-math3_v37.html
-
-各單元的作答方式整理如下：
-
-故事應用題（renderStory）：有直式數字格，下方也有答案輸入框（毫升題為 #appAnswer，混合單位題為 #appAnswerL 與 #appAnswerMl）。
-
-量杯讀刻度（renderJug）：毫升題有 #jugAnswer，公升／毫升題有 #jugL 與 #jugMl。
-
-單位換算（renderConvert）：雙單位題有 #convertL 與 #convertMl，單一單位題有 #answerInput。
-
-比較排序（renderCompare）：三種題型都沒有文字輸入框。
-
-比大小（relation）：用中間的 #relationToggle 按鈕切換 <、>、=。
-
-排序（order）：用每列的 ↑ / ↓ 按鈕調整順序。
-
-選擇（opts）：直接點選 .choice 選項按鈕作答。
-
-未使用的 renderVertical()：程式裡還留著這段函式但沒有被 render() 呼叫，只有直式格子、沒有另外的答案框。
-
-
-math3_v37.html
-如果孩子在「比較排序」時常忘記可以直接點按鈕、或你希望排序題也補上「下一題」按鈕，我可以幫你把提示文字寫得更清楚或順手加上跳題鍵。   
-math3_v37.html
-
-要幫我順手補上排序題的「下一題」按鈕與操作提示嗎？
-
-是
-幫QA一下
-
-並以兒童數學啟蒙專家
-
-以小學三年級兒童角度
-
-確認這樣是否可行
-
-是否會讓孩子過度依賴科技
-
-並檢視題目是否題意合適
-
-另再幫我多亂數加一些題目
-
-題目出現不要每次都是一樣的
-
-2026/12/23 10:55
-
-這份 math3_v60.html 已經把「公升橘、毫升藍」的語意色彩、直式六欄對齊、借位紅斜線與鎖定徽章做得相當完整，整體方向是對的。以下從 QA 檢視、兒童數學啟蒙專家、小三孩子視角 三個角度幫你盤點，並附上可直接替換的亂數洗牌與擴充題庫程式。
-
-一、QA 程式與互動檢視
-題目順序目前是固定的（非亂數）：renderStory、renderCalc、renderJug、renderConvert、renderCompare 都是用 state.index % bank.length 依序取題，每次重開或切換單元都會從同一題開始。
-
-切題時漏重設 state.answered：renderJug() 與 renderConvert() 的「下一題」按鈕只做了 state.index++ 與 render()，沒有重設 state.answered = false；若上一題曾觸發過防呆狀態，切題時較容易卡住。
-
-進退位開關與題庫篩選有落差：頂部「進退位」開關只在 both（只練進退位）與 all（程式裡實際過濾的是「無進退位」）之間切換，但 getStoryPracticeBank() 沒有把 capacityAppBank 擴充題的進退位分類做完整防呆檢查（例如 L 借位或 m 剛好 0 的題目）。
-
-殘留未使用函式與資料：檔案內仍有 storyBank 與 renderVertical() 未被呼叫；另外 renderParent() 匯出檔名仍寫 v10。
-
-二、專家與小三孩子視角評估
-可行性（高，但建議搭配「紙筆過渡」）：小三剛接觸公升與毫升的進退位，直式欄位＋顏色提示能降低抄寫對齊的挫折感；不過 story 模式下第一個數、第二個數已預填進格子，孩子少了一步「自己從題目抽數字並對齊」的練習。
-
-是否會過度依賴科技：單靠螢幕點選、自動對齊與即時跳窗獎勵，確實容易讓孩子習慣「等提示、按按鈕試誤」。建議採 「螢幕練 10～15 分鐘＋紙本寫 2～3 題完整算式」 的雙軌制，尤其借位劃線與單位換算要能脫離色塊也能寫對。
-
-題意是否合適：
-
-多數「太空補給／水箱／果汁」情境貼近小三生活，但部分題目像「實驗室調配溶液」「清洗太空裝備」較抽象，可穿插更多生活量杯、超商飲料瓶、澆花水壺。
-
-capacityAppBank 中有幾題答案是 0 公升 450 毫升，但仍顯示雙欄輸入框，小三容易疑惑 0 要不要填。
-
-compareBank 的 1L250mL − 500mL 與 500mL 題目偏簡單（左邊減完就比右邊大），可增加「跨單位相等陷阱」（如 3L 40mL vs 3040mL）。
-
-從小三孩子的角度看：「有星星跟彩帶很好玩，可是如果每次都一樣的題目會覺得像背答案；有時候不知道 0 公升 要不要寫，還有借位按錯會緊張。」
-
-三、多加題目＋每次不重複的亂數做法
-建議在 <script> 內加入洗牌抽題佇列（deck / 輪抽不連號），讓每個單元每次進入都會打亂順序，整輪跑完再重新洗牌，避免短時間內一直抽到同一題；同時補齊 calcBank、jugBank、convertBank、compareBank 與 capacityAppBank 的題數。
-
-JavaScript
-// 1. 亂數洗牌抽題器（整輪不重複，洗完再進下一輪）
-const decks = Object.create(null);
-function pickFromDeck(key, list) {
-  if (!Array.isArray(list) || list.length === 0) return null;
-  if (!decks[key] || decks[key].pos >= decks[key].order.length) {
-    const prevLast = decks[key]?.order?.at(-1);
-    const order = shuffle(list.map((_, i) => i));
-    if (order.length > 1 && order[0] === prevLast) {
-      [order[0], order[1]] = [order[1], order[0]];
-    }
-    decks[key] = { order, pos: 0 };
-  }
-  const idx = decks[key].order[decks[key].pos++];
-  return list[idx];
-}
-
-// 2. 補充容量計算題庫（含進位、退位、整公升扣毫升）
-calcBank.push(
-  {title:"容量計算 9",a:1850,b:950,op:"+",answer:2800},
-  {title:"容量計算 10",a:3200,b:1850,op:"−",answer:1350},
-  {title:"容量計算 11",a:2460,b:1780,op:"+",answer:4240},
-  {title:"容量計算 12",a:4000,b:1250,op:"−",answer:2750},
-  {title:"容量計算 13",a:1090,b:2940,op:"+",answer:4030},
-  {title:"容量計算 14",a:5050,b:2680,op:"−",answer:2370}
-);
-
-// 3. 補充量杯讀刻度題庫
-jugBank.push(
-  {title:"校園運動會補水",values:[1000,1000,500,200],answer:2700,mode:"ml",hint:"先算滿杯 2000 毫升，再加上 500 和 200 毫升。"},
-  {title:"植物角澆水任務",values:[1000,700,300],answer:2000,mode:"mixed",hint:"700 毫升加 300 毫升剛好是 1000 毫升（1 公升）。"},
-  {title:"露營飲水桶",values:[1000,1000,1000,1000,900],answer:4900,mode:"ml",hint:"4 個滿杯是 4000 毫升，再加 900 毫升。"}
-);
-
-// 4. 補充單位換算題庫（含容易錯的補 0 題）
-convertBank.push(
-  {q:"4 公升 50 毫升等於幾毫升？",answer:4050,unit:"毫升",hint:"50 毫升只有十位和個位，百位要補 0。"},
-  {q:"3005 毫升等於幾公升幾毫升？",answer:3,extraAnswer:5,unit:"公升",hint:"3000 毫升是 3 公升，剩下 5 毫升。"},
-  {q:"6 公升等於幾毫升？",answer:6000,unit:"毫升",hint:"1 公升＝1000 毫升。"},
-  {q:"1700 毫升等於幾公升幾毫升？",answer:1,extraAnswer:700,unit:"公升",hint:"千位數就是公升，後面是毫升。"}
-);
-
-// 5. 補充比較排序題庫
-compareBank.push(
-  {q:"4 公升 40 毫升和 4400 毫升",left:"4L40mL",right:"4400mL",relation:"<",hint:"4L40mL 是 4040mL，比 4400mL 小。"},
-  {q:"5 公升和 5000 毫升",left:"5L",right:"5000mL",relation:"=",hint:"單位換算後一樣大。"},
-  {q:"哪一個容量最適合裝一杯牛奶？",opts:["250毫升","5公升"],answer:"250毫升",hint:"5 公升像大桶水，一杯牛奶大約 250 毫升。"},
-  {q:"由小到大排列：",order:["1公升50毫升","900毫升","2公升"],answer:["900毫升","1公升50毫升","2公升"],hint:"先統一換成毫升再排。"}
-);
-在 renderStory()、renderCalc()、renderJug()、renderConvert()、renderCompare() 裡，把原本的 bank[state.index % bank.length] 改成呼叫 pickFromDeck("story", practiceBank)（以及對應的 "calc"、"jug"、"convert"、"compare"），並在「下一題」事件加上 state.answered = false; 即可。
-
-如果你希望我直接把這段亂數抽題、擴充題庫與修正 state.answered 整合成 math3_v61.html，也可以告訴我，另外你平常會讓彥勛用平板連續練幾題？
-
-直接把這段亂數抽題、擴充題庫與修正 state.answered 整合成 math3_v61.html
-
-
-
-我會看他狀況讓他練習
-
-Your HTML file is ready
-
-「HTML」圖示
-math3_v61
- HTML 
-2026/12/23 11:04
-
-已幫你將亂數抽題、擴充題庫與 state.answered 修正整合成 math3_v61.html，可以直接存下來在平板上開啟給彥勛練習：
-
-不重複亂數洗牌抽題（pickFromDeck）：五個單元（story、calc、jug、convert、compare）都改為整輪隨機不重複抽題，且新一輪第一題不會與上一輪最後一題撞題；故事題也會依「進退位／不進退位」開關各自維護抽題佇列。   
-下載 math3_v60.html
-
-擴充四個單元的題庫：
-
-容量計算（calcBank）：新增 6 題（第 9～14 題），共 14 題。
-
-量杯讀刻度（jugBank）：新增 3 題，共 8 題，並同步修正進度條總數改讀 jugBank.length。
-
-單位換算（convertBank）：新增 4 題（含補 0 陷阱題），共 9 題。
-
-比較排序（compareBank）：新增 4 題（含跨單位陷阱、生活量感與新排序題），共 18 題。
-
-修正切題與版本細節：補上 renderJug() 與 renderConvert() 按「下一題」時的 state.answered = false;，並將頁面標題與家長紀錄匯出檔名同步更新為 V61（space-math-capacity-v61-records.json）。   
-下載 math3_v60.html
-
-你可以先看他在平板上練這幾個單元時，哪一類題目（例如補 0 換算或借位劃線）比較容易卡住，再隨時調整題量或搭配紙筆寫幾題就好。
-
-
-
-
-
-
-
-Gemini 是 AI，有時可能會出錯。
-
-升級
-正在分析
 <!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b3d">
-<title>太空數學冒險｜容量補給站 V61</title>
+<title>太空數學冒險｜容量補給站 V64</title>
 <style>
 :root{
   --navy:#101b3d;--navy2:#192952;--panel:#ffffff;--ink:#17213d;--muted:#64708a;
@@ -1963,6 +1517,27 @@ button{touch-action:manipulation}
  .story-flow-card .app-entry-row .carry-digit{font-size:clamp(16px,4.5vw,19px)!important}
 }
 
+
+/* V64: Keep calc-equation + inline answer strictly on one row with adaptive scaling */
+.calc-flow-card .calc-equation{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;gap:clamp(4px,1vw,10px)!important;font-size:clamp(16px,2.5vw,28px)!important;padding:10px 12px!important;scrollbar-width:thin}
+.calc-flow-card .calc-equation > span,.calc-flow-card .calc-equation > b,.calc-flow-card .calc-equation > strong{flex:0 0 auto;white-space:nowrap}
+.calc-flow-card .calc-inline-answer{display:inline-flex!important;align-items:center;gap:clamp(4px,0.9vw,8px);flex-wrap:nowrap!important;flex:0 0 auto;margin:0!important;vertical-align:middle}
+.calc-flow-card .calc-inline-answer label{display:inline-flex!important;align-items:center;gap:3px;font-size:clamp(15px,2.4vw,26px)!important;font-weight:900;white-space:nowrap;margin:0}
+.calc-flow-card .calc-inline-answer .answer-input{width:clamp(48px,9vw,88px)!important;min-height:42px!important;height:42px!important;font-size:clamp(17px,2.4vw,24px)!important;padding:2px 4px!important}
+/* V64: Slightly tighten vertical grid height on calc view for better single-screen fit on iPad portrait */
+.calc-flow-card .calc-question-panel{padding:11px 14px!important;margin-bottom:8px!important}
+.calc-flow-card .calc-question-title{font-size:clamp(22px,3vw,32px)!important;margin-bottom:8px!important}
+.calc-flow-card .app-entry-row .digit{height:48px!important;min-height:48px!important}
+.calc-flow-card .carry-row .carry-digit{height:30px!important;min-height:30px!important}
+.calc-flow-card .app-entry-row{margin:4px 0!important}
+.calc-flow-card .btn-row{margin-top:10px!important}
+@media(max-width:650px){
+ .calc-flow-card .calc-equation{font-size:clamp(14px,3.6vw,19px)!important;padding:8px 8px!important;gap:4px!important}
+ .calc-flow-card .calc-inline-answer label{font-size:clamp(14px,3.4vw,18px)!important}
+ .calc-flow-card .calc-inline-answer .answer-input{width:clamp(42px,11vw,60px)!important;min-height:38px!important;height:38px!important;font-size:16px!important}
+ .calc-flow-card .app-entry-row .digit{height:42px!important;min-height:42px!important}
+ .calc-flow-card .carry-row .carry-digit{height:26px!important;min-height:26px!important}
+}
 </style>
 </head>
 <body>
@@ -2341,7 +1916,7 @@ const calcBank=[
    const a=toParts(item.a),b=toParts(item.b);
    const fmt=v=>`${v.L>0?`${v.L} L `:""}${v.m} mL`;
    const fmtRich=v=>`${v.L>0?`<span class="capacity-l">${v.L} L</span> `:""}<span class="capacity-ml">${v.m} mL</span>`;
-   const row=(label,key)=>`<div class="app-entry-row"><span class="app-entry-label">${label}</span><span class="op-placeholder">${key==="second"?`<span class="operation-pair" role="group" aria-label="選擇加法或減法"><button type="button" class="operation-option add" data-op="+" aria-pressed="false" aria-label="選擇加法">＋</button><button type="button" class="operation-option minus" data-op="−" aria-pressed="false" aria-label="選擇減法">－</button></span>`:""}</span>${["L","H","T","O"].map(pos=>{
+   const row=(label,key)=>`<div class="app-entry-row"><span class="app-entry-label">${label}</span><span class="op-placeholder">${key==="second"?`<span class="calc-op-sign ${item.op==="−"?"minus":""}" aria-label="${item.op==="+"?"加法":"減法"}">${item.op==="+"?"＋":"－"}</span>`:""}</span>${["L","H","T","O"].map(pos=>{
     const num=key==="first"?a:key==="second"?b:null;
     const digits=num?{L:num.L?String(num.L):"",H:String(Math.floor(num.m/100)),T:String(Math.floor(num.m/10)%10),O:String(num.m%10)}:{};
     return `<input class="digit blank calc-digit ${num?"operand-filled":""}" maxlength="1" inputmode="numeric" data-row="${key}" data-pos="${pos}" aria-label="${label}${pos}" value="${num?digits[pos]:""}">`;
@@ -2356,14 +1931,13 @@ const calcBank=[
    </div></section>`;
    const question=`${fmt(a)} ${item.op} ${fmt(b)} =`;
    $("#main").innerHTML=`<section class="card story-flow-card calc-flow-card">
-    <div class="calc-question-panel"><h2 class="calc-question-title">${item.title}</h2><div class="calc-equation"><span>${fmtRich(a)}</span><b>${item.op==="+"?"＋":"－"}</b><span>${fmtRich(b)}</span><strong>＝</strong></div></div>
+    <div class="calc-question-panel"><h2 class="calc-question-title">${item.title}</h2><div class="calc-equation"><span>${fmtRich(a)}</span><b>${item.op==="+"?"＋":"－"}</b><span>${fmtRich(b)}</span><strong>＝</strong><span class="calc-answer calc-inline-answer final-answer-line"><label><input id="calcL" class="answer-input" inputmode="numeric" aria-label="答案公升"> L</label><label><input id="calcMl" class="answer-input" inputmode="numeric" aria-label="答案毫升"> mL</label></span></div></div>
     ${vertical}
-    <div class="calc-answer final-answer-line"><strong>答案</strong><label><input id="calcL" class="answer-input" inputmode="numeric" aria-label="答案公升"> L</label><label><input id="calcMl" class="answer-input" inputmode="numeric" aria-label="答案毫升"> mL</label></div>
     <div id="feedback" class="feedback" aria-live="polite"></div>
     <div class="btn-row"><button type="button" class="btn green" id="checkCalc">確認答案</button><button type="button" class="btn secondary" id="nextCalc">下一題</button></div>
    </section>`;
-   let selectedOp=null;
-   let borrowMode=false;
+   let selectedOp=item.op;
+   let borrowMode=item.op==="−";
    const toggle=$("#calcBorrowToggle");
    toggle.classList.toggle("borrow-unavailable",item.op!=="−");
    const operands=[...document.querySelectorAll('.calc-flow-card .calc-digit[data-row="first"],.calc-flow-card .calc-digit[data-row="second"]')];
@@ -2374,17 +1948,7 @@ const calcBank=[
    };
    sync();
    toggle.onclick=()=>{borrowMode=!borrowMode;sync()};
-   document.querySelectorAll(".operation-option").forEach(button=>button.addEventListener("click",()=>{
-    selectedOp=button.dataset.op;
-    document.querySelectorAll(".operation-option").forEach(option=>{
-     const active=option.dataset.op===selectedOp;
-     option.classList.toggle("selected",active);
-     option.setAttribute("aria-pressed",String(active));
-    });
-    borrowMode=selectedOp==="−";
-    toggle.classList.toggle("borrow-unavailable",selectedOp!=="−");
-    sync();
-   }));
+
    operands.forEach(el=>{
     el.addEventListener("pointerdown",e=>{if(borrowMode){e.preventDefault();if(el.value)el.classList.toggle("borrow-struck");el.blur()}});
     el.addEventListener("click",e=>{if(borrowMode){e.preventDefault();if(e.detail===0)if(el.value)el.classList.toggle("borrow-struck");el.blur()}});
@@ -2407,8 +1971,7 @@ const calcBank=[
    ["#calcL","#calcMl"].forEach(sel=>$(sel).addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"")}));
    $("#checkCalc").onclick=()=>{
     if(state.answered)return;
-    if(!selectedOp){feedback("請先選擇 ＋ 或 －。","info");return}
-    if(selectedOp!==item.op){feedback("再看看題目的運算符號，選擇正確的 ＋ 或 －。","try");return}
+
     const l=$("#calcL").value.trim(),m=$("#calcMl").value.trim();
     if(l===""||m===""){feedback("請填寫答案的公升與毫升。","info");return}
     if(Number(m)>=1000){feedback("毫升欄應小於 1000，請換算成公升。","try");return}
@@ -2629,7 +2192,7 @@ function renderParent(){
  <h3 style="margin-top:22px">各題型表現</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>題型</th><th>作答</th><th>正確率</th></tr></thead><tbody>${rows||"<tr><td colspan='3'>目前尚無紀錄</td></tr>"}</tbody></table></div>
  <h3 style="margin-top:22px">最近作答紀錄</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>時間</th><th>題型</th><th>題目</th><th>結果</th></tr></thead><tbody>${logs||"<tr><td colspan='4'>目前尚無紀錄</td></tr>"}</tbody></table></div>
  <div class="btn-row"><button class="btn" id="exportBtn">匯出完整紀錄 JSON</button><button class="btn secondary" id="resetBtn">清除本機紀錄</button></div><p class="small-note">紀錄保存在目前瀏覽器的本機儲存空間。完整匯出包含一般作答紀錄及故事題學習歷程；清除後無法復原，請先下載備份。</p></section>`;
- $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="space-math-capacity-v61-records.json";a.click();URL.revokeObjectURL(a.href)};
+ $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="space-math-capacity-v64-records.json";a.click();URL.revokeObjectURL(a.href)};
  $("#resetBtn").onclick=()=>{if(confirm("確定清除所有本機學習紀錄嗎？此操作無法復原。")){state.logs=[];state.storyLog=[];state.stars=0;state.xp=0;save();renderParent()}};
 }
 
@@ -2706,5 +2269,3 @@ render();
 </script>
 </body>
 </html>
-math3_v61.html
-目前顯示的是「math3_v61.html」。
