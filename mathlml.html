@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b3d">
-<title>太空數學冒險｜容量補給站 V79</title>
+<title>太空數學冒險｜容量補給站 V78</title>
 <style>
 :root{
   --navy:#101b3d;--navy2:#192952;--panel:#ffffff;--ink:#17213d;--muted:#64708a;
@@ -401,7 +401,7 @@ footer{color:#d7e2f8;text-align:center;font-size:13px;padding:10px 4px 0}
   </aside>
   <div class="workspace-main">
    <main id="main"></main>
-   <footer>太空補給站 V79・慢慢想、仔細看，每一次修正都是成長。</footer>
+   <footer>太空補給站 V78・慢慢想、仔細看，每一次修正都是成長。</footer>
   </div>
  </div>
 </div>
@@ -507,4 +507,881 @@ const compareBank = [
   {q:"3L900mL － 500mL 和 3L200mL，哪邊比較大？",left:"3L900mL－500mL",right:"3L200mL",relation:">",hint:"先算左邊：3900 － 500 ＝ 3400 毫升，再和右邊比較。"},
   {q:"5L750mL ＋ 450mL 和 6L400mL，哪邊比較大？",left:"5L750mL＋450mL",right:"6L400mL",relation:"<",hint:"先算左邊：5750 ＋ 450 ＝ 6200 毫升，再和右邊比較。"},
   {q:"5L300mL － 450mL 和 4L800mL－300mL，哪邊比較大？",left:"5L300mL－450mL",right:"4L800mL－300mL",relation:">",hint:"先算左邊：5300 － 450 ＝ 4850 毫升，再和右邊比較。"},
-  {q:"3L200mL ＋ 750mL 和 4L300mL，哪邊比較大？",left:"3L200mL＋750mL",right:"4L300mL
+  {q:"3L200mL ＋ 750mL 和 4L300mL，哪邊比較大？",left:"3L200mL＋750mL",right:"4L300mL",relation:"<",hint:"先算左邊：3200 ＋ 750 ＝ 3950 毫升，再和右邊比較。"},
+  {q:"3L950mL － 500mL 和 3L450mL，哪邊比較大？",left:"3L950mL－500mL",right:"3L450mL",relation:"=",hint:"先算左邊：3950 － 500 ＝ 3450 毫升，再和右邊比較。"},
+  {q:"3L700mL ＋ 150mL 和 4L150mL－300mL，哪邊比較大？",left:"3L700mL＋150mL",right:"4L150mL－300mL",relation:"=",hint:"先算左邊：3700 ＋ 150 ＝ 3850 毫升，再和右邊比較。"},
+  {q:"3L100mL － 700mL 和 2L200mL，哪邊比較大？",left:"3L100mL－700mL",right:"2L200mL",relation:">",hint:"先算左邊：3100 － 700 ＝ 2400 毫升，再和右邊比較。"},
+  {q:"2L750mL ＋ 400mL 和 3L350mL，哪邊比較大？",left:"2L750mL＋400mL",right:"3L350mL",relation:"<",hint:"先算左邊：2750 ＋ 400 ＝ 3150 毫升，再和右邊比較。"},
+  {q:"3L250mL － 450mL 和 2L750mL－300mL，哪邊比較大？",left:"3L250mL－450mL",right:"2L750mL－300mL",relation:">",hint:"先算左邊：3250 － 450 ＝ 2800 毫升，再和右邊比較。"},
+  {q:"2L300mL ＋ 800mL 和 3L450mL，哪邊比較大？",left:"2L300mL＋800mL",right:"3L450mL",relation:"<",hint:"先算左邊：2300 ＋ 800 ＝ 3100 毫升，再和右邊比較。"},
+  {q:"3L150mL － 650mL 和 2L500mL，哪邊比較大？",left:"3L150mL－650mL",right:"2L500mL",relation:"=",hint:"先算左邊：3150 － 650 ＝ 2500 毫升，再和右邊比較。"},
+  {q:"1L700mL ＋ 1L0mL 和 3L0mL－300mL，哪邊比較大？",left:"1L700mL＋1L0mL",right:"3L0mL－300mL",relation:"=",hint:"先算左邊：1700 ＋ 1000 ＝ 2700 毫升，再和右邊比較。"},
+  {q:"5L550mL － 450mL 和 4L900mL，哪邊比較大？",left:"5L550mL－450mL",right:"4L900mL",relation:">",hint:"先算左邊：5550 － 450 ＝ 5100 毫升，再和右邊比較。"},
+  {q:"1L400mL ＋ 250mL 和 1L850mL，哪邊比較大？",left:"1L400mL＋250mL",right:"1L850mL",relation:"<",hint:"先算左邊：1400 ＋ 250 ＝ 1650 毫升，再和右邊比較。"},
+  {q:"1L250mL － 550mL 和 650mL－300mL，哪邊比較大？",left:"1L250mL－550mL",right:"650mL－300mL",relation:">",hint:"先算左邊：1250 － 550 ＝ 700 毫升，再和右邊比較。"},
+  {q:"3L750mL ＋ 500mL 和 4L600mL，哪邊比較大？",left:"3L750mL＋500mL",right:"4L600mL",relation:"<",hint:"先算左邊：3750 ＋ 500 ＝ 4250 毫升，再和右邊比較。"},
+  {q:"5L150mL － 800mL 和 4L350mL，哪邊比較大？",left:"5L150mL－800mL",right:"4L350mL",relation:"=",hint:"先算左邊：5150 － 800 ＝ 4350 毫升，再和右邊比較。"},
+ {q:"1 公升 250 毫升 − 500 毫升",left:"1L250mL − 500mL",right:"500mL",relation:">",hint:"先算左邊：1L250mL－500mL＝750mL，再比較750和500。"},
+ {q:"1850 毫升和 1 公升 850 毫升，哪個比較大？",left:"1850mL",right:"1L850mL",relation:"=",hint:"1L850mL換成毫升是1850mL。"},
+ {q:"2 公升 80 毫升和 2080 毫升",left:"2L80mL",right:"2080mL",relation:"=",hint:"2L80mL就是2080mL。"},
+ {q:"1 公升 80 毫升和 980 毫升",left:"1L80mL",right:"980mL",relation:">"},
+ {q:"2 公升 350 毫升和 2350 毫升",left:"2L350mL",right:"2350mL",relation:"="},
+ {q:"1 公升 250 毫升－500毫升和 700 毫升",left:"1L250mL－500mL",right:"700mL",relation:">"},
+ {q:"3 公升和 2850 毫升",left:"3L",right:"2850mL",relation:">"},
+ {q:"1750 毫升和 1 公升 750 毫升",left:"1750mL",right:"1L750mL",relation:"="},
+ {q:"2 公升 40 毫升和 2040 毫升",left:"2L40mL",right:"2040mL",relation:"="},
+ {q:"950 毫升和 1 公升 50 毫升",left:"950mL",right:"1L50mL",relation:"<"},
+ {q:"900 毫升和 1 公升",left:"900mL",right:"1L",relation:"<",hint:"1L等於1000mL。"},
+ {q:"哪一個容量比較大？",opts:["2公升","1800毫升"],answer:"2公升",hint:"先把兩個容量換成相同單位再比較。"},
+ {q:"哪一個容量比較小？",opts:["950毫升","1公升"],answer:"950毫升",hint:"1公升等於1000毫升。"},
+ {q:"由小到大排列：",order:["800毫升","2公升","1500毫升"],answer:["800毫升","1500毫升","2公升"],hint:"先把公升換成毫升，再依照數量排序。"}
+];
+
+const jugBank=[
+ {title:"太空補給任務",values:[1000,1000,1000,300],answer:3300,mode:"ml",hint:"三個滿杯各是1000毫升，再加上300毫升。題目要你用毫升回答。"},
+ {title:"野餐飲料準備",values:[1000,1000,1000,1000,200],answer:4200,mode:"mixed",hint:"四個滿杯是4000毫升，再加上200毫升。"},
+ {title:"火箭基地儲水",values:[1000,1000,1000,400],answer:3400,mode:"mixed",hint:"三個滿杯各是1000毫升，最後再加上400毫升。"},
+ {title:"月球探險補水",values:[1000,1000,1000,1000,1000,600],answer:5600,mode:"ml",hint:"先算出五個滿杯，再加上600毫升，答案用毫升表示。"},
+ {title:"星際餐廳備料",values:[1000,1000,1000,1000,800],answer:4800,mode:"mixed",hint:"四個滿杯是4000毫升，再加上800毫升。"}
+];
+
+function load(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch{return d}}
+function save(){try{localStorage.setItem("space_stars",JSON.stringify(state.stars));localStorage.setItem("space_xp",JSON.stringify(state.xp));localStorage.setItem("space_logs",JSON.stringify(state.logs.slice(-300)));localStorage.setItem("space_story_log_v9",JSON.stringify(state.storyLog.slice(-300)))}catch{}}
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+  const decks={};function pickBank(bank,key,index){if(!decks[key]||decks[key].length!==bank.length||index%bank.length===0){let next=shuffle(bank);if(decks[key]&&next.length>1&&next[0]===decks[key][decks[key].length-1]){const t=next[0];next[0]=next[1];next[1]=t}decks[key]=next}return decks[key][index%bank.length]}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+const state = {mode:"story",index:0,correct:0,attempts:0,stars:load("space_stars",0),xp:load("space_xp",0),logs:load("space_logs",[]),storyLog:load("space_story_log_v9",[]),answered:false,current:null};
+let regroupMode=load("capacity_regroup_mode","both");
+let advanceTimer=null;
+
+function setMode(mode){
+ if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null}
+ $("#winModal").classList.remove("show");
+ state.mode=mode;state.index=0;state.answered=false;
+   if(mode==="olympiad"){olyIndex=Math.floor(Math.random()*olympiadBank.length);olyStep=-1;olyPracIndex=Math.floor(Math.random()*5);simLevelIdx=Math.floor(Math.random()*simLevels.length);lineIdx=Math.floor(Math.random()*lineBank.length);netIdx=Math.floor(Math.random()*netBank.length);trapIdx=Math.floor(Math.random()*trapBank.length);scaleIdx=Math.floor(Math.random()*scaleBank.length);simA=0;simB=0;simSteps=0;lineS1Done=false;netPicked=[];netDirDone=false;trapStruck=[];scaleS1Done=false;scaleS2Done=false;}
+ const modeNames={story:"故事應用題",calc:"容量計算",jug:"量杯讀刻度",convert:"單位換算",compare:"比較排序",olympiad:"奧數挑戰",parent:"學習紀錄"};
+ $("#modeTitle").textContent=modeNames[mode]||"";
+ document.querySelectorAll(".side-item").forEach(t=>t.classList.toggle("active",t.dataset.mode===mode));
+ render();
+}
+function shell(tag,title,story,body){return `<section class="card"><div class="question-tag">✦ ${tag}</div><h2>${title}</h2><div class="story">${story}</div>${body}</section>`}
+function feedback(msg,kind="info"){const el=$("#feedback");if(el){el.textContent=msg;el.className=`feedback show ${kind}`;colorizeCapacityText()}}
+function record(correct,answer,question,kind){state.attempts++;if(correct){state.correct++;state.stars++;state.xp+=10}else state.xp+=2;state.logs.push({date:new Date().toLocaleString("zh-TW"),timestamp:new Date().toISOString(),kind,question,answer:String(answer),correct});save()}
+function celebrate(){const layer=$("#confetti");layer.innerHTML="";layer.classList.add("show");const colors=["#f5bd4f","#ed78a6","#52c6df","#8c78e8","#55bd91"];for(let i=0;i<95;i++){const p=document.createElement("i");p.className="confetti";p.style.left=Math.random()*100+"%";p.style.background=colors[i%colors.length];p.style.animationDelay=Math.random()*.45+"s";p.style.setProperty("--drift",(Math.random()*220-110)+"px");p.style.transform=`rotate(${Math.random()*180}deg)`;layer.appendChild(p)}setTimeout(()=>layer.classList.remove("show"),2100)}
+function win(){
+ if(state.answered)return;
+ state.answered=true;
+ celebrate();
+ $("#winPraise").textContent=praises[Math.floor(Math.random()*praises.length)];
+ $("#winModal").classList.add("show");
+ if(advanceTimer)clearTimeout(advanceTimer);
+ advanceTimer=setTimeout(closeWin,2600);
+}
+function closeWin(){
+ if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null}
+ $("#winModal").classList.remove("show");
+ state.index++;state.answered=false;render();
+}
+function checkNumber(expected,question,kind,customWrong={}){if(state.answered)return;const input=$("#answerInput");if(!input)return;const raw=input.value.trim();if(raw===""){feedback("先填入你的答案，再按確認喔！","info");input.focus();return}const val=Number(raw);if(!Number.isFinite(val))return;const ok=val===expected;record(ok,raw,question,kind);if(ok){win()}else{const msg=customWrong[raw]||"再仔細想一想！可以先看看題目問的是公升還是毫升，再試一次。";feedback(msg,"try");input.select();}}
+function saveRegroupMode(){try{localStorage.setItem("capacity_regroup_mode",JSON.stringify(regroupMode))}catch{}}
+function getStoryPracticeBank(){
+ const needsCarry=item=>item.op==="+"&&item.a.m+item.b.m>=1000;
+ const needsBorrow=item=>item.op==="−"&&item.a.m<item.b.m;
+ if(regroupMode==="carry")return capacityAppBank.filter(needsCarry);
+ if(regroupMode==="borrow")return capacityAppBank.filter(needsBorrow);
+ if(regroupMode==="all")return capacityAppBank.filter(item=>!needsCarry(item)&&!needsBorrow(item));
+ return capacityAppBank.filter(item=>needsCarry(item)||needsBorrow(item));
+}
+function addBorrowLockBadges(fields){
+ fields.forEach(field=>{
+  if(field.parentElement.classList.contains("borrow-digit-wrap"))return;
+  const wrap=document.createElement("span");wrap.className="borrow-digit-wrap";
+  const badge=document.createElement("span");badge.className="borrow-lock-icon";
+  badge.setAttribute("aria-hidden","true");badge.textContent="🔒";
+  field.parentNode.insertBefore(wrap,field);
+  wrap.appendChild(field);wrap.appendChild(badge);
+ });
+}
+
+/* ---------- 1. Story Mode (Exact V61) ---------- */
+function renderStory(){
+ const practiceBank=getStoryPracticeBank();
+ const item=pickBank(practiceBank,"story:"+regroupMode,state.index);state.current=item;
+ const startedAt=Date.now();
+ const flow={placeValueCorrect:null,calcCorrect:null,finalAnswerCorrect:null,wrongAttempts:0,logged:false};
+ let selectedOp=null;
+ const operandDigit=(key,pos)=>{
+  const source=key==="first"?item.a:key==="second"?item.b:null;
+  if(!source)return "";
+  if(pos==="L")return source.L?String(source.L):"";
+  if(pos==="H")return String(Math.floor(source.m/100));
+  if(pos==="T")return String(Math.floor(source.m/10)%10);
+  return String(source.m%10);
+ };
+ const row=(label,key)=>`<div class="app-entry-row"><span class="app-entry-label">${label}</span><span class="op-placeholder">${key==="second"?`<span class="operation-pair" role="group" aria-label="選擇加法或減法"><button type="button" class="operation-option add" data-op="+" aria-pressed="false" aria-label="選擇加法">＋</button><button type="button" class="operation-option minus" data-op="−" aria-pressed="false" aria-label="選擇減法">－</button></span>`:""}</span><input class="digit blank" maxlength="1" inputmode="numeric" pattern="[0-9]*" data-row="${key}" data-pos="L" aria-label="${label} L" value="${operandDigit(key,"L")}"><input class="digit blank" maxlength="1" inputmode="numeric" pattern="[0-9]*" data-row="${key}" data-pos="H" aria-label="${label} mL百位" value="${operandDigit(key,"H")}"><input class="digit blank" maxlength="1" inputmode="numeric" pattern="[0-9]*" data-row="${key}" data-pos="T" aria-label="${label} mL十位" value="${operandDigit(key,"T")}"><input class="digit blank" maxlength="1" inputmode="numeric" pattern="[0-9]*" data-row="${key}" data-pos="O" aria-label="${label} mL個位" value="${operandDigit(key,"O")}"></div>`;
+ const fmt=(l,m)=>`${l?`<span class="unit-l">${l}公升</span>`:""}${m?`<span class="unit-ml">${m}毫升</span>`:""}`;
+ const qHtml=esc(item.q).replace(/(\d+) 公升(?: (\d+) 毫升)?/g,(_,l,m)=>fmt(l,m||0)).replace(/(\d+) 毫升/g,(_,m)=>fmt(0,m));
+ const storyPanel=`<section class="story-fixed-panel"><div class="story story-prompt">${qHtml}</div></section>`;
+ const answer=item.unit==="毫升"?`<div class="final-answer-line"><strong>答案</strong><label><input class="answer-input" id="appAnswer" inputmode="numeric" autocomplete="off" aria-label="答案"> mL</label></div>`:`<div class="final-answer-line"><strong>答案</strong><label><input class="answer-input" id="appAnswerL" inputmode="numeric" autocomplete="off" aria-label="答案 L"> L</label><label><input class="answer-input" id="appAnswerMl" inputmode="numeric" autocomplete="off" aria-label="答案 mL"> mL</label></div>`;
+ const mathPanel=`<section class="story-work-panel"><div class="app-math-panel"><div class="app-entry-head"><span>項目</span><span>符號</span><span class="liter-head">公升（L）</span><span class="ml-head">毫升（mL）</span></div><div class="app-entry-sub"><span></span><span></span><span></span><span>百位</span><span>十位</span><span>個位</span></div><div class="app-entry-row carry-row"><span class="app-entry-label">進／退位</span><span class="borrow-inline"><button type="button" class="borrow-switch" id="borrowToggle" role="switch" aria-checked="false" aria-label="借位開關"><span class="borrow-switch-track"><span class="borrow-switch-knob"></span></span><span class="borrow-switch-label">借位</span></button></span>${["L","H","T","O"].map(pos=>`<input class="digit carry-digit" maxlength="2" inputmode="numeric" pattern="[0-9]*" data-row="carry" data-pos="${pos}" aria-label="進退位${pos}">`).join("")}</div><div class="app-entry-row carry-row carry-row-extra"><span class="app-entry-label">備用標記</span><span></span>${["L","H","T","O"].map(pos=>`<input class="digit carry-digit" maxlength="2" inputmode="numeric" pattern="[0-9]*" data-row="carry2" data-pos="${pos}" aria-label="備用標記${pos}">`).join("")}</div>${row("第一個數","first")}${row("第二個數","second")}<div class="app-entry-rule"></div>${row("計算結果","calc")}</div></section>`;
+ const answerPanel=`<section class="story-answer-panel">${answer}<div id="storyFeedback" class="feedback" aria-live="polite"></div><div class="btn-row"><button type="button" class="btn green" id="checkApp">確認答案</button><button type="button" class="btn secondary" id="nextBtn">下一題</button></div></section>`;
+ $("#main").innerHTML=`<section class="card story-flow-card">${storyPanel}${mathPanel}${answerPanel}</section>`;
+ const msg=(text,good=false)=>{const el=$("#storyFeedback");el.textContent=text;el.className="feedback show "+(good?"good":"try");colorizeCapacityText()};
+ const logStoryAttempt=(correct,placeOK,calcOK,carryOK,answerOK,answerText="")=>{
+  const elapsed=Date.now()-startedAt;
+  state.storyLog.push({schemaVersion:11,startTime:startedAt,timeSpent:elapsed,placeValueCorrect:placeOK,calcCorrect:calcOK,carryMarkCorrect:carryOK,finalAnswerCorrect:answerOK,question:item.q,answer:answerText,correct,wrongAttempts:flow.wrongAttempts,elapsedSeconds:Math.round(elapsed/1000),loggedAt:new Date().toISOString()});
+  flow.logged=correct;record(correct,answerText||"尚未完成",item.q,"故事應用題");save();
+ };
+ const readDigits=name=>["L","H","T","O"].map(pos=>document.querySelector(`[data-row="${name}"][data-pos="${pos}"]`).value);
+ const toNumber=arr=>{const v=arr.map(x=>x===""?"0":x);return Number(v[0])*1000+Number(v.slice(1).join(""))};
+ let borrowMode=false;
+ const borrowToggle=$("#borrowToggle");
+ const borrowableInputs=[...document.querySelectorAll('.digit.blank[data-row="first"],.digit.blank[data-row="second"]')];
+ addBorrowLockBadges(borrowableInputs);
+ const syncBorrowMode=()=>{
+  borrowableInputs.forEach(el=>{
+   el.readOnly=borrowMode;el.classList.toggle("borrow-locked",borrowMode);
+   if(!borrowMode)el.classList.remove("borrow-struck");
+   if(borrowMode)el.blur();
+  });
+  borrowToggle.classList.toggle("is-on",borrowMode);
+  borrowToggle.setAttribute("aria-checked",String(borrowMode));
+  borrowToggle.setAttribute("aria-label",borrowMode?"關閉借位標記":"開啟借位標記");
+ };
+ syncBorrowMode();
+ borrowToggle.classList.toggle("borrow-unavailable",selectedOp!=="−");
+ borrowToggle.onclick=()=>{borrowMode=!borrowMode;syncBorrowMode()};
+ document.querySelectorAll(".operation-option").forEach(button=>button.addEventListener("click",()=>{
+  selectedOp=button.dataset.op;
+  document.querySelectorAll(".operation-option").forEach(b=>{
+   const active=b.dataset.op===selectedOp;
+   b.classList.toggle("selected",active);
+   b.setAttribute("aria-pressed",String(active));
+  });
+  borrowMode=selectedOp==="−";
+  syncBorrowMode();
+  borrowToggle.classList.toggle("borrow-unavailable",selectedOp!=="−");
+ }));
+ borrowableInputs.forEach(el=>{
+  el.addEventListener("pointerdown",e=>{if(borrowMode){e.preventDefault();if(el.value)el.classList.toggle("borrow-struck");el.blur()}});
+  el.addEventListener("click",e=>{if(borrowMode){e.preventDefault();if(e.detail===0)if(el.value)el.classList.toggle("borrow-struck");el.blur()}});
+  el.addEventListener("beforeinput",e=>{if(borrowMode)e.preventDefault()});
+  el.addEventListener("keydown",e=>{if(borrowMode){if(e.key===" "||e.key==="Enter")el.value&&el.classList.toggle("borrow-struck");e.preventDefault()}});
+ });
+ const digitInputs=[...document.querySelectorAll(".digit.blank,.carry-digit")];
+ const resultOrder=["O","T","H","L"].map(pos=>document.querySelector(`[data-row="calc"][data-pos="${pos}"]`));
+ digitInputs.forEach((el,i)=>{
+  el.addEventListener("input",()=>{
+   el.value=el.value.replace(/\D/g,"").slice(["carry","carry2"].includes(el.dataset.row)?-2:-1);
+   if(!el.value)return;
+   if(["carry","carry2"].includes(el.dataset.row)&&el.value.length===1)return;
+   if(el.dataset.row==="second"&&el.dataset.pos==="O"){resultOrder[0].focus();return}
+   if(el.dataset.row==="calc"){const idx=resultOrder.indexOf(el);if(idx>=0&&resultOrder[idx+1]){resultOrder[idx+1].focus();return}}
+   if(digitInputs[i+1])digitInputs[i+1].focus();
+  });
+  el.addEventListener("keydown",e=>{
+   if(e.key==="Backspace"&&!el.value){
+    const resultIndex=resultOrder.indexOf(el);
+    if(resultIndex>=0&&resultOrder[resultIndex+1]){e.preventDefault();resultOrder[resultIndex+1].focus();return}
+    if(digitInputs[i-1])digitInputs[i-1].focus();
+   }
+   if(e.key==="ArrowLeft"&&digitInputs[i-1]){e.preventDefault();digitInputs[i-1].focus()}
+   if(e.key==="ArrowRight"&&digitInputs[i+1]){e.preventDefault();digitInputs[i+1].focus()}
+  });
+ });
+ ["#appAnswer","#appAnswerL","#appAnswerMl"].forEach(sel=>{const el=$(sel);if(el)el.addEventListener("input",()=>el.value=el.value.replace(/\D/g,""))});
+ $("#nextBtn").onclick=()=>{state.index++;state.answered=false;render()};
+ $("#checkApp").onclick=()=>{
+  if(state.answered||flow.logged)return;
+  const f=readDigits("first"),ss=readDigits("second"),c=readDigits("calc");
+  if(f.every(x=>!x)||ss.every(x=>!x)||c.every(x=>!x)){
+   flow.wrongAttempts++;logStoryAttempt(false,false,false,null,null);
+   msg("請完成直式數字，再檢查進位或退位標記。");return;
+  }
+  const firstOK=toNumber(f)===item.a.L*1000+item.a.m;
+  const secondOK=toNumber(ss)===item.b.L*1000+item.b.m;
+  flow.placeValueCorrect=firstOK&&secondOK;
+  const av=item.a.L*1000+item.a.m,bv=item.b.L*1000+item.b.m;
+  if(!selectedOp){msg("先選擇 ＋ 或 －，再確認答案。");return;}
+  if(selectedOp!==item.op){
+   flow.wrongAttempts++;logStoryAttempt(false,flow.placeValueCorrect,false,null,null);
+   msg("請再看一次題目，確認應該使用加法還是減法。");return;
+  }
+  const computedTotal=item.op==="+"?av+bv:av-bv;
+  flow.calcCorrect=toNumber(c)===computedTotal;
+  const markOK=true;
+  if(!flow.placeValueCorrect){
+   flow.wrongAttempts++;logStoryAttempt(false,false,flow.calcCorrect,markOK,null);
+   msg("請對照題目，檢查 L 和 mL 的數字是否放在正確欄位。");return;
+  }
+  if(!flow.calcCorrect){
+   flow.wrongAttempts++;logStoryAttempt(false,true,flow.calcCorrect,markOK,null);
+   msg("再檢查直式的計算結果。");return;
+  }
+  const single=item.unit==="毫升";
+  const raw=single?$("#appAnswer").value.trim():($("#appAnswerL").value.trim()!==""&&$("#appAnswerMl").value.trim()!==""?`${$("#appAnswerL").value.trim()},${$("#appAnswerMl").value.trim()}`:"");
+  if(!raw){
+   flow.wrongAttempts++;logStoryAttempt(false,true,true,markOK,null);
+   msg("直式完成了，再填入答案。");return;
+  }
+  let finalOK=false,display="";
+  if(single){finalOK=Number(raw)===item.answer.L*1000+item.answer.m;display=raw+"mL"}
+  else{const [l,m]=raw.split(",").map(Number);finalOK=l===item.answer.L&&m===item.answer.m;display=`${l}L${m}mL`}
+  flow.finalAnswerCorrect=finalOK;
+  if(!finalOK){
+   flow.wrongAttempts++;logStoryAttempt(false,true,true,markOK,false,display);
+   msg("答案還差一點，再檢查數字和單位。");return;
+  }
+  logStoryAttempt(true,true,true,markOK,true,display);
+  msg("完成！",true);win();
+ };
+}
+
+/* ---------- 2. Calc Mode (Exact V61) ---------- */
+function renderCalc(){
+ const item=pickBank(calcBank,"calc",state.index);
+ const toParts=n=>({L:Math.floor(n/1000),m:n%1000});
+ const a=toParts(item.a),b=toParts(item.b);
+ const fmt=v=>`${v.L>0?`${v.L} L `:""}${v.m} mL`;
+ const fmtRich=v=>`${v.L>0?`<span class="capacity-l">${v.L} L</span> `:""}<span class="capacity-ml">${v.m} mL</span>`;
+ const row=(label,key)=>`<div class="app-entry-row"><span class="app-entry-label">${label}</span><span class="op-placeholder">${key==="second"?`<span class="operation-pair" role="group" aria-label="選擇加法或減法"><button type="button" class="operation-option add" data-op="+" aria-pressed="false" aria-label="選擇加法">＋</button><button type="button" class="operation-option minus" data-op="−" aria-pressed="false" aria-label="選擇減法">－</button></span>`:""}</span>${["L","H","T","O"].map(pos=>{
+  const num=key==="first"?a:key==="second"?b:null;
+  const digits=num?{L:num.L?String(num.L):"",H:String(Math.floor(num.m/100)),T:String(Math.floor(num.m/10)%10),O:String(num.m%10)}:{};
+  return `<input class="digit blank calc-digit ${num?"operand-filled":""}" maxlength="1" inputmode="numeric" data-row="${key}" data-pos="${pos}" aria-label="${label}${pos}" value="${num?digits[pos]:""}">`;
+ }).join("")}</div>`;
+ const switchHTML=`<button type="button" class="borrow-switch" id="calcBorrowToggle" role="switch" aria-checked="false" aria-label="開啟借位標記"><span class="borrow-switch-label">借位</span><span class="borrow-switch-track"><span class="borrow-switch-knob"></span></span></button>`;
+ const vertical=`<section class="story-work-panel calc-work-panel"><div class="app-math-panel">
+  <div class="app-entry-head"><span>項目</span><span>符號</span><span class="liter-head">公升（L）</span><span class="ml-head">毫升（mL）</span></div>
+  <div class="app-entry-sub"><span></span><span></span><span></span><span>百位</span><span>十位</span><span>個位</span></div>
+  <div class="app-entry-row carry-row"><span class="app-entry-label">進／退位</span><span class="borrow-inline">${switchHTML}</span>${["L","H","T","O"].map(pos=>`<input class="digit carry-digit calc-digit" maxlength="2" inputmode="numeric" data-row="carry" data-pos="${pos}" aria-label="進退位${pos}">`).join("")}</div>
+  <div class="app-entry-row carry-row carry-row-extra"><span class="app-entry-label">備用標記</span><span class="op-placeholder"></span>${["L","H","T","O"].map(pos=>`<input class="digit carry-digit calc-digit" maxlength="2" inputmode="numeric" data-row="carry2" data-pos="${pos}" aria-label="備用標記${pos}">`).join("")}</div>
+  ${row("第一個數","first")}${row("第二個數","second")}<div class="app-entry-rule"></div>${row("計算結果","calc")}
+ </div></section>`;
+ const question=`${fmt(a)} ${item.op} ${fmt(b)} =`;
+ $("#main").innerHTML=`<section class="card story-flow-card calc-flow-card">
+  <div class="calc-question-panel"><h2 class="calc-question-title">${item.title}</h2><div class="calc-equation"><span>${fmtRich(a)}</span><b>${item.op==="+"?"＋":"－"}</b><span>${fmtRich(b)}</span><strong>＝</strong><div class="calc-inline-answer" role="group" aria-label="容量計算答案"><label><input id="calcL" class="answer-input" inputmode="numeric" autocomplete="off" aria-label="答案公升"> <span class="capacity-l">L</span></label><label><input id="calcMl" class="answer-input" inputmode="numeric" autocomplete="off" aria-label="答案毫升"> <span class="capacity-ml">mL</span></label></div></div></div>
+  ${vertical}
+  <div id="feedback" class="feedback" aria-live="polite"></div>
+  <div class="btn-row"><button type="button" class="btn green" id="checkCalc">確認答案</button><button type="button" class="btn secondary" id="nextCalc">下一題</button></div>
+ </section>`;
+ let selectedOp=null;
+ let borrowMode=false;
+ const toggle=$("#calcBorrowToggle");
+ toggle.classList.toggle("borrow-unavailable",item.op!=="−");
+ const operands=[...document.querySelectorAll('.calc-flow-card .calc-digit[data-row="first"],.calc-flow-card .calc-digit[data-row="second"]')];
+ addBorrowLockBadges(operands);
+ const sync=()=>{
+  operands.forEach(el=>{el.readOnly=borrowMode;el.classList.toggle("borrow-locked",borrowMode);if(!borrowMode)el.classList.remove("borrow-struck");if(borrowMode)el.blur()});
+  toggle.classList.toggle("is-on",borrowMode);toggle.setAttribute("aria-checked",String(borrowMode));toggle.setAttribute("aria-label",borrowMode?"關閉借位標記":"開啟借位標記");
+ };
+ sync();
+ toggle.onclick=()=>{borrowMode=!borrowMode;sync()};
+ document.querySelectorAll(".operation-option").forEach(button=>button.addEventListener("click",()=>{
+  selectedOp=button.dataset.op;
+  document.querySelectorAll(".operation-option").forEach(option=>{
+   const active=option.dataset.op===selectedOp;
+   option.classList.toggle("selected",active);
+   option.setAttribute("aria-pressed",String(active));
+  });
+  borrowMode=selectedOp==="−";
+  toggle.classList.toggle("borrow-unavailable",selectedOp!=="−");
+  sync();
+ }));
+ operands.forEach(el=>{
+  el.addEventListener("pointerdown",e=>{if(borrowMode){e.preventDefault();if(el.value)el.classList.toggle("borrow-struck");el.blur()}});
+  el.addEventListener("click",e=>{if(borrowMode){e.preventDefault();if(e.detail===0)if(el.value)el.classList.toggle("borrow-struck");el.blur()}});
+  el.addEventListener("beforeinput",e=>{if(borrowMode)e.preventDefault()});
+  el.addEventListener("keydown",e=>{if(borrowMode){if(e.key==="Enter"||e.key===" ")el.value&&el.classList.toggle("borrow-struck");e.preventDefault()}});
+ });
+ const digitInputs=[...document.querySelectorAll('.calc-work-panel .calc-digit')];
+ const resultOrder=["O","T","H","L"].map(pos=>document.querySelector(`.calc-work-panel [data-row="calc"][data-pos="${pos}"]`));
+ digitInputs.forEach((el,i)=>{
+  el.addEventListener("input",()=>{
+   if(el.readOnly)return;
+   el.value=el.value.replace(/\D/g,"").slice(["carry","carry2"].includes(el.dataset.row)?-2:-1);
+   if(!el.value)return;
+   if(["carry","carry2"].includes(el.dataset.row)&&el.value.length===1)return;
+   if(el.dataset.row==="second"&&el.dataset.pos==="O"){resultOrder[0].focus();return}
+   if(el.dataset.row==="calc"){const j=resultOrder.indexOf(el);if(j>=0&&resultOrder[j+1]){resultOrder[j+1].focus();return}}
+   const next=digitInputs.slice(i+1).find(x=>!x.readOnly);if(next)next.focus();
+  });
+ });
+ ["#calcL","#calcMl"].forEach(sel=>$(sel).addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"")}));
+ $("#checkCalc").onclick=()=>{
+  if(state.answered)return;
+  if(!selectedOp){feedback("請先選擇 ＋ 或 －。","info");return}
+  if(selectedOp!==item.op){feedback("再看看題目的運算符號，選擇正確的 ＋ 或 －。","try");return}
+  const l=$("#calcL").value.trim(),m=$("#calcMl").value.trim();
+  if(l===""||m===""){feedback("請填寫答案的公升與毫升。","info");return}
+  if(Number(m)>=1000){feedback("毫升欄應小於 1000，請換算成公升。","try");return}
+  const readRow=key=>["L","H","T","O"].map(pos=>document.querySelector(`.calc-work-panel [data-row="${key}"][data-pos="${pos}"]`).value.trim());
+  const toMl=values=>Number(values[0]||0)*1000+Number((values.slice(1).map(v=>v||"0")).join(""));
+  const first=readRow("first"),second=readRow("second"),result=readRow("calc");
+  if(first.every(v=>!v)||second.every(v=>!v)||result.every(v=>!v)){
+   feedback("請先完成直式，再填寫最後答案。","info");return;
+  }
+  const placeOK=toMl(first)===item.a&&toMl(second)===item.b;
+  const calculationOK=toMl(result)===item.answer;
+  const actual=Number(l)*1000+Number(m),finalOK=actual===item.answer;
+  const ok=placeOK&&calculationOK&&finalOK;
+  record(ok,`${l}L${m}mL`,question,"容量計算");
+  if(ok){win();return}
+  feedback(!placeOK?"先檢查第一個數、第二個數的公升和毫升位值。":!calculationOK?"再檢查直式計算結果。":"最後答案與直式結果不一致，請再確認。","try");
+ };
+ $("#nextCalc").onclick=()=>{state.index++;state.answered=false;render()};
+}
+
+/* ---------- 3. Jug Mode ---------- */
+let jugSvgCounter=0;
+function jugSVG(value,max=1000,step=100,label="量杯"){
+ const clipId=`jugClip${++jugSvgCounter}`;
+ const W=190,H=270,x=38,y=15,w=104,h=220;
+ let marks="";
+ for(let v=0;v<=max;v+=step){
+  const yy=y+h-(v/max)*h;
+  const major=v%200===0;
+  marks+=`<line x1="${x+w}" y1="${yy}" x2="${x+w+(major?28:15)}" y2="${yy}" stroke="#52627d" stroke-width="${major?2.4:2}"/>`;
+  if(major)marks+=`<text x="${x+w+34}" y="${yy+5}" font-size="12" fill="#34445f">${v}</text>`;
+ }
+ const waterY=y+h-(value/max)*h;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}，水量${value}毫升">
+ <defs><clipPath id="${clipId}"><rect x="${x+3}" y="${y+3}" width="${w-6}" height="${h-6}"/></clipPath></defs>
+ <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#f7fcff" stroke="#6c89ad" stroke-width="4"/>
+ <rect x="${x+3}" y="${waterY}" width="${w-6}" height="${y+h-waterY-3}" fill="#66c8e8" opacity=".82" clip-path="url(#${clipId})"/>
+ <line x1="${x+3}" y1="${waterY}" x2="${x+w-3}" y2="${waterY}" stroke="#278dbb" stroke-width="3"/>
+ ${marks}
+ <text x="${x+w/2}" y="${y+h+24}" text-anchor="middle" font-size="12" fill="#2468c9">mL</text>
+ </svg>`;
+}
+function renderJug(){
+ const item=pickBank(jugBank,"jug",state.index);
+ const jugCards=item.values.map((v,i)=>`<div class="jug-card"><div class="jug">${jugSVG(v,1000,100,`第${i+1}個量杯`)}</div><div class="jug-label">量杯 ${i+1}</div></div>`).join("");
+ const answerUI=item.mode==="ml"
+  ? `<div class="final-answer-line"><strong>答案</strong><input class="answer-input" id="jugAnswer" inputmode="numeric" autocomplete="off" aria-label="答案"><span class="unit-ml">mL</span></div>`
+  : `<div class="final-answer-line"><strong>答案</strong><label><input class="answer-input" id="jugL" inputmode="numeric" autocomplete="off" aria-label="答案公升"> 公升</label><label><input class="answer-input" id="jugMl" inputmode="numeric" autocomplete="off" aria-label="答案毫升"> 毫升</label></div>`;
+ const q=item.mode==="ml"?"請問所有量杯合起來共有多少毫升？":"請問所有量杯合起來共有幾公升幾毫升？";
+ const body=`<div class="measuring-scroll"><div class="measuring-area multi-jugs">${jugCards}</div></div><div class="story jug-question">${q}</div>${answerUI}<div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn" id="checkJug">確認答案</button><button class="btn secondary" id="hintBtn">提示</button><button class="btn secondary" id="nextBtn">下一題</button></div>`;
+ $("#main").innerHTML=shell("量杯題",item.title,"觀察每個量杯的水面刻度，再計算全部的容量。",body);
+ $("#checkJug").onclick=()=>{
+  if(state.answered)return;
+  let got,display;
+  if(item.mode==="ml"){
+   const v=$("#jugAnswer").value.trim();if(v===""){feedback("請輸入答案喔！","info");return}
+   got=Number(v);display=`${v}毫升`;
+  }else{
+   const l=$("#jugL").value.trim(),m=$("#jugMl").value.trim();
+   if(l===""||m===""){feedback("公升和毫升都要填寫喔！","info");return}
+   got=Number(l)*1000+Number(m);display=`${l}公升${m}毫升`;
+  }
+  const ok=got===item.answer;
+  record(ok,display,item.title,"量杯題");
+  if(ok){win();return}
+  feedback(item.hint,"try");
+ };
+ ["#jugAnswer","#jugL","#jugMl"].forEach(sel=>{const el=$(sel);if(el)el.addEventListener("keydown",e=>{if(e.key==="Enter")$("#checkJug").click()})});
+ $("#hintBtn").onclick=()=>feedback(item.hint,"info");
+ $("#nextBtn").onclick=()=>{state.index++;render()};
+}
+
+/* ---------- 4. Convert Mode ---------- */
+function renderConvert(){
+ const item=pickBank(convertBank,"convert",state.index);
+ let body="";
+ if(item.extraAnswer!==undefined){
+  const prompt=item.q.replace(/等於幾公升幾毫升[？?]?/,`等於 <input class="answer-input inline-answer" id="convertL" inputmode="numeric" autocomplete="off" aria-label="答案公升"> 公升 <input class="answer-input inline-answer" id="convertMl" inputmode="numeric" autocomplete="off" aria-label="答案毫升"> 毫升`);
+  body=`<div class="convert-inline-question">${prompt}</div>`;
+ }else{
+  const prompt=item.q.replace(/(?:多少|幾)(毫升|公升)/,(_match,unit)=>`<input class="answer-input inline-answer" id="answerInput" inputmode="numeric" autocomplete="off" aria-label="答案"> ${unit}`);
+  const hasInput=prompt.includes('id="answerInput"');
+  body=`<div class="convert-inline-question">${hasInput?prompt:`${item.q} <input class="answer-input inline-answer" id="answerInput" inputmode="numeric" autocomplete="off" aria-label="答案"> ${item.unit}`}</div>`;
+ }
+ $("#main").innerHTML=shell("單位換算","公升和毫升變身！","",`${body}<div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn" id="checkBtn">確認答案</button><button class="btn secondary" id="hintBtn">提示</button><button class="btn secondary" id="nextBtn">下一題</button></div>`);
+ const singleUnitAnswer=$("#answerInput");if(singleUnitAnswer)singleUnitAnswer.classList.toggle("answer-liter",item.unit==="公升");
+ $("#checkBtn").onclick=()=>{
+  if(state.answered)return;
+  if(item.extraAnswer!==undefined){
+   const l=$("#convertL").value.trim(),m=$("#convertMl").value.trim();
+   if(l===""||m===""){feedback("公升和毫升都要填寫喔！","info");return}
+   const ok=Number(l)===item.answer&&Number(m)===item.extraAnswer;
+   record(ok,`${l}公升${m}毫升`,item.q,"單位換算");
+   if(ok){win()}else feedback(item.hint,"try");
+  }else checkNumber(item.answer,item.q,"單位換算");
+ };
+ ["#answerInput","#convertL","#convertMl"].forEach(sel=>{const el=$(sel);if(el)el.addEventListener("keydown",e=>{if(e.key==="Enter")$("#checkBtn").click()})});
+ $("#hintBtn").onclick=()=>feedback(item.hint,"info");
+ $("#nextBtn").onclick=()=>{state.index++;render()};
+}
+
+/* ---------- 5. Compare Mode ---------- */
+function renderCompare(){
+ const item=pickBank(compareBank,"compare",state.index);
+ if(item.relation){
+  let relation="<";
+  const colorUnits=(v)=>String(v).replace(/(\d+(?:\.\d+)?)L/g,'<span class="compare-l">$1L</span>').replace(/(\d+(?:\.\d+)?)mL/g,'<span class="compare-ml">$1mL</span>');
+  const body=`<div class="compare-equation"><div class="compare-side">${colorUnits(item.left)}</div><div class="compare-symbol-wrap"><button class="compare-toggle" id="relationToggle" aria-label="點擊切換比較符號">&lt;</button><span class="compare-tap-hint">點我切換</span></div><div class="compare-side">${colorUnits(item.right)}</div></div><div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn green" id="checkRelation">確認答案</button><button class="btn secondary" id="nextCompare">下一題</button></div>`;
+  $("#main").innerHTML=shell("容量比大小","選出正確的符號",item.q,body);
+  $("#relationToggle").classList.add("rel-less");
+  $("#relationToggle").onclick=()=>{relation=relation==="<"?">":relation===">"?"=":"<";$("#relationToggle").textContent=relation;$("#relationToggle").classList.remove("rel-less","rel-equal","rel-greater");$("#relationToggle").classList.add(relation==="<"?"rel-less":relation===">"?"rel-greater":"rel-equal")};
+  $("#checkRelation").onclick=()=>{if(state.answered)return;const ok=relation===item.relation;record(ok,relation,item.q,"容量比大小");if(ok)win();else feedback("再把兩邊換成相同單位，比較看看。","try")};
+  $("#nextCompare").onclick=()=>{state.index++;state.answered=false;render()};return
+ }
+ if(item.order){
+  const arr=shuffle(item.order);
+  const body=`<p class="sub">請使用上下按鈕，將容量由小到大排列。</p><div class="order-list" id="orderList">${arr.map(v=>`<div class="order-item" data-value="${v}"><button aria-label="往上" class="up">↑</button><button aria-label="往下" class="down">↓</button><b>${v}</b></div>`).join("")}</div><div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn" id="checkOrder">確認排序</button><button class="btn secondary" id="nextOrder">下一題</button></div>`;
+  $("#main").innerHTML=shell("容量排序","排排看，誰最小？",item.q,body);
+  $("#orderList").onclick=e=>{const row=e.target.closest(".order-item");if(!row)return;const prev=e.target.classList.contains("up")?row.previousElementSibling:e.target.classList.contains("down")?row.nextElementSibling:null;if(prev){if(e.target.classList.contains("up"))row.parentNode.insertBefore(row,prev);else row.parentNode.insertBefore(prev,row)}};
+  $("#checkOrder").onclick=()=>{if(state.answered)return;const vals=[...document.querySelectorAll(".order-item")].map(x=>x.dataset.value);const ok=vals.every((v,i)=>v===item.answer[i]);record(ok,vals.join("、"),item.q,"容量排序");if(ok)win();else feedback(item.hint,"try")};
+  $("#nextOrder").onclick=()=>{state.index++;state.answered=false;render()};return
+ }
+ const body=`<div class="choice-grid">${item.opts.map(o=>`<button class="choice" data-choice="${o}">${o}</button>`).join("")}</div><div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn secondary" id="nextChoice">下一題</button></div>`;
+ $("#main").innerHTML=shell("容量比較","哪一個比較符合題目？",item.q,body);
+ document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{if(state.answered)return;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");const val=b.dataset.choice;const ok=val===item.answer;record(ok,val,item.q,"容量比較");if(ok){b.classList.add("correct");win()}else feedback(item.hint,"try")});
+ $("#nextChoice").onclick=()=>{state.index++;state.answered=false;render()}
+}
+
+/* ---------- 6. Olympiad Mode (Exact V73) ---------- */
+function faucetSVG(isBig) {
+  const accent = isBig ? "#16a34a" : "#2563eb";
+  const dropColor = isBig ? "#22c55e" : "#38bdf8";
+  return `<svg viewBox="0 0 64 58" aria-hidden="true">
+    <rect x="4" y="14" width="22" height="10" rx="3" fill="#94a3b8"/>
+    <rect x="2" y="11" width="6" height="16" rx="2" fill="#64748b"/>
+    <rect x="22" y="8" width="12" height="6" rx="2" fill="#64748b"/>
+    <rect x="26" y="3" width="4" height="6" rx="1.5" fill="${accent}"/>
+    <rect x="19" y="1.5" width="18" height="4.5" rx="2.2" fill="${accent}"/>
+    <path d="M24 14 H36 Q46 14 46 24 V34 H36 V26 Q36 24 34 24 H24 Z" fill="#94a3b8"/>
+    <rect x="34.5" y="32.5" width="13" height="4.5" rx="2" fill="#64748b"/>
+    <rect x="8" y="16" width="14" height="2.2" rx="1" fill="#e2e8f0" opacity=".8"/>
+    <path class="faucet-drop" d="M41 40 C41 40 35.5 47.5 35.5 51.2 C35.5 54.4 38 56.5 41 56.5 C44 56.5 46.5 54.4 46.5 51.2 C46.5 47.5 41 40 41 40 Z" fill="${dropColor}"/>
+  </svg>`;
+}
+
+const olympiadBank = [
+  {
+    id: 1, title: "倒水量出 4 公升", tag: "倒水小偵探",
+    conds: ["有一個 5 公升的大水桶（沒有刻度）", "有一個 3 公升的小水桶（沒有刻度），水龍頭的水無限多"],
+    ask: "請問：要怎麼精準量出 4 公升的水？",
+    introDiagram: `<div class="oly-visual-caption">🗺️ 題目示意圖</div><div class="oly-target-badge">🚰 水龍頭無限供水 ｜ 🎯 目標：4 公升</div>
+      <div class="oly-buckets">
+        <div class="oly-bucket"><div class="oly-bucket-body" style="height:120px"><div class="oly-bucket-water" style="height:0%"></div><span class="oly-bucket-val">0 公升</span></div><div class="oly-bucket-label">5 公升大桶</div></div>
+        <div class="oly-bucket"><div class="oly-bucket-body" style="height:82px"><div class="oly-bucket-water" style="height:0%"></div><span class="oly-bucket-val">0 公升</span></div><div class="oly-bucket-label">3 公升小桶</div></div>
+      </div>`,
+    predict: { q: "先想一想：大桶裝滿 5 公升，倒出 3 公升後，還剩多少？", opts: ["1 公升", "2 公升", "3 公升"], answer: "2 公升", okMsg: "答對了！5 − 3 ＝ 2 公升，留下這個關鍵的 2 公升！", tryMsg: "再算一次喔：5 公升倒掉 3 公升，剩下多少？" },
+    steps: [
+      { title: "步驟 1：把 5 公升大水桶裝滿水", desc: "目前：大桶 5 公升、小桶 0 公升（目標 4 公升）。", visual: `<div class="oly-buckets"><div class="oly-bucket"><div class="oly-bucket-body" style="height:120px"><div class="oly-bucket-water" style="height:100%"></div><span class="oly-bucket-val">5 公升</span></div><div class="oly-bucket-label">5 公升桶（滿）</div></div><div class="oly-bucket"><div class="oly-bucket-body" style="height:82px"><div class="oly-bucket-water" style="height:0%"></div><span class="oly-bucket-val">0 公升</span></div><div class="oly-bucket-label">3 公升桶（空）</div></div></div>` },
+      { title: "步驟 2：用大桶倒滿小桶", desc: "5 − 3 ＝ 2 公升。目前：大桶剩 2 公升、小桶滿 3 公升。", visual: `<div class="oly-buckets"><div class="oly-bucket"><div class="oly-bucket-body" style="height:120px"><div class="oly-bucket-water" style="height:40%"></div><span class="oly-bucket-val">2 公升</span></div><div class="oly-bucket-label">5 公升桶（剩 2）</div></div><div class="oly-bucket"><div class="oly-bucket-body" style="height:82px"><div class="oly-bucket-water" style="height:100%"></div><span class="oly-bucket-val">3 公升</span></div><div class="oly-bucket-label">3 公升桶（滿）</div></div></div>` },
+      { title: "步驟 3：把 3 公升小水桶倒掉", desc: "清空小桶來暫存這 2 公升。目前：大桶 2 公升、小桶 0 公升。", visual: `<div class="oly-buckets"><div class="oly-bucket"><div class="oly-bucket-body" style="height:120px"><div class="oly-bucket-water" style="height:40%"></div><span class="oly-bucket-val">2 公升</span></div><div class="oly-bucket-label">5 公升桶（保留 2）</div></div><div class="oly-bucket"><div class="oly-bucket-body" style="height:82px"><div class="oly-bucket-water" style="height:0%"></div><span class="oly-bucket-val">0 公升</span></div><div class="oly-bucket-label">3 公升桶（倒空）</div></div></div>` },
+      { title: "步驟 4：把大桶的 2 公升倒進小桶", desc: "小桶還能再裝 1 公升。目前：大桶 0 公升、小桶 2 公升。", visual: `<div class="oly-buckets"><div class="oly-bucket"><div class="oly-bucket-body" style="height:120px"><div class="oly-bucket-water" style="height:0%"></div><span class="oly-bucket-val">0 公升</span></div><div class="oly-bucket-label">5 公升桶（倒空）</div></div><div class="oly-bucket"><div class="oly-bucket-body" style="height:82px"><div class="oly-bucket-water" style="height:67%"></div><span class="oly-bucket-val">2 公升</span></div><div class="oly-bucket-label">3 公升桶（還缺 1）</div></div></div>` },
+      { title: "步驟 5：再次把大桶裝滿水", desc: "準備倒出 1 公升給小桶。目前：大桶 5 公升、小桶 2 公升。", visual: `<div class="oly-buckets"><div class="oly-bucket"><div class="oly-bucket-body" style="height:120px"><div class="oly-bucket-water" style="height:100%"></div><span class="oly-bucket-val">5 公升</span></div><div class="oly-bucket-label">5 公升桶（裝滿）</div></div><div class="oly-bucket"><div class="oly-bucket-body" style="height:82px"><div class="oly-bucket-water" style="height:67%"></div><span class="oly-bucket-val">2 公升</span></div><div class="oly-bucket-label">3 公升桶（已有 2）</div></div></div>` },
+      { title: "步驟 6：大桶倒滿小桶 → 達成目標！", desc: "小桶只差 1 公升就滿了，所以 5 − 1 ＝ 4 公升。", visual: `<div class="oly-buckets"><div class="oly-bucket"><div class="oly-bucket-body" style="height:120px;border-color:#16a34a"><div class="oly-bucket-water" style="height:80%;background:linear-gradient(180deg,#4ade80,#16a34a)"></div><span class="oly-bucket-val">4 公升</span></div><div class="oly-bucket-label" style="color:#15803d">5 公升桶（剛好 4 公升！）</div></div><div class="oly-bucket"><div class="oly-bucket-body" style="height:82px"><div class="oly-bucket-water" style="height:100%"></div><span class="oly-bucket-val">3 公升</span></div><div class="oly-bucket-label">3 公升桶（滿）</div></div></div>`, answer: "🎉 大桶裡剛好剩下 4 公升的水！" }
+    ]
+  },
+  {
+    id: 2, title: "三個水壺合起來 5 公升", tag: "畫圖找答案",
+    conds: ["甲、乙、丙三個水壺合起來共有 5 公升", "甲比乙多 600 毫升", "乙比丙多 400 毫升"],
+    ask: "請問：甲、乙、丙三個水壺，各有多少毫升的水？",
+    introDiagram: `<div class="oly-visual-caption">🗺️ 題目示意圖（線段圖）</div>
+      <div class="oly-bar-row"><span class="oly-bar-name">丙</span><div class="oly-bar-track"><div class="oly-seg base">1 份</div></div></div>
+      <div class="oly-bar-row"><span class="oly-bar-name">乙</span><div class="oly-bar-track"><div class="oly-seg base">1 份</div><div class="oly-seg p400">＋400 毫升</div></div></div>
+      <div class="oly-bar-row"><span class="oly-bar-name">甲</span><div class="oly-bar-track"><div class="oly-seg base">1 份</div><div class="oly-seg p400">＋400 毫升</div><div class="oly-seg p600">＋600 毫升</div></div></div>
+      <div class="oly-target-badge">📦 合計：共 5 公升（5000 毫升）</div>`,
+    predict: { q: "先想一想：甲比乙多 600 毫升，乙又比丙多 400 毫升。甲比丙多多少？", opts: ["600 毫升", "1000 毫升", "200 毫升"], answer: "1000 毫升", okMsg: "答對了！400 ＋ 600 ＝ 1000 毫升！", tryMsg: "甲 ＞ 乙 ＞ 丙，兩段差距要合起來喔！" },
+    steps: [
+      { title: "步驟 1：統一單位，丙當作 1 份", desc: "先把 5 公升換成 5000 毫升。", visual: `<div class="oly-flow"><span class="oly-chip">5 公升 ＝ 5000 毫升</span><span class="oly-chip">丙當作 1 份</span></div>` },
+      { title: "步驟 2：算出乙和甲各比丙多多少", desc: "乙比丙多 400 毫升；甲比丙多 400 ＋ 600 ＝ 1000 毫升。", visual: `<div class="oly-flow"><span class="oly-chip">乙多 400 毫升</span><span class="oly-chip">甲多 1000 毫升</span></div>` },
+      { title: "步驟 3：扣掉多出來的部分，算出丙", desc: "5000 − 1400 ＝ 3600 毫升；3600 ÷ 3 ＝ 1200 毫升。", visual: `<div class="oly-flow"><span class="oly-chip">5000 − 1400 ＝ 3600</span><span class="oly-chip plus">丙 ＝ 1200 毫升</span></div>` },
+      { title: "步驟 4：由丙推回乙和甲", desc: "乙 ＝ 1200 ＋ 400 ＝ 1600 毫升；甲 ＝ 1600 ＋ 600 ＝ 2200 毫升。", visual: `<div class="oly-flow"><span class="oly-chip">丙 1200</span><span class="oly-chip">乙 1600</span><span class="oly-chip">甲 2200 毫升</span></div>`, answer: "🎉 甲 2200 毫升、乙 1600 毫升、丙 1200 毫升" }
+    ]
+  },
+  {
+    id: 3, title: "水量有變嗎？", tag: "水量變多還是變少",
+    conds: ["太空站原本有 3 公升 500 毫升的水", "第 1 天補入 800 毫升，第 2 天用掉 1 公升 200 毫升，第 3 天補進 400 毫升"],
+    ask: "請問：過了三天，太空站還有多少水？",
+    introDiagram: `<div class="oly-visual-caption">🗺️ 題目示意圖（水量變化）</div>
+      <div class="oly-flow"><span class="oly-chip">原本 3500 毫升</span><span>→</span><span class="oly-chip plus">＋800</span><span>→</span><span class="oly-chip minus">−1200</span><span>→</span><span class="oly-chip plus">＋400</span></div>`,
+    predict: { q: "先猜猜看：三天後的水，比一開始多、少，還是一樣？", opts: ["變多", "變少", "不變"], answer: "不變", okMsg: "眼力真好！補進 1200、用掉 1200，剛好抵消！", tryMsg: "把補進的 800 和 400 合起來比比看！" },
+    steps: [
+      { title: "步驟 1：寫出每天變化", desc: "＋800 毫升、−1200 毫升、＋400 毫升。", visual: `<div class="oly-flow"><span class="oly-chip plus">＋800</span><span class="oly-chip minus">−1200</span><span class="oly-chip plus">＋400</span></div>` },
+      { title: "步驟 2：先算補進的總和", desc: "800 ＋ 400 ＝ 1200 毫升。", visual: `<div class="oly-flow"><span class="oly-chip plus">＋800 ＋ 400 ＝ ＋1200 毫升</span></div>` },
+      { title: "步驟 3：補進與用掉互相抵消", desc: "1200 − 1200 ＝ 0 毫升，水量不變！", visual: `<div class="oly-flow"><span class="oly-chip zero">最後的變化 0 毫升</span></div>`, answer: "🎉 現在共有 3 公升 500 毫升" }
+    ]
+  },
+  {
+    id: 4, title: "找出原本有多少", tag: "找出用不到的話",
+    conds: ["一桶果汁喝掉一半後，還剩下 1 公升 750 毫升", "後來又再倒出 900 毫升"],
+    ask: "請問：還沒喝之前，這桶果汁有多少毫升？",
+    introDiagram: `<div class="oly-visual-caption">🗺️ 題目示意圖</div>
+      <div class="oly-barrel-wrap"><div class="oly-barrel"><div class="oly-barrel-top">一半喝掉</div><div class="oly-barrel-bottom">一半剩<br>1 公升 750 毫升</div></div><span class="oly-chip dashed">再倒出 900 毫升</span></div>`,
+    predict: { q: "想算出「原本共有多少」，會用到「再倒出 900 毫升」嗎？", opts: ["會用到", "不會用到"], answer: "不會用到", okMsg: "太敏銳了！你找出用不到的話了！", tryMsg: "題目問的是「原本」，不是「後來」喔！" },
+    steps: [
+      { title: "步驟 1：排除用不到的資訊", desc: "「再倒出 900 毫升」是後來的動作，跟原本無關。", visual: `<div class="oly-flow"><span class="oly-chip trap">再倒出 900 毫升（用不到的資訊）</span></div>` },
+      { title: "步驟 2：換成毫升", desc: "1 公升 750 毫升 ＝ 1750 毫升（一半）。", visual: `<div class="oly-flow"><span class="oly-chip">一半 ＝ 1750 毫升</span></div>` },
+      { title: "步驟 3：一半 × 2 還原整桶", desc: "1750 ＋ 1750 ＝ 3500 毫升。", visual: `<div class="oly-flow"><span class="oly-chip plus">3500 毫升</span></div>`, answer: "🎉 原本共有 3500 毫升" }
+    ]
+  },
+  {
+    id: 5, title: "一樣多的交換天平推理", tag: "一樣多的交換",
+    conds: ["1 大瓶果汁 ＝ 3 小罐果汁", "2 小罐果汁 ＝ 600 毫升"],
+    ask: "請問：2 大瓶加上 1 小罐，一共有幾公升幾毫升？",
+    introDiagram: `<div class="oly-visual-caption">🗺️ 題目示意圖</div>
+      <div class="oly-scale-eq">🍾 1 大瓶 ＝ 🥫🥫🥫 3 小罐</div>
+      <div class="oly-scale-eq">🥫🥫 2 小罐 ＝ 600 毫升</div>
+      <div class="oly-scale-eq ask">❓ 🍾🍾 2 大瓶 ＋ 🥫 1 小罐 ＝ ？</div>`,
+    predict: { q: "先想一想：兩個小罐共有 600 毫升，一個小罐有多少？", opts: ["200 毫升", "300 毫升", "400 毫升"], answer: "300 毫升", okMsg: "答對了！1 小罐 ＝ 300 毫升！", tryMsg: "把 600 毫升平均分成 2 罐喔！" },
+    steps: [
+      { title: "步驟 1：先算 1 小罐", desc: "600 ÷ 2 ＝ 300 毫升。", visual: `<div class="oly-flow"><span class="oly-chip plus">1 小罐 ＝ 300 毫升</span></div>` },
+      { title: "步驟 2：再算 1 大瓶", desc: "3 × 300 ＝ 900 毫升。", visual: `<div class="oly-flow"><span class="oly-chip plus">1 大瓶 ＝ 900 毫升</span></div>` },
+      { title: "步驟 3：計算 2 大瓶 ＋ 1 小罐", desc: "1800 ＋ 300 ＝ 2100 毫升 ＝ 2 公升 100 毫升。", visual: `<div class="oly-flow"><span class="oly-chip plus">2 公升 100 毫升</span></div>`, answer: "🎉 合起來是 2 公升 100 毫升" }
+    ]
+  }
+];
+
+const simLevels = [
+  { id: 1, tag: "入門", capA: 7, capB: 3, target: 4, hint: "先把 7 公升大桶裝滿，倒滿 3 公升小桶，大桶裡就剛好剩下 4 公升囉！" },
+  { id: 2, tag: "基礎", capA: 5, capB: 3, target: 4, hint: "先把 5 公升裝滿倒給 3 公升，大桶留下 2 公升；把小桶倒掉，2 公升倒進去，再裝滿 5 公升倒滿小桶（倒掉 1 公升）就得到 4 公升！" },
+  { id: 3, tag: "基礎", capA: 7, capB: 5, target: 4, hint: "7 − 5 ＝ 2 公升！先把 2 公升倒進小桶，再裝滿大桶倒滿小桶（倒掉 3 公升），大桶就剩下 4 公升喔！" },
+  { id: 4, tag: "暖身", capA: 8, capB: 5, target: 3, hint: "直接把 8 公升大桶裝滿，倒滿 5 公升小桶，大桶剩下 8 − 5 ＝ 3 公升！" },
+  { id: 5, tag: "進階", capA: 9, capB: 4, target: 6, hint: "先裝滿 9 公升大桶，分兩次倒滿 4 公升小桶，會剩下 1 公升；把 1 公升放到小桶，再裝滿 9 公升倒滿小桶（倒掉 3 公升）就剛好 6 公升！" },
+  { id: 6, tag: "進階", capA: 8, capB: 3, target: 4, hint: "先先裝滿 8 公升大桶，分兩次倒滿 3 公升小桶留下 2 公升，再倒進小桶（剩 1 公升空位），再裝滿 8 公升倒掉 1 公升變 7，再倒一次 3 公升就是 4 公升！" },
+  { id: 7, tag: "挑戰", capA: 10, capB: 6, target: 2, hint: "先裝滿 6 公升倒進 10 公升大桶；再裝滿 6 公升倒滿大桶，小桶裡剛好剩下 2 公升喔！" },
+  { id: 8, tag: "大師", capA: 11, capB: 4, target: 6, hint: "試試先把 11 公升倒兩次 4 公升留下 3 公升，放到小桶（剩 1 公升空位），再裝滿 11 公升倒掉 1 公升變 10，最後倒掉 4 公升就是 6 公升！" }
+];
+
+const lineBank = [
+  { tag: "基礎", title: "甲、乙兩個水壺共有 3000 毫升。甲比乙多 600 毫升。", hint: "先把甲多出來的 600 毫升扣掉，剩下的 2400 毫升剛好是「2 份一樣長的乙」，再除以 2 就能算出乙！", bars: [{ name: "乙", segs: [{ cls: "base", text: "1 份" }] }, { name: "甲", segs: [{ cls: "base", text: "1 份" }, { cls: "p600", text: "＋600", extra: true }] }], step1Text: "先減掉比較多的 600 毫升：3000 − 600 ＝", step1Ans: 2400, step2Text: "乙 ＝", step2A: 1200, step2Label2: "毫升，甲 ＝", step2B: 1800, hint1: "再算算看：3000 − 600 是多少？", hint2: "提示：乙 ＝ 2400 ÷ 2 ＝ 1200，甲 ＝ 1200 ＋ 600。" },
+  { tag: "進階", title: "三個水壺共有 5000 毫升。甲比乙多 600 毫升，乙比丙多 400 毫升。", hint: "把最小的丙當作 1 份：乙多 400，甲多 400＋600＝1000，全部多出 1400 毫升。扣掉 1400 後除以 3 就是丙！", bars: [{ name: "丙", segs: [{ cls: "base", text: "1 份" }] }, { name: "乙", segs: [{ cls: "base", text: "1 份" }, { cls: "p400", text: "＋400", extra: true }] }, { name: "甲", segs: [{ cls: "base", text: "1 份" }, { cls: "p400", text: "＋400", extra: true }, { cls: "p600", text: "＋600", extra: true }] }], step1Text: "扣掉多出的 1400 毫升：5000 − 1400 ＝", step1Ans: 3600, step2Text: "丙 ＝", step2A: 1200, step2Label2: "毫升，甲 ＝", step2B: 2200, hint1: "400 ＋ (400＋600) ＝ 1400，5000 − 1400 ＝ ？", hint2: "提示：丙 ＝ 3600 ÷ 3 ＝ 1200，甲 ＝ 1200 ＋ 1000。" },
+  { tag: "挑戰", title: "三個水壺共有 6000 毫升。甲比乙多 800 毫升，乙比丙多 500 毫升。", hint: "乙比丙多 500，甲比丙多 500＋800＝1300，總共多出 1800 毫升。先算 6000 − 1800 ＝ 4200，再除以 3 算出丙！", bars: [{ name: "丙", segs: [{ cls: "base", text: "1 份" }] }, { name: "乙", segs: [{ cls: "base", text: "1 份" }, { cls: "p400", text: "＋500", extra: true }] }, { name: "甲", segs: [{ cls: "base", text: "1 份" }, { cls: "p400", text: "＋500", extra: true }, { cls: "p600", text: "＋800", extra: true }] }], step1Text: "乙多 500、甲多 1300，扣掉 1800：6000 − 1800 ＝", step1Ans: 4200, step2Text: "丙 ＝", step2A: 1400, step2Label2: "毫升，乙 ＝", step2B: 1900, hint1: "500 ＋ 1300 ＝ 1800，6000 − 1800 ＝ ？", hint2: "提示：丙 ＝ 4200 ÷ 3 ＝ 1400，乙 ＝ 1400 ＋ 500。" }
+];
+
+const netBank = [
+  { tag: "基礎", title: "基地原本有 4 公升 200 毫升的水。請點選下面的卡片，看看水量怎麼變。", hint: "把三張卡片都點亮看看：減少合起來是 700＋500＝1200 毫升，增加是 1200 毫升，剛好抵消！", cards: [{ type: "minus", val: 700, label: "上午用掉", text: "700 毫升" }, { type: "plus", val: 1200, label: "下午補進", text: "1 公升 200 毫升" }, { type: "minus", val: 500, label: "晚上用掉", text: "500 毫升" }], dir: "same", ansL: 4, ansM: 200, dirHint: "用掉 700＋500＝1200，補進 1200，一樣多喔！", ansHint: "水量不變，所以還是 4 公升 200 毫升。" },
+  { tag: "進階", title: "水箱一開始有 3 公升 500 毫升的水。接著發生下面三件事：", hint: "增加的 900＋400＝1300 毫升，減掉減少的 600 毫升，代表淨增加 700 毫升！再用 3500＋700。", cards: [{ type: "plus", val: 900, label: "早上補入", text: "900 毫升" }, { type: "minus", val: 600, label: "中午用掉", text: "600 毫升" }, { type: "plus", val: 400, label: "下午補入", text: "400 毫升" }], dir: "more", ansL: 4, ansM: 200, dirHint: "補入 900＋400＝1300，用掉 600，淨增加 700 毫升！", ansHint: "3500 ＋ 700 ＝ 4200 毫升 ＝ 4 公升 200 毫升。" },
+  { tag: "挑戰", title: "太空站一開始有 5 公升水，接著發生下面四件事：", hint: "用掉共有 800＋1200＝2000 毫升，補入共有 500＋300＝800 毫升，淨減少 1200 毫升，用 5000−1200 就能算出答案！", cards: [{ type: "minus", val: 800, label: "第 1 次用掉", text: "800 毫升" }, { type: "plus", val: 500, label: "第 2 次補入", text: "500 毫升" }, { type: "minus", val: 1200, label: "第 3 次用掉", text: "1 公升 200 毫升" }, { type: "plus", val: 300, label: "第 4 次補入", text: "300 毫升" }], dir: "less", ansL: 3, ansM: 800, dirHint: "用掉共 2000 毫升，補入共 800 毫升，淨減少 1200 毫升！", ansHint: "5000 − 1200 ＝ 3800 毫升 ＝ 3 公升 800 毫升。" }
+];
+
+const trapBank = [
+  { tag: "基礎", title: "找出跟答案沒關係的那句話，點一下把它劃掉！", hint: "這題問的是「鮮奶」原本有多少毫升，所以買「果汁」那句話是來搗蛋的！", sents: [{ text: "一瓶鮮奶喝掉一半後，剩下 850 毫升。", trap: false }, { text: "媽媽後來又買了 1 公升的果汁。", trap: true }, { text: "請問這瓶鮮奶原本有多少毫升？", trap: false }], needCount: 1, eqText: "鮮奶原本：850 × 2 ＝", ans: 1700, okMsg: "抓到了！買果汁跟鮮奶原本有多少無關！", hint2: "850 毫升是「一半」，整瓶就是 850 ＋ 850。" },
+  { tag: "進階", title: "要算原本有多少水，哪句話用不到？點一下！", hint: "題目問的是「原本」的水量，所以「後來」才倒掉的 900 毫升完全不用管它！", sents: [{ text: "一桶水用掉一半後，還剩下 1 公升 400 毫升。", trap: false }, { text: "後來清潔時又倒掉 900 毫升。", trap: true }, { text: "請問這桶水「原本」有多少毫升？", trap: false }], needCount: 1, eqText: "這桶水原本：1400 × 2 ＝", ans: 2800, okMsg: "答對了！後來倒掉的 900 毫升是用不到的資訊！", hint2: "1 公升 400 毫升＝1400 毫升，整桶是 1400 × 2。" },
+  { tag: "挑戰", title: "這題藏了 2 個用不到的資訊！請把它們都劃掉！", hint: "這題問的是紅茶「原本」的容量，所以「空桶子重量」和「後來拿走」這兩句都用不到喔！", sents: [{ text: "一桶紅茶倒出一半後，還剩下 2 公升 100 毫升。", trap: false }, { text: "空桶子本身的重量是 500 公克。", trap: true }, { text: "妹妹後來又拿走 600 毫升。", trap: true }, { text: "請問這桶紅茶「原本」有多少毫升？", trap: false }], needCount: 2, eqText: "紅茶原本：2100 × 2 ＝", ans: 4200, okMsg: "全部抓到了！桶子重量和後來拿走都跟原本容量無關！", hint2: "2 公升 100 毫升＝2100 毫升，原本是 2100 × 2。" }
+];
+
+const scaleBank = [
+  { tag: "基礎", title: "2 小壺 ＝ 600 毫升；1 大壺 ＝ 2 小壺。", hint: "先從最簡單的地方開始：2 小壺是 600 毫升，平均分成 2 份就能算出 1 小壺是 300 毫升！", s1Icon: "🫖🫖 2 小壺 ＝ 600 毫升", s1Text: "1 小壺 ＝", s1Ans: 300, s2Icon: "🏺 1 大壺 ＝ 🫖🫖 2 小壺", s2Text: "1 大壺 ＝", s2Ans: 600, s3Icon: "🏺 1 大壺 ＋ 🫖 1 小壺 ＝ ？", s3Text: "合起來 ＝", s3Ans: 900 },
+  { tag: "進階", title: "1 大瓶 ＝ 3 小罐；2 小罐 ＝ 600 毫升。", hint: "先算 1 小罐＝600÷2＝300 毫升；再算 1 大瓶＝3×300＝900 毫升；最後把 1 大瓶加上 2 小罐（600）！", s1Icon: "🥫🥫 2 小罐 ＝ 600 毫升", s1Text: "1 小罐 ＝", s1Ans: 300, s2Icon: "🍾 1 大瓶 ＝ 🥫🥫🥫 3 小罐", s2Text: "1 大瓶 ＝", s2Ans: 900, s3Icon: "🍾 1 大瓶 ＋ 🥫🥫 2 小罐 ＝ ？", s3Text: "合起來 ＝", s3Ans: 1500 },
+  { tag: "挑戰", title: "先知道：2 杯共有 400 毫升；1 壺可以裝 3 杯；1 桶可以裝 2 壺。", hint: "一層一層往上算：1 杯＝200 毫升 → 1 壺＝3×200＝600 毫升 → 1 桶＝2 壺＝1200 毫升 → 最後加 1 壺（600）！", s1Icon: "🥛🥛 2 杯 ＝ 400 毫升", s1Text: "1 杯 ＝", s1Ans: 200, s2Icon: "🫖 1 壺 ＝ 🥛🥛🥛 3 杯", s2Text: "1 壺 ＝", s2Ans: 600, s3Icon: "🪣 1 桶（2 壺）＋ 🫖 1 壺 ＝ ？", s3Text: "合起來 ＝", s3Ans: 1800 }
+];
+
+let olyTab = "practice", olyIndex = 0, olyStep = -1, olyPracIndex = 0, showHint = false;
+let simLevelIdx = 0, simA = 0, simB = 0, simSteps = 0, simCleared = load("v75_sim_cleared", {});
+let simLast = "點選上方水龍頭裝水，或直接按下方按鈕倒水！";
+let lineIdx = 0, lineS1Done = false, lineCleared = {};
+let netIdx = 0, netPicked = [], netDirDone = false, netCleared = {};
+let trapIdx = 0, trapStruck = [], trapCleared = {};
+let scaleIdx = 0, scaleS1Done = false, scaleS2Done = false, scaleCleared = {};
+
+function renderOlympiad() {
+  const modeSwitch = `<div class="oly-mode-switch" role="tablist">
+    <button type="button" class="oly-mode-btn ${olyTab === "teach" ? "active" : ""}" id="olyTabTeach">📖 先學一題（5 題）</button>
+    <button type="button" class="oly-mode-btn ${olyTab === "practice" ? "active" : ""}" id="olyTabPrac">🎮 動手挑戰（5 類）</button>
+  </div>`;
+  const content = olyTab === "teach" ? renderOlyTeach() : renderOlyPractice();
+  $("#main").innerHTML = `<section class="card oly-card">${modeSwitch}${content}</section>`;
+  $("#olyTabTeach").onclick = () => { olyTab = "teach"; showHint = false; renderOlympiad(); };
+  $("#olyTabPrac").onclick = () => { olyTab = "practice"; showHint = false; renderOlympiad(); };
+  if (olyTab === "teach") bindOlyTeach();
+  else bindOlyPractice();
+}
+
+function renderOlyTeach() {
+  const item = olympiadBank[olyIndex];
+  const totalSteps = item.steps.length;
+  const pills = olympiadBank.map((q, i) => `<button type="button" class="oly-pill ${i === olyIndex ? "active" : ""}" data-oly-idx="${i}">第 ${i + 1} 題</button>`).join("");
+  if (olyStep === -1) {
+    const p = item.predict;
+    const optsHtml = p.opts.map(o => `<button type="button" class="oly-opt" data-opt="${esc(o)}">${esc(o)}</button>`).join("");
+    const condsHtml = (item.conds || []).map(c => `<li>${esc(c)}</li>`).join("");
+    return `<div class="oly-selector">${pills}</div>
+      <div class="oly-open-area">
+        <div class="oly-step-badge">先學一題｜${esc(item.tag)}</div>
+        <h2 class="oly-step-title">第 ${item.id} 題：${esc(item.title)}</h2>
+        <ul class="oly-cond-list">${condsHtml}<li class="oly-q-ask">${esc(item.ask)}</li></ul>
+        <div class="oly-visual">${item.introDiagram}</div>
+        <div class="oly-predict-box"><div class="oly-predict-q">🤔 ${esc(p.q)}</div><div class="oly-predict-opts">${optsHtml}</div><div class="oly-predict-fb" id="olyPredictFb"></div></div>
+        <div class="btn-row" style="justify-content:center;margin-top:12px"><button type="button" class="btn green" id="olyStartBtn">一步一步看解法 →</button></div>
+      </div>`;
+  }
+  const s = item.steps[olyStep];
+  const isLast = olyStep === totalSteps - 1;
+  const dots = item.steps.map((_, i) => `<span class="oly-dot ${i < olyStep ? "done" : i === olyStep ? "active" : ""}">${i + 1}</span>`).join("");
+  return `<div class="oly-selector">${pills}</div>
+    <div class="oly-open-area">
+      <div class="oly-stage-dots">${dots}</div>
+      <div class="oly-step-badge">第 ${olyStep + 1} 步／共 ${totalSteps} 步</div>
+      <h3 class="oly-step-title">${esc(s.title)}</h3>
+      <div class="oly-visual">${s.visual}</div>
+      <p class="oly-step-desc">${esc(s.desc)}</p>
+      ${s.answer ? `<div class="oly-ans-banner">${esc(s.answer)}</div>` : ""}
+      ${isLast ? `<div class="oly-try-box"><p>你剛學會招式了，換你上場破關！</p><button type="button" class="btn green" id="olyTrySimilarBtn">換你試試看！類似題挑戰 →</button></div>` : ""}
+      <div class="oly-nav-row">
+        <button type="button" class="btn secondary" id="olyPrevBtn">${olyStep === 0 ? "← 回到題目" : "← 上一步"}</button>
+        ${isLast ? `<button type="button" class="btn" id="olyNextQBtn">${olyIndex < olympiadBank.length - 1 ? "看下一題教學 →" : "去動手挑戰 🎮"}</button>` : `<button type="button" class="btn" id="olyNextBtn">下一步 →</button>`}
+      </div>
+    </div>`;
+}
+
+function bindOlyTeach() {
+  const item = olympiadBank[olyIndex];
+  document.querySelectorAll(".oly-pill").forEach(btn => { btn.onclick = () => { olyIndex = Number(btn.dataset.olyIdx); olyStep = -1; renderOlympiad(); }; });
+  document.querySelectorAll(".oly-opt").forEach(btn => {
+    btn.onclick = () => {
+      const fb = $("#olyPredictFb");
+      document.querySelectorAll(".oly-opt").forEach(b => b.classList.remove("picked-ok", "picked-try"));
+      if (btn.dataset.opt === item.predict.answer) { btn.classList.add("picked-ok"); fb.textContent = "🎉 " + item.predict.okMsg; fb.className = "oly-predict-fb ok"; }
+      else { btn.classList.add("picked-try"); fb.textContent = "💡 " + item.predict.tryMsg; fb.className = "oly-predict-fb try"; }
+    };
+  });
+  if ($("#olyStartBtn")) $("#olyStartBtn").onclick = () => { olyStep = 0; renderOlympiad(); };
+  if ($("#olyPrevBtn")) $("#olyPrevBtn").onclick = () => { olyStep--; renderOlympiad(); };
+  if ($("#olyNextBtn")) $("#olyNextBtn").onclick = () => { olyStep++; renderOlympiad(); };
+  if ($("#olyTrySimilarBtn")) $("#olyTrySimilarBtn").onclick = () => { olyTab = "practice"; olyPracIndex = olyIndex; showHint = false; renderOlympiad(); };
+  if ($("#olyNextQBtn")) $("#olyNextQBtn").onclick = () => { if (olyIndex < olympiadBank.length - 1) { olyIndex++; olyStep = -1; } else { olyTab = "practice"; olyPracIndex = 0; } showHint = false; renderOlympiad(); };
+}
+
+function renderCtrlBar(curIdx, totalLen, isWon, hintText) {
+  return `${showHint ? `<div class="oly-hint-box">💡 <strong>提示：</strong>${esc(hintText)}</div>` : ""}
+    <div class="oly-ctrl-bar">
+      <button type="button" class="btn secondary" id="ctrlPrev" ${curIdx === 0 ? "disabled" : ""}>← 上一題</button>
+      <button type="button" class="btn amber" id="ctrlHint">${showHint ? "💡 隱藏提示" : "💡 看提示"}</button>
+      <button type="button" class="btn secondary" id="ctrlReset">重來</button>
+      <button type="button" class="btn ${isWon ? "green" : ""}" id="ctrlNext">${curIdx < totalLen - 1 ? "下一題 →" : "完成本類 →"}</button>
+    </div>`;
+}
+
+function renderOlyPractice() {
+  const labels = ["1. 倒水模擬", "2. 線段填空", "3. 淨變化", "4. 劃掉陷阱", "5. 天平代換"];
+  const pills = labels.map((lb, i) => `<button type="button" class="oly-pill ${i === olyPracIndex ? "active" : ""}" data-prac-idx="${i}">${lb}</button>`).join("");
+  let body = "";
+  if (olyPracIndex === 0) {
+    const lvl = simLevels[simLevelIdx];
+    const won = simA === lvl.target || simB === lvl.target;
+    const hA = Math.round(104 + (lvl.capA / 11) * 44);
+    const hB = Math.round(92 + (lvl.capB / 11) * 44);
+    body = `<div class="oly-open-area">
+      <div class="oly-progress-line">第 ${simLevelIdx + 1} 題 ／ 共 ${simLevels.length} 題${simCleared[lvl.id] ? '<span class="cleared-mark">✓ 已過關</span>' : ""}</div>
+      <div class="oly-target-badge">🎯 目標：量出剛好 ${lvl.target} 公升（${lvl.tag}）</div>
+      <h3 class="oly-step-title" style="margin-top:10px">用 ${lvl.capA} 公升大桶與 ${lvl.capB} 公升小桶倒水</h3>
+      <div class="sim-stage">
+        <div class="sim-faucet-row"><button type="button" class="sim-faucet-svg-btn" id="faucetA" aria-label="裝滿大桶" title="裝滿大桶">${faucetSVG(true)}</button></div>
+        <div class="sim-faucet-row"><button type="button" class="sim-faucet-svg-btn" id="faucetB" aria-label="裝滿小桶" title="裝滿小桶">${faucetSVG(false)}</button></div>
+        <div class="sim-bucket-body big" style="height:${hA}px"><div class="sim-bucket-water big" style="height:${(simA / lvl.capA) * 100}%"></div><span class="sim-bucket-val">${simA} 公升</span></div>
+        <div class="sim-bucket-body small" style="height:${hB}px"><div class="sim-bucket-water small" style="height:${(simB / lvl.capB) * 100}%"></div><span class="sim-bucket-val">${simB} 公升</span></div>
+        <div class="sim-bucket-label big">${lvl.capA} 公升大桶</div>
+        <div class="sim-bucket-label small">${lvl.capB} 公升小桶</div>
+        <div class="sim-actions-row"><button type="button" class="sim-act-btn to-small" id="actAtoB" ${simA === 0 ? "disabled" : ""}>倒到小桶</button><button type="button" class="sim-act-btn dump" id="actDumpA" ${simA === 0 ? "disabled" : ""}>倒掉</button></div>
+        <div class="sim-actions-row"><button type="button" class="sim-act-btn to-big" id="actBtoA" ${simB === 0 ? "disabled" : ""}>倒到大桶</button><button type="button" class="sim-act-btn dump" id="actDumpB" ${simB === 0 ? "disabled" : ""}>倒掉</button></div>
+      </div>
+      <div class="sim-log">${won ? `🎉 太棒了！你用了 ${simSteps} 步量出剛好 ${lvl.target} 公升！` : `${esc(simLast)}（已用 ${simSteps} 步）`}</div>
+      ${won ? `<div class="oly-ans-banner">過關成功！按下方「下一題 →」繼續挑戰！</div>` : ""}
+      ${renderCtrlBar(simLevelIdx, simLevels.length, won, lvl.hint)}
+    </div>`;
+  } else if (olyPracIndex === 1) {
+    const q = lineBank[lineIdx];
+    const barsHtml = q.bars.map(b => `<div class="oly-bar-row"><span class="oly-bar-name">${b.name}</span><div class="oly-bar-track">${b.segs.map(s => `<div class="oly-seg ${s.cls} ${s.extra && lineS1Done ? "removed" : ""}">${s.text}</div>`).join("")}</div></div>`).join("");
+    body = `<div class="oly-open-area">
+      <div class="oly-progress-line">第 ${lineIdx + 1} 題 ／ 共 ${lineBank.length} 題（${q.tag}）${lineCleared[lineIdx] ? '<span class="cleared-mark">✓ 已過關</span>' : ""}</div>
+      <h3 class="oly-step-title">${esc(q.title)}</h3>
+      <div class="oly-visual">${barsHtml}</div>
+      <div class="prac-step-area ${lineS1Done ? "done" : ""}"><div class="prac-step-row">${esc(q.step1Text)} <input class="prac-input ${lineS1Done ? "ok" : ""}" id="lS1" inputmode="numeric" placeholder="?" value="${lineS1Done ? q.step1Ans : ""}"> 毫升</div><button type="button" class="btn" id="lCheck1">檢查第 1 步</button></div>
+      <div class="prac-step-area ${lineS1Done ? "" : "locked"}"><div class="prac-step-row">${esc(q.step2Text)} <input class="prac-input" id="lS2a" inputmode="numeric" placeholder="?"> ${esc(q.step2Label2)} <input class="prac-input" id="lS2b" inputmode="numeric" placeholder="?"> 毫升</div><button type="button" class="btn green" id="lCheck2">確認答案</button></div>
+      <div class="feedback" id="pracFb"></div>
+      ${renderCtrlBar(lineIdx, lineBank.length, !!lineCleared[lineIdx], q.hint)}
+    </div>`;
+  } else if (olyPracIndex === 2) {
+    const q = netBank[netIdx];
+    let sumMinus = 0, sumPlus = 0;
+    q.cards.forEach((c, i) => { if (netPicked[i]) { if (c.type === "minus") sumMinus += c.val; else sumPlus += c.val; } });
+    body = `<div class="oly-open-area">
+      <div class="oly-progress-line">第 ${netIdx + 1} 題 ／ 共 ${netBank.length} 題（${q.tag}）${netCleared[netIdx] ? '<span class="cleared-mark">✓ 已過關</span>' : ""}</div>
+      <h3 class="oly-step-title">${esc(q.title)}</h3>
+      <div class="oly-visual">
+        <div class="net-cards">${q.cards.map((c, i) => `<button type="button" class="net-card ${c.type}-type ${netPicked[i] ? "picked" : ""}" data-net-card="${i}">${c.label}<br>${c.type === "minus" ? "−" : "＋"} ${c.text}</button>`).join("")}</div>
+        <div class="net-totals"><span class="net-pill minus">減少合起來：${sumMinus} 毫升</span><span class="net-pill plus">增加合起來：${sumPlus} 毫升</span></div>
+      </div>
+      <div class="oly-predict-box"><div class="oly-predict-q">第 1 步：全部合起來看，水量是？</div><div class="oly-predict-opts"><button type="button" class="oly-opt n-dir ${netDirDone && q.dir === "more" ? "picked-ok" : ""}" data-dir="more">變多了</button><button type="button" class="oly-opt n-dir ${netDirDone && q.dir === "less" ? "picked-ok" : ""}" data-dir="less">變少了</button><button type="button" class="oly-opt n-dir ${netDirDone && q.dir === "same" ? "picked-ok" : ""}" data-dir="same">不變</button></div></div>
+      <div class="prac-step-area ${netDirDone ? "" : "locked"}"><div class="prac-step-row">第 2 步：現在共有 <input class="prac-input" id="nAnsL" inputmode="numeric" style="width:74px"> 公升 <input class="prac-input" id="nAnsM" inputmode="numeric" style="width:94px"> 毫升</div><button type="button" class="btn green" id="nCheck">確認答案</button></div>
+      <div class="feedback" id="pracFb"></div>
+      ${renderCtrlBar(netIdx, netBank.length, !!netCleared[netIdx], q.hint)}
+    </div>`;
+  } else if (olyPracIndex === 3) {
+    const q = trapBank[trapIdx];
+    const foundCount = q.sents.filter((s, i) => s.trap && trapStruck[i]).length;
+    const unlocked = foundCount >= q.needCount;
+    body = `<div class="oly-open-area">
+      <div class="oly-progress-line">第 ${trapIdx + 1} 題 ／ 共 ${trapBank.length} 題（${q.tag}）${trapCleared[trapIdx] ? '<span class="cleared-mark">✓ 已過關</span>' : ""}</div>
+      <h3 class="oly-step-title">${esc(q.title)}</h3>
+      <div class="trap-sentences">${q.sents.map((s, i) => `<button type="button" class="trap-sent ${trapStruck[i] ? (s.trap ? "struck" : "safe-picked") : ""}" data-sent-idx="${i}">${esc(s.text)}</button>`).join("")}</div>
+      <div class="prac-step-area ${unlocked ? "" : "locked"}"><div class="prac-step-row">${esc(q.eqText)} <input class="prac-input" id="tAns" inputmode="numeric" placeholder="?"> 毫升</div><button type="button" class="btn green" id="tCheck">確認答案</button></div>
+      <div class="feedback" id="pracFb"></div>
+      ${renderCtrlBar(trapIdx, trapBank.length, !!trapCleared[trapIdx], q.hint)}
+    </div>`;
+  } else {
+    const q = scaleBank[scaleIdx];
+    body = `<div class="oly-open-area">
+      <div class="oly-progress-line">第 ${scaleIdx + 1} 題 ／ 共 ${scaleBank.length} 題（${q.tag}）${scaleCleared[scaleIdx] ? '<span class="cleared-mark">✓ 已過關</span>' : ""}</div>
+      <h3 class="oly-step-title">${esc(q.title)}</h3>
+      <div class="prac-step-area ${scaleS1Done ? "done" : ""}"><div class="scale-mini">${esc(q.s1Icon)}</div><div class="prac-step-row">第 1 階：${esc(q.s1Text)} <input class="prac-input ${scaleS1Done ? "ok" : ""}" id="sc1" inputmode="numeric" placeholder="?" value="${scaleS1Done ? q.s1Ans : ""}"> 毫升</div><button type="button" class="btn" id="scCheck1">檢查第 1 階</button></div>
+      <div class="prac-step-area ${scaleS1Done ? "" : "locked"} ${scaleS2Done ? "done" : ""}"><div class="scale-mini">${esc(q.s2Icon)}</div><div class="prac-step-row">第 2 階：${esc(q.s2Text)} <input class="prac-input ${scaleS2Done ? "ok" : ""}" id="sc2" inputmode="numeric" placeholder="?" value="${scaleS2Done ? q.s2Ans : ""}"> 毫升</div><button type="button" class="btn" id="scCheck2">檢查第 2 階</button></div>
+      <div class="prac-step-area ${scaleS2Done ? "" : "locked"}"><div class="scale-mini">${esc(q.s3Icon)}</div><div class="prac-step-row">第 3 階：${esc(q.s3Text)} <input class="prac-input" id="sc3" inputmode="numeric" placeholder="?"> 毫升</div><button type="button" class="btn green" id="scCheck3">確認答案</button></div>
+      <div class="feedback" id="pracFb"></div>
+      ${renderCtrlBar(scaleIdx, scaleBank.length, !!scaleCleared[scaleIdx], q.hint)}
+    </div>`;
+  }
+  return `<div class="oly-selector">${pills}</div>${body}`;
+}
+
+function bindOlyPractice() {
+  document.querySelectorAll(".oly-pill").forEach(btn => { btn.onclick = () => { olyPracIndex = Number(btn.dataset.pracIdx); showHint = false; renderOlympiad(); }; });
+  const showFb = (msg, ok) => { const el = $("#pracFb"); if (!el) return; el.textContent = msg; el.className = "feedback show " + (ok ? "good" : "try"); };
+  if ($("#ctrlHint")) $("#ctrlHint").onclick = () => { showHint = !showHint; renderOlympiad(); };
+  if (olyPracIndex === 0) {
+    const lvl = simLevels[simLevelIdx];
+    const step = (msg) => { simSteps++; simLast = msg; if (simA === lvl.target || simB === lvl.target) { if(!simCleared[lvl.id])olyRecord(true,`${simSteps} 步`,"完成倒水"); simCleared[lvl.id] = true; try { localStorage.setItem("v75_sim_cleared", JSON.stringify(simCleared)); } catch {} celebrate(); } renderOlympiad(); };
+    $("#faucetA").onclick = () => { simA = lvl.capA; step(`打開水龍頭，大桶裝滿 ${lvl.capA} 公升！`); };
+    $("#faucetB").onclick = () => { simB = lvl.capB; step(`打開水龍頭，小桶裝滿 ${lvl.capB} 公升！`); };
+    $("#actAtoB").onclick = () => { const move = Math.min(simA, lvl.capB - simB); simA -= move; simB += move; step(move > 0 ? `把大桶的 ${move} 公升倒到小桶！` : "小桶已經滿囉！"); };
+    $("#actBtoA").onclick = () => { const move = Math.min(simB, lvl.capA - simA); simB -= move; simA += move; step(move > 0 ? `把小桶的 ${move} 公升倒到大桶！` : "大桶已經滿囉！"); };
+    $("#actDumpA").onclick = () => { simA = 0; step("把大桶的水全部倒掉了。"); };
+    $("#actDumpB").onclick = () => { simB = 0; step("把小桶的水全部倒掉了。"); };
+    $("#ctrlReset").onclick = () => { simA = 0; simB = 0; simSteps = 0; showHint = false; simLast = "已重置，再試一次！"; renderOlympiad(); };
+    $("#ctrlPrev").onclick = () => { if (simLevelIdx > 0) { simLevelIdx--; simA = 0; simB = 0; simSteps = 0; showHint = false; simLast = "點選上方水龍頭裝水！"; renderOlympiad(); } };
+    $("#ctrlNext").onclick = () => { showHint = false; if (simLevelIdx < simLevels.length - 1) { simLevelIdx++; simA = 0; simB = 0; simSteps = 0; simLast = "新題目開始！"; } else { olyPracIndex = 1; } renderOlympiad(); };
+  } else if (olyPracIndex === 1) {
+    const q = lineBank[lineIdx];
+    $("#lCheck1").onclick = () => { if (Number($("#lS1").value.trim()) === q.step1Ans) { lineS1Done = true; renderOlympiad(); showFb("第 1 步對了！線段圖多出的部分已劃掉，接著平分吧！", true); } else showFb(q.hint1, false); };
+    $("#lCheck2").onclick = () => { if (Number($("#lS2a").value.trim()) === q.step2A && Number($("#lS2b").value.trim()) === q.step2B) { lineCleared[lineIdx] = true; celebrate(); renderOlympiad(); showFb("🎉 完全答對！按下方「下一題 →」繼續挑戰！", true); } else showFb(q.hint2, false); };
+    $("#ctrlReset").onclick = () => { lineS1Done = false; showHint = false; renderOlympiad(); };
+    $("#ctrlPrev").onclick = () => { if (lineIdx > 0) { lineIdx--; lineS1Done = false; showHint = false; renderOlympiad(); } };
+    $("#ctrlNext").onclick = () => { showHint = false; lineS1Done = false; if (lineIdx < lineBank.length - 1) lineIdx++; else olyPracIndex = 2; renderOlympiad(); };
+  } else if (olyPracIndex === 2) {
+    const q = netBank[netIdx];
+    document.querySelectorAll("[data-net-card]").forEach(btn => { btn.onclick = () => { const i = Number(btn.dataset.netCard); netPicked[i] = !netPicked[i]; renderOlympiad(); }; });
+    document.querySelectorAll(".n-dir").forEach(btn => { btn.onclick = () => { if (btn.dataset.dir === q.dir) { netDirDone = true; renderOlympiad(); showFb("方向判斷完全正確！接著算出最後水量。", true); } else { btn.classList.add("picked-try"); showFb(q.dirHint, false); } }; });
+    if ($("#nCheck")) $("#nCheck").onclick = () => { if (Number($("#nAnsL").value.trim()) === q.ansL && Number($("#nAnsM").value.trim()) === q.ansM) { netCleared[netIdx] = true; celebrate(); renderOlympiad(); showFb(`🎉 完全答對！現在共有 ${q.ansL} 公升 ${q.ansM} 毫升！`, true); } else showFb(q.ansHint, false); };
+    $("#ctrlReset").onclick = () => { netPicked = []; netDirDone = false; showHint = false; renderOlympiad(); };
+    $("#ctrlPrev").onclick = () => { if (netIdx > 0) { netIdx--; netPicked = []; netDirDone = false; showHint = false; renderOlympiad(); } };
+    $("#ctrlNext").onclick = () => { showHint = false; netPicked = []; netDirDone = false; if (netIdx < netBank.length - 1) netIdx++; else olyPracIndex = 3; renderOlympiad(); };
+  } else if (olyPracIndex === 3) {
+    const q = trapBank[trapIdx];
+    document.querySelectorAll("[data-sent-idx]").forEach(btn => { btn.onclick = () => { const i = Number(btn.dataset.sentIdx); trapStruck[i] = true; renderOlympiad(); if (q.sents[i].trap) showFb(q.okMsg, true); else showFb("這句跟題目問的有關，不能劃掉喔！再找找看。", false); }; });
+    if ($("#tCheck")) $("#tCheck").onclick = () => { if (Number($("#tAns").value.trim()) === q.ans) { trapCleared[trapIdx] = true; celebrate(); renderOlympiad(); showFb(`🎉 完全答對！答案就是 ${q.ans} 毫升！`, true); } else showFb(q.hint2, false); };
+    $("#ctrlReset").onclick = () => { trapStruck = []; showHint = false; renderOlympiad(); };
+    $("#ctrlPrev").onclick = () => { if (trapIdx > 0) { trapIdx--; trapStruck = []; showHint = false; renderOlympiad(); } };
+    $("#ctrlNext").onclick = () => { showHint = false; trapStruck = []; if (trapIdx < trapBank.length - 1) trapIdx++; else olyPracIndex = 4; renderOlympiad(); };
+  } else {
+    const q = scaleBank[scaleIdx];
+    $("#scCheck1").onclick = () => { if (Number($("#sc1").value.trim()) === q.s1Ans) { scaleS1Done = true; renderOlympiad(); showFb("第 1 階過關！接著往上一層算。", true); } else showFb("提示：先把總量平分成每 1 小份喔！", false); };
+    if ($("#scCheck2")) $("#scCheck2").onclick = () => { if (Number($("#sc2").value.trim()) === q.s2Ans) { scaleS2Done = true; renderOlympiad(); showFb("第 2 階過關！最後一階加油！", true); } else showFb("提示：用第 1 階算出的結果乘以數量！", false); };
+    if ($("#scCheck3")) $("#scCheck3").onclick = () => { if (Number($("#sc3").value.trim()) === q.s3Ans) { scaleCleared[scaleIdx] = true; celebrate(); renderOlympiad(); showFb(`🎉 全部過關！合起來是 ${q.s3Ans} 毫升！`, true); } else showFb("提示：把前面算出的結果加起來再確認一次！", false); };
+    $("#ctrlReset").onclick = () => { scaleS1Done = false; scaleS2Done = false; showHint = false; renderOlympiad(); };
+    $("#ctrlPrev").onclick = () => { if (scaleIdx > 0) { scaleIdx--; scaleS1Done = false; scaleS2Done = false; showHint = false; renderOlympiad(); } };
+    $("#ctrlNext").onclick = () => { showHint = false; scaleS1Done = false; scaleS2Done = false; if (scaleIdx < scaleBank.length - 1) scaleIdx++; else { olyPracIndex = 0; simLevelIdx = 0; simA = 0; simB = 0; simSteps = 0; } renderOlympiad(); };
+  }
+}
+
+/* ---------- 7. Parent Mode ---------- */
+  function renderParent(){
+   const logs=state.logs,total=logs.length,correct=logs.filter(x=>x.correct).length,rate=total?Math.round(correct/total*100):0;
+   const dated=x=>{const d=x.timestamp?new Date(x.timestamp):new Date(String(x.date).replace(/上午|下午/g,""));return Number.isFinite(d.getTime())?d:null};
+   const today=new Date().toLocaleDateString("zh-TW"),todayLogs=logs.filter(x=>dated(x)?.toLocaleDateString("zh-TW")===today);
+   const group={};logs.forEach(x=>{const g=group[x.kind]??={n:0,c:0,questions:new Set(),wrong:0};g.n++;if(x.correct)g.c++;else g.wrong++;g.questions.add(x.question)});
+   const rows=Object.entries(group).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${v.questions.size}</td><td>${Math.round(v.c/v.n*100)}%</td><td>${v.wrong}</td></tr>`).join("");
+   const recent=[...logs].reverse().slice(0,50).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.kind)}</td><td>${esc(x.question)}</td><td>${esc(x.answer)}</td><td>${x.correct?"✅ 答對":"🔁 需訂正"}</td></tr>`).join("");
+   const weak=Object.entries(group).filter(([,v])=>v.n>=3).sort((a,b)=>a[1].c/a[1].n-b[1].c/b[1].n).slice(0,3);
+   const story=state.storyLog,avg=story.length?Math.round(story.reduce((a,x)=>a+(x.elapsedSeconds||0),0)/story.length):0;
+   const advice=weak.length?weak.map(([k,v])=>`${esc(k)}（${Math.round(v.c/v.n*100)}%，${v.n} 次）`).join("、"):"目前資料不足，建議每種題型至少練習 3 次後再觀察。";
+   $("#main").innerHTML=`<section class="card"><div class="question-tag">家長專區</div><h2>學習紀錄</h2>
+   <div class="stat-grid"><div class="stat"><strong>${total}</strong><span>累計作答</span></div><div class="stat"><strong>${rate}%</strong><span>每次作答正確率</span></div><div class="stat"><strong>${state.stars} ⭐</strong><span>累積星星</span></div><div class="stat"><strong>${todayLogs.length}</strong><span>今日作答</span></div><div class="stat"><strong>${todayLogs.filter(x=>x.correct).length}</strong><span>今日答對</span></div><div class="stat"><strong>${new Set(logs.map(x=>x.question)).size}</strong><span>已接觸不同題目</span></div></div>
+   <h3 style="margin-top:22px">需要加強的題型</h3><p class="sub">${advice}</p>
+   <h3>各題型表現</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>題型</th><th>作答</th><th>不同題目</th><th>正確率</th><th>答錯次數</th></tr></thead><tbody>${rows||"<tr><td colspan='5'>目前尚無紀錄</td></tr>"}</tbody></table></div>
+   <h3 style="margin-top:22px">故事應用題分析</h3><p class="sub">已記錄 ${story.length} 次檢查，平均每次檢查前花 ${avg} 秒。此數字不是整題完成時間。</p>
+   <h3>最近 50 次作答</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>時間</th><th>題型</th><th>題目／階段</th><th>孩子答案</th><th>結果</th></tr></thead><tbody>${recent||"<tr><td colspan='5'>目前尚無紀錄</td></tr>"}</tbody></table></div>
+   <div class="btn-row"><button class="btn" id="exportBtn">匯出完整紀錄 JSON</button><button class="btn secondary" id="resetBtn">清除本機紀錄</button></div><p class="small-note">正確率以每次提交計算，同題重試也會計入；奧數各步驟分別記錄。紀錄僅存於此瀏覽器，最多保留最近 300 筆。清除後無法復原。</p></section>`;
+   $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="space-math-capacity-v78-records.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+   $("#resetBtn").onclick=()=>{if(!confirm("確定清除所有本機學習紀錄？此操作無法復原。"))return;state.logs=[];state.storyLog=[];state.stars=0;state.xp=0;save();renderParent()};
+  }
+function colorizeCapacityText(){
+ if(state.mode==="olympiad")return;
+ const root=$("#main");if(!root)return;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const targets=[];let node;
+ const token=/(?:\d+\s*)?(?:公升|毫升|mL|L)/g;
+ while((node=walker.nextNode())){
+  if(!token.test(node.nodeValue)){token.lastIndex=0;continue}
+  token.lastIndex=0;
+  const p=node.parentElement;
+  if(!p||p.closest(".app-entry-head,.liter-head,.ml-head,.oly-card,.capacity-l,.capacity-ml,.unit-l,.unit-ml,.compare-l,.compare-ml,.painted-l,.painted-ml,svg,script,style"))continue;
+  targets.push(node);
+ }
+ for(const text of targets){
+  const val=text.nodeValue,frag=document.createDocumentFragment();let last=0;
+  for(const match of val.matchAll(token)){
+   const start=match.index;
+   if(start>last)frag.appendChild(document.createTextNode(val.slice(last,start)));
+   const wrap=document.createElement("span");
+   wrap.className=/(?:公升|L)$/.test(match[0])?"painted-l":"painted-ml";
+   wrap.textContent=match[0];frag.appendChild(wrap);last=start+match[0].length;
+  }
+  if(last<val.length)frag.appendChild(document.createTextNode(val.slice(last)));
+  text.replaceWith(frag);
+ }
+}
+
+function render(){
+ const main=$("#main");
+ if(main)main.dataset.mode=state.mode;
+ if(state.mode==="story")renderStory();
+ else if(state.mode==="calc")renderCalc();
+ else if(state.mode==="jug")renderJug();
+ else if(state.mode==="convert")renderConvert();
+ else if(state.mode==="compare")renderCompare();
+ else if(state.mode==="olympiad")renderOlympiad();
+ else renderParent();
+ colorizeCapacityText();
+}
+
+function syncRegroupSwitch(){
+ const btn=$("#regroupSwitch");if(!btn)return;
+ const on=regroupMode!=="all";
+ btn.setAttribute("aria-checked",String(on));
+ btn.classList.toggle("is-on",on);
+ $("#regroupStatus").textContent=on?"只練進退位":"不進退位";
+}
+$("#regroupSwitch").addEventListener("click",()=>{
+ regroupMode=regroupMode==="all"?"both":"all";
+ saveRegroupMode();syncRegroupSwitch();
+ if(state.mode==="story"){state.index=0;state.answered=false;renderStory();colorizeCapacityText()}
+ else if(state.mode==="calc"){state.answered=false;renderCalc();colorizeCapacityText()}
+});
+syncRegroupSwitch();
+$("#tabs").addEventListener("click",e=>{const t=e.target.closest(".side-item");if(t)setMode(t.dataset.mode)});
+const sideCollapsed=load("capacity_sidebar_collapsed",false);
+if(sideCollapsed)$("#workspaceLayout").classList.add("sidebar-collapsed");
+$("#sideCollapse").setAttribute("aria-label",sideCollapsed?"展開單元選單":"收合單元選單");
+$("#sideCollapse").setAttribute("title",sideCollapsed?"展開單元選單":"收合單元選單");
+$(".collapse-glyph").textContent=sideCollapsed?"››":"‹‹";
+$(".collapse-text").textContent=sideCollapsed?"展開單元選單":"收合單元選單";
+$("#sideCollapse").addEventListener("click",()=>{
+ const collapsed=$("#workspaceLayout").classList.toggle("sidebar-collapsed");
+ try{localStorage.setItem("capacity_sidebar_collapsed",JSON.stringify(collapsed))}catch{}
+ $("#sideCollapse").setAttribute("aria-label",collapsed?"展開單元選單":"收合單元選單");
+ $("#sideCollapse").setAttribute("title",collapsed?"展開單元選單":"收合單元選單");
+ $(".collapse-glyph").textContent=collapsed?"››":"‹‹";
+ $(".collapse-text").textContent=collapsed?"展開單元選單":"收合單元選單";
+});
+$("#parentBtn").onclick=()=>setMode("parent");$("#homeBtn").onclick=()=>setMode("story");$("#continueBtn").onclick=closeWin;
+render();
+})();
+</script>
+</body>
+</html>
