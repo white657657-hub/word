@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b3d">
-<title>太空數學冒險｜容量補給站 V68</title>
+<title>太空數學冒險｜容量補給站 V70</title>
 <style>
 :root{
   --navy:#101b3d;--navy2:#192952;--panel:#ffffff;--ink:#17213d;--muted:#64708a;
@@ -58,7 +58,6 @@ footer{color:#d7e2f8;text-align:center;font-size:13px;padding:16px 4px 0}
 .card{background:var(--panel);border-radius:var(--radius);padding:clamp(16px,2.8vw,26px);box-shadow:var(--shadow);margin-bottom:14px}
 .card h2{font-size:clamp(22px,3vw,28px);margin:0 0 10px;color:#173b68}
 .card h3{font-size:20px;margin:0 0 8px;color:#173b68}
-.sub{color:var(--muted);font-size:16px;line-height:1.6}
 .question-tag{display:inline-flex;align-items:center;gap:6px;background:#eaf3ff;color:#2c66bd;padding:6px 12px;border-radius:99px;font-weight:900;font-size:14px;margin-bottom:10px}
 .story{font-size:clamp(18px,2.4vw,23px);line-height:1.65;font-weight:700;margin:8px 0 16px;color:#1f3354}
 .btn{border:0;border-radius:14px;padding:12px 20px;font-size:17px;font-weight:900;background:var(--blue);color:#fff;box-shadow:0 4px 0 #245ab0;transition:.12s}
@@ -74,16 +73,11 @@ footer{color:#d7e2f8;text-align:center;font-size:13px;padding:16px 4px 0}
 .answer-input{width:100%;min-width:0;border:2px solid #cbd7ea;border-radius:13px;padding:10px 12px;font-size:24px;font-weight:900;text-align:center;outline:none;background:#fff;color:#15254a}
 .answer-input:focus{border-color:var(--blue);box-shadow:0 0 0 4px #3478e51b}
 
-/* Unit colors */
+/* Unit colors (ONLY for non-Olympiad units) */
 .painted-l,.unit-l,.capacity-l,.compare-l{color:var(--liter-orange)!important;font-weight:900}
 .painted-ml,.unit-ml,.capacity-ml,.compare-ml{color:var(--ml-blue)!important;font-weight:900}
 
-/* Progress bar inside card header */
-.progress-mini{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:13px;font-weight:850;color:#586e8e}
-.progress-track{flex:1;height:8px;border-radius:99px;background:#e6edf8;overflow:hidden}
-.progress-track>span{display:block;height:100%;background:linear-gradient(90deg,#39bde0,#477ce8);border-radius:99px;transition:width .3s}
-
-/* Vertical math grid */
+/* Vertical math grid (non-Olympiad) */
 .app-math-panel{max-width:740px;margin:10px auto 0;padding:12px;border:1.5px solid #dce6f3;border-radius:16px;background:#fff;overflow-x:auto}
 .app-entry-head,.app-entry-sub,.app-entry-row{display:grid;grid-template-columns:minmax(72px,1fr) minmax(78px,88px) minmax(56px,.9fr) repeat(3,minmax(44px,1fr));gap:6px;align-items:center}
 .app-entry-head{background:#1d4165;color:#fff;border-radius:11px 11px 0 0;padding:8px 6px;font-weight:900;text-align:center;font-size:15px}
@@ -141,7 +135,7 @@ footer{color:#d7e2f8;text-align:center;font-size:13px;padding:16px 4px 0}
 table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
 th,td{padding:8px 6px;border-bottom:1px solid #e6edf8}
 
-/* Olympiad V68 */
+/* ========== Olympiad V70 (Clean, 100% Chinese, Zero L/mL Orange/Blue) ========== */
 .oly-card{display:flex;flex-direction:column;gap:14px}
 .oly-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#eef3fa;padding:6px;border-radius:16px}
 .oly-mode-btn{border:0;background:transparent;color:#4a6080;font-size:17px;font-weight:900;padding:11px 10px;border-radius:12px;transition:.16s;min-height:48px}
@@ -154,25 +148,29 @@ th,td{padding:8px 6px;border-bottom:1px solid #e6edf8}
 .oly-dot.active{background:#f29b45;color:#fff;border-color:#d97706;box-shadow:0 0 0 4px rgba(242,155,69,.22);transform:scale(1.08)}
 .oly-dot.done{background:#e4f7ee;color:#147a57;border-color:#6bc6a3}
 .oly-step-box{background:linear-gradient(145deg,#fff,#f6f9ff);border:2px solid #cfe0f6;border-radius:20px;padding:clamp(15px,2.8vw,24px);text-align:center;box-shadow:0 8px 22px rgba(24,59,104,.07);animation:olyPopIn .25s ease-out}
-.oly-step-badge{display:inline-block;background:#fff3e0;color:#c26a0a;border:1.5px solid #f0b15f;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:900;margin-bottom:8px}
-.oly-step-title{font-size:clamp(20px,3vw,26px);font-weight:950;color:#173b68;margin:4px 0 8px;line-height:1.35}
-.oly-step-desc{font-size:clamp(17px,2.3vw,21px);line-height:1.65;color:#2b3e5c;font-weight:700;margin:0 auto 12px;max-width:680px}
+.oly-step-badge{display:inline-block;background:#fff3e0;color:#9a520d;border:1.5px solid #f0b15f;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:900;margin-bottom:8px}
+.oly-step-title{font-size:clamp(20px,3vw,26px);font-weight:950;color:#173b68;margin:4px auto 10px;line-height:1.35;text-wrap:balance;max-width:680px}
+.oly-step-desc{font-size:clamp(17px,2.3vw,21px);line-height:1.7;color:#2b3e5c;font-weight:700;margin:0 auto 12px;max-width:680px;text-wrap:balance}
+.oly-cond-list{list-style:none;padding:0;margin:8px auto 14px;max-width:560px;display:flex;flex-direction:column;gap:7px;text-align:left}
+.oly-cond-list li{background:#f1f5fb;border-left:4px solid #3478e5;border-radius:8px;padding:9px 13px;font-size:clamp(16px,2.1vw,19px);font-weight:750;color:#1e3557;line-height:1.5;text-wrap:balance}
+.oly-cond-list li.oly-q-ask{background:#fff8e6;border-left-color:#f59e0b;color:#78350f;font-weight:850}
 .oly-visual{margin:10px auto 14px;max-width:680px;background:#fff;border:1.5px solid #dce6f4;border-radius:16px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .oly-visual-caption{font-size:13px;font-weight:900;color:#5b7190;background:#eef4fc;padding:3px 12px;border-radius:999px}
-.oly-target-badge{display:inline-flex;align-items:center;gap:6px;background:#fff3e0;border:2px solid #f59e0b;color:#b45309;font-size:15px;font-weight:950;padding:5px 14px;border-radius:999px}
+.oly-target-badge{display:inline-flex;align-items:center;gap:6px;background:#fff3e0;border:2px solid #f59e0b;color:#92400e;font-size:15px;font-weight:950;padding:5px 14px;border-radius:999px}
 .oly-buckets{display:flex;align-items:flex-end;justify-content:center;gap:26px;flex-wrap:wrap}
 .oly-bucket{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:110px}
 .oly-bucket-body{position:relative;width:88px;border:3.5px solid #4f7299;border-top:2px solid #86a4c7;border-radius:5px 5px 12px 12px;background:#f5fbff;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
 .oly-bucket-water{width:100%;background:linear-gradient(180deg,#70d2f0,#3a9bd4);transition:height .5s ease}
-.oly-bucket-val{position:absolute;inset:0;display:grid;place-items:center;font-weight:950;font-size:18px;color:#0f2e54;text-shadow:0 1px 0 #ffffffbb}
+.oly-bucket-val{position:absolute;inset:0;display:grid;place-items:center;font-weight:950;font-size:16px;color:#0f2e54;text-shadow:0 1px 0 #ffffffdd;padding:0 2px}
 .oly-bucket-label{font-size:14px;font-weight:900;color:#2f4666}
-.oly-bar-row{display:flex;align-items:center;gap:8px;width:100%;max-width:520px}
+.oly-bar-row{display:flex;align-items:center;gap:8px;width:100%;max-width:540px}
 .oly-bar-name{width:34px;font-size:18px;font-weight:900;color:#1b355d;text-align:right;flex:0 0 34px}
 .oly-bar-track{display:flex;align-items:center;gap:4px;flex:1;min-width:0}
-.oly-seg{height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;white-space:nowrap;padding:0 8px}
-.oly-seg.base{background:#dbeafe;border:2px solid #60a5fa;color:#1e40af;flex:0 0 38%}
+.oly-seg{height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;white-space:nowrap;padding:0 8px;transition:opacity .3s ease,transform .3s ease}
+.oly-seg.base{background:#dbeafe;border:2px solid #60a5fa;color:#1e40af;flex:0 0 42%}
 .oly-seg.p400{background:#fef3c7;border:2px solid #f59e0b;color:#92400e;flex:0 0 24%}
-.oly-seg.p600{background:#fee2e2;border:2px solid #f87171;color:#991b1b;flex:0 0 30%}
+.oly-seg.p600{background:#fee2e2;border:2px solid #f87171;color:#991b1b;flex:0 0 28%}
+.oly-seg.removed{opacity:.35;text-decoration:line-through;transform:scale(.95)}
 .oly-flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:17px;font-weight:900}
 .oly-chip{padding:8px 13px;border-radius:12px;border:2px solid #cbd9ee;background:#f4f8ff;color:#1f3b68}
 .oly-chip.plus{background:#e8f8f1;border-color:#5ec499;color:#126d4d}
@@ -181,13 +179,13 @@ th,td{padding:8px 6px;border-bottom:1px solid #e6edf8}
 .oly-chip.trap{background:#fff1f2;border-color:#fb7185;color:#9f1239;text-decoration:line-through}
 .oly-chip.dashed{background:#fff8f8;border:2px dashed #fb7185;color:#9f1239}
 .oly-barrel-wrap{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
-.oly-barrel{width:128px;height:130px;border:4px solid #4f7299;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#f8fbff}
+.oly-barrel{width:136px;height:130px;border:4px solid #4f7299;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#f8fbff}
 .oly-barrel-top{flex:1;display:grid;place-items:center;background:repeating-linear-gradient(-45deg,#f1f5f9,#f1f5f9 8px,#e2e8f0 8px,#e2e8f0 16px);color:#64748b;font-size:14px;font-weight:900;border-bottom:2.5px dashed #64748b}
-.oly-barrel-bottom{flex:1;display:grid;place-items:center;background:linear-gradient(180deg,#fde68a,#f59e0b);color:#78350f;font-size:14px;font-weight:950;padding:4px;line-height:1.25}
+.oly-barrel-bottom{flex:1;display:grid;place-items:center;background:linear-gradient(180deg,#fde68a,#f59e0b);color:#78350f;font-size:13px;font-weight:950;padding:4px;line-height:1.25}
 .oly-scale-eq{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:#f6f9ff;border:1.5px solid #d5e3f7;border-radius:14px;padding:9px 14px;font-size:17px;font-weight:900;color:#173b68;width:100%;max-width:520px}
 .oly-scale-eq.ask{background:#fff9e6;border:2px dashed #f59e0b;color:#92400e}
 .oly-predict-box{background:#eef5ff;border:2px solid #9cc0ef;border-radius:16px;padding:13px 15px;margin:10px auto 6px;max-width:680px;text-align:center}
-.oly-predict-q{font-size:clamp(16px,2.2vw,19px);font-weight:900;color:#173b68;margin:0 0 10px}
+.oly-predict-q{font-size:clamp(16px,2.2vw,19px);font-weight:900;color:#173b68;margin:0 0 10px;text-wrap:balance}
 .oly-predict-opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .oly-opt{border:2px solid #8eb5e8;background:#fff;color:#1f497d;border-radius:12px;padding:10px 18px;font-size:17px;font-weight:900;min-width:94px;min-height:46px;box-shadow:0 3px 0 #d5e4f8}
 .oly-opt.picked-ok{background:#e8f8f1;border-color:#2aaf83;color:#137451;box-shadow:0 3px 0 #9ee0c6}
@@ -195,42 +193,46 @@ th,td{padding:8px 6px;border-bottom:1px solid #e6edf8}
 .oly-predict-fb{margin-top:8px;font-size:16px;font-weight:850;min-height:22px}
 .oly-predict-fb.ok{color:#137451}
 .oly-predict-fb.try{color:#9a520d}
-.oly-open-q{background:#f3f0ff;border:2px dashed #9d86e8;border-radius:14px;padding:11px 14px;font-size:16px;font-weight:850;color:#4a358a;text-align:left;max-width:680px;margin:10px auto 4px;line-height:1.55}
 .oly-ans-banner{background:#e8f8f1;border:2px solid #55bd91;border-radius:16px;padding:13px 16px;font-size:clamp(18px,2.4vw,22px);font-weight:950;color:#137451;margin-top:8px}
 .oly-try-box{background:linear-gradient(135deg,#f0fdf4,#e8f5ff);border:2.5px solid #34d399;border-radius:18px;padding:14px 16px;margin:12px auto 4px;max-width:680px;text-align:center}
 .oly-try-box p{margin:0 0 10px;font-size:18px;font-weight:900;color:#065f46}
 .oly-nav-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
 .oly-nav-row .btn{flex:1;min-width:120px}
 
-/* Tap-to-pour Bucket Simulator */
+/* Practice 1: Faucet + Bucket Selection (Pure Chinese, Disabled when empty) */
 .sim-goal{display:inline-block;background:#fef3c7;border:2px solid #f59e0b;color:#92400e;border-radius:999px;padding:4px 14px;font-size:15px;font-weight:900;margin-bottom:8px}
 .sim-levels{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
 .sim-lvl-btn{border:2px solid #d5e0f0;background:#fff;color:#38527a;border-radius:999px;padding:6px 13px;font-size:14px;font-weight:850}
 .sim-lvl-btn.active{background:#f29b45;color:#fff;border-color:#d97706;box-shadow:0 3px 0 #b45309}
-.tap-buckets{display:flex;align-items:flex-end;justify-content:center;gap:clamp(22px,6vw,56px);flex-wrap:wrap;padding:10px 6px 4px}
-.tap-bucket{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:126px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .2s ease}
-.tap-bucket:hover{transform:translateY(-3px)}
-.tap-bucket.selected{transform:translateY(-10px)}
-.tap-bucket-tag{min-height:24px;font-size:13px;font-weight:900;color:#1d4ed8;background:#dbeafe;border:1.5px solid #60a5fa;padding:2px 10px;border-radius:999px;opacity:0;transform:scale(.85);transition:.18s ease}
-.tap-bucket.selected .tap-bucket-tag,.tap-bucket.pour-target .tap-bucket-tag{opacity:1;transform:scale(1)}
-.tap-bucket.pour-target .tap-bucket-tag{color:#0f766e;background:#ccfbf1;border-color:#2dd4bf}
-.tap-bucket-body{position:relative;width:106px;border:4px solid #4f7299;border-top:2px solid #86a4c7;border-radius:6px 6px 16px 16px;background:#f5fbff;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;transition:box-shadow .22s ease,border-color .22s ease}
-.tap-bucket.selected .tap-bucket-body{border-color:#2864dc;box-shadow:0 0 0 5px rgba(52,120,229,.28),0 14px 26px rgba(24,59,104,.2)}
-.tap-bucket.pour-target .tap-bucket-body{border-style:dashed;border-color:#14b8a6;box-shadow:0 0 0 4px rgba(20,184,166,.2)}
-.tap-bucket.win-bucket .tap-bucket-body{border-color:#2aaf83;box-shadow:0 0 0 5px rgba(42,175,131,.28)}
-.tap-bucket-water{width:100%;background:linear-gradient(180deg,#70d2f0,#3a9bd4);transition:height .55s cubic-bezier(.34,1.25,.64,1)}
-.tap-bucket.win-bucket .tap-bucket-water{background:linear-gradient(180deg,#6ce3b8,#2aaf83)}
-.tap-bucket-val{position:absolute;inset:0;display:grid;place-items:center;font-weight:950;font-size:22px;color:#0f2e54;text-shadow:0 1px 0 #ffffffdd;pointer-events:none}
-.tap-bucket-label{font-size:16px;font-weight:900;color:#2f4666}
-.tap-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px;min-height:52px;align-items:center}
-.tap-action-btn{border:0;border-radius:16px;padding:12px 20px;font-size:17px;font-weight:900;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.tap-action-btn:active{transform:translateY(2px)}
-.tap-action-btn.fill{background:#3478e5;box-shadow:0 4px 0 #1f53a6}
-.tap-action-btn.empty{background:#e15b5b;box-shadow:0 4px 0 #b03636}
-.tap-hint-bar{font-size:14px;font-weight:850;color:#475569;background:#f1f5f9;border-radius:12px;padding:8px 14px}
-.sim-log{font-size:15px;color:#334e6f;font-weight:850;margin-top:4px;min-height:22px}
+.sim-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;max-width:560px;width:100%;margin:6px auto 0;padding:16px 12px 18px;background:#f8fafc;border:2px solid #dce6f4;border-radius:18px}
+.sim-col{display:flex;flex-direction:column;align-items:center;gap:10px}
+.sim-faucet-btn{display:inline-flex;align-items:center;gap:6px;border:2px solid #64748b;background:#fff;color:#1e293b;border-radius:999px;padding:8px 15px;font-size:15px;font-weight:900;box-shadow:0 3px 0 #cbd5e1;transition:.14s}
+.sim-faucet-btn:hover{background:#eff6ff;border-color:#3b82f6;color:#1d4ed8}
+.sim-faucet-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #cbd5e1}
+.sim-bucket-hit{cursor:pointer;padding:10px 14px 8px;border-radius:18px;border:3px solid transparent;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;user-select:none;-webkit-tap-highlight-color:transparent}
+.sim-bucket-hit:hover{transform:translateY(-2px)}
+.sim-bucket-hit.selected{border-color:#2864dc;background:#eff6ff;transform:translateY(-6px);box-shadow:0 10px 20px rgba(40,100,220,.16)}
+.sim-bucket-hit.win-bucket .oly-bucket-body{border-color:#2aaf83;box-shadow:0 0 0 4px rgba(42,175,131,.24)}
+.sim-bucket-hit.win-bucket .oly-bucket-water{background:linear-gradient(180deg,#6ce3b8,#2aaf83)}
+.sim-actions-slot{min-height:48px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.sim-act-btn{border:2px solid #3b82f6;background:#fff;color:#1d4ed8;border-radius:12px;padding:8px 13px;font-size:15px;font-weight:900;box-shadow:0 3px 0 #bfdbfe;transition:.12s}
+.sim-act-btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #bfdbfe}
+.sim-act-btn.dump{border-color:#ef4444;color:#b91c1c;box-shadow:0 3px 0 #fecaca}
+.sim-act-btn:disabled{border-color:#cbd5e1;background:#e2e8f0;color:#94a3b8;box-shadow:none;cursor:not-allowed}
+.sim-log{font-size:15px;color:#334e6f;font-weight:850;margin-top:4px;min-height:22px;text-wrap:balance}
 
-/* Practice challenges 2-5 */
+/* Practice 3: Interactive Net Change Cards */
+.net-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:580px;width:100%;margin:6px auto}
+.net-card{border:2.5px solid #cbd5e1;border-radius:14px;padding:12px 8px;background:#fff;color:#1e293b;font-weight:900;font-size:15px;line-height:1.4;transition:.15s}
+.net-card.minus-type{border-color:#fca5a5;background:#fef2f2;color:#991b1b}
+.net-card.plus-type{border-color:#6ee7b7;background:#ecfdf5;color:#065f46}
+.net-card.picked{transform:translateY(-4px);box-shadow:0 6px 14px rgba(15,23,42,.15);outline:3px solid #2864dc}
+.net-totals{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:6px auto 0;font-size:15px;font-weight:900}
+.net-pill{padding:6px 14px;border-radius:999px;background:#f1f5f9;color:#334155}
+.net-pill.minus{background:#fee2e2;color:#991b1b}
+.net-pill.plus{background:#d1fae5;color:#065f46}
+
+/* Practice 2, 4, 5 */
 .trap-sentences{display:flex;flex-direction:column;gap:8px;max-width:620px;margin:10px auto}
 .trap-sent{border:2px solid #d5e0f0;background:#fff;color:#1e3557;border-radius:12px;padding:12px 14px;font-size:18px;font-weight:850;text-align:left;min-height:50px}
 .trap-sent.struck{background:#fff1f2;border-color:#fb7185;color:#9f1239;text-decoration:line-through;text-decoration-thickness:3px}
@@ -241,6 +243,7 @@ th,td{padding:8px 6px;border-bottom:1px solid #e6edf8}
 .prac-step-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px auto;font-size:18px;font-weight:900;color:#1f3b68}
 .prac-input{width:100px;min-height:46px;border:2px solid #82a8e8;border-radius:12px;text-align:center;font-size:21px;font-weight:900;color:#183b68;background:#fff;padding:4px}
 .prac-input.ok{border-color:#2aaf83;background:#e8f8f1;color:#137451}
+.scale-mini{font-size:17px;font-weight:900;color:#1e3557;background:#fff;border:1.5px solid #cbd9ee;border-radius:12px;padding:7px 14px;display:inline-flex;align-items:center;gap:6px;margin-bottom:6px}
 
 /* Confetti & Win Modal */
 .confetti-layer{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden;display:none}
@@ -266,12 +269,10 @@ th,td{padding:8px 6px;border-bottom:1px solid #e6edf8}
 }
 @media(max-width:600px){
   .app{padding:10px 10px 28px}
-  .mode-title{display:none}
-  .regroup-status{display:none}
-  .choice-grid{grid-template-columns:1fr}
+  .mode-title,.regroup-status{display:none}
+  .choice-grid,.net-cards{grid-template-columns:1fr}
+  .sim-stage{gap:10px;padding:12px 8px}
   .oly-mode-btn{font-size:15px;padding:9px 6px}
-  .tap-bucket{min-width:110px}
-  .tap-bucket-body{width:92px}
   .oly-seg{font-size:11px;padding:0 4px}
 }
 </style>
@@ -316,7 +317,7 @@ th,td{padding:8px 6px;border-bottom:1px solid #e6edf8}
 
     <div class="workspace-main">
       <main id="main"></main>
-      <footer>太空補給站 V68・慢慢想、一步一步看，每一次修正都是成長。</footer>
+      <footer>太空補給站 V70・慢慢想、一步一步看，每一次修正都是成長。</footer>
     </div>
   </div>
 </div>
@@ -363,7 +364,7 @@ const modeNames = {
 };
 
 const state = {
-  mode: "olympiad", // Default view so user immediately sees updated Olympiad + tap-to-pour simulator
+  mode: "olympiad", // 預設直接打開奧數挑戰
   index: 0,
   stars: load("space_stars", 0),
   logs: load("space_logs", []),
@@ -371,7 +372,7 @@ const state = {
   regroupMode: load("capacity_regroup_mode", "both")
 };
 
-/* ---------- Question Banks ---------- */
+/* ---------- Non-Olympiad Question Banks ---------- */
 const storyBank = [
   {title:"太空站飲水補給",q:"太空站原本有 2 公升 780 毫升的飲用水，補給船又送來 1 公升 650 毫升。補給後共有多少飲用水？",a:{L:2,m:780},b:{L:1,m:650},op:"+",answer:{L:4,m:430},regroup:true},
   {title:"水箱清潔",q:"大型水箱原本有 4 公升 200 毫升的水，清潔時取出 1 公升 650 毫升。水箱裡還有多少水？",a:{L:4,m:200},b:{L:1,m:650},op:"−",answer:{L:2,m:550},regroup:true},
@@ -444,6 +445,8 @@ function setMode(mode) {
 }
 
 function colorizeCapacityText() {
+  /* 奧數挑戰模式完全跳過，不幫 L / mL / 公升 / 毫升上色 */
+  if (state.mode === "olympiad") return;
   const root = $("#main");
   if (!root) return;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -454,7 +457,7 @@ function colorizeCapacityText() {
     if (!token.test(node.nodeValue)) { token.lastIndex = 0; continue; }
     token.lastIndex = 0;
     const p = node.parentElement;
-    if (!p || p.closest(".painted-l,.painted-ml,.unit-l,.unit-ml,.compare-l,.compare-ml,svg,script,style")) continue;
+    if (!p || p.closest(".oly-card,.painted-l,.painted-ml,.unit-l,.unit-ml,.compare-l,.compare-ml,svg,script,style")) continue;
     targets.push(node);
   }
   for (const text of targets) {
@@ -706,180 +709,201 @@ function renderCompare() {
   $("#nextCmp").onclick = () => { state.index++; renderCompare(); colorizeCapacityText(); };
 }
 
-/* ---------- 6. Olympiad Mode (V68: NO Autoplay, Initial Diagrams, Tap-to-Pour!) ---------- */
+/* ---------- 6. Olympiad Mode (V70: 100% Chinese, Zero L/mL Colors, Pure Manual, Intuitive Controls) ---------- */
 const olympiadBank = [
   {
     id: 1,
-    title: "倒水量出 4 L",
+    title: "倒水量出 4 公升",
     tag: "守恆與算路",
-    q: "你有一個 5 L 的大水桶跟一個 3 L 的小水桶（水龍頭的水無限多），要怎麼精準量出 4 L 的水？",
+    conds: [
+      "有一個 5 公升的大水桶（沒有刻度）",
+      "有一個 3 公升的小水桶（沒有刻度），水龍頭的水無限多"
+    ],
+    ask: "請問：要怎麼精準量出 4 公升的水？",
     introDiagram: `
       <div class="oly-visual-caption">🗺️ 題目示意圖</div>
-      <div class="oly-target-badge">🚰 水龍頭無限供水 ｜ 🎯 目標：4 L</div>
+      <div class="oly-target-badge">🚰 水龍頭無限供水 ｜ 🎯 目標：4 公升</div>
       <div class="oly-buckets">
-        <div class="oly-bucket"><div class="oly-bucket-body" style="height:120px"><div class="oly-bucket-water" style="height:0%"></div><span class="oly-bucket-val">0 L</span></div><div class="oly-bucket-label">5 L 大桶（空）</div></div>
-        <div class="oly-bucket"><div class="oly-bucket-body" style="height:80px"><div class="oly-bucket-water" style="height:0%"></div><span class="oly-bucket-val">0 L</span></div><div class="oly-bucket-label">3 L 小桶（空）</div></div>
+        <div class="oly-bucket"><div class="oly-bucket-body" style="height:120px"><div class="oly-bucket-water" style="height:0%"></div><span class="oly-bucket-val">0 公升</span></div><div class="oly-bucket-label">5 公升大桶（空）</div></div>
+        <div class="oly-bucket"><div class="oly-bucket-body" style="height:80px"><div class="oly-bucket-water" style="height:0%"></div><span class="oly-bucket-val">0 公升</span></div><div class="oly-bucket-label">3 公升小桶（空）</div></div>
       </div>`,
     predict: {
-      q: "先猜猜看：把 5 L 裝滿後，倒滿 3 L 小水桶，大水桶還剩幾 L？",
-      opts: ["1 L", "2 L", "3 L"],
-      answer: "2 L",
-      okMsg: "答對了！5 − 3 ＝ 2 L，留下這個關鍵的 2 L！",
-      tryMsg: "再算一次喔：5 L 倒掉 3 L，剩下多少？"
+      q: "先猜猜看：把 5 公升裝滿後，倒滿 3 公升小水桶，大水桶還剩幾公升？",
+      opts: ["1 公升", "2 公升", "3 公升"],
+      answer: "2 公升",
+      okMsg: "答對了！5 − 3 ＝ 2 公升，留下這個關鍵的 2 公升！",
+      tryMsg: "再算一次喔：5 公升倒掉 3 公升，剩下多少？"
     },
     steps: [
       {
-        title: "步驟 1：把 5 L 大水桶裝滿水",
-        desc: "先把 5 L 大水桶放到水龍頭下裝滿，這時候 3 L 小水桶是空的。",
+        title: "步驟 1：把 5 公升大水桶裝滿水",
+        desc: "目前：大桶 5 公升、小桶 0 公升（目標 4 公升）。",
         visual: `<div class="oly-buckets">
-          <div class="oly-bucket"><div class="oly-bucket-body" style="height:120px"><div class="oly-bucket-water" style="height:100%"></div><span class="oly-bucket-val">5 L</span></div><div class="oly-bucket-label">5 L 桶（滿）</div></div>
-          <div class="oly-bucket"><div class="oly-bucket-body" style="height:80px"><div class="oly-bucket-water" style="height:0%"></div><span class="oly-bucket-val">0 L</span></div><div class="oly-bucket-label">3 L 桶（空）</div></div>
+          <div class="oly-bucket"><div class="oly-bucket-body" style="height:120px"><div class="oly-bucket-water" style="height:100%"></div><span class="oly-bucket-val">5 公升</span></div><div class="oly-bucket-label">5 公升桶（滿）</div></div>
+          <div class="oly-bucket"><div class="oly-bucket-body" style="height:80px"><div class="oly-bucket-water" style="height:0%"></div><span class="oly-bucket-val">0 公升</span></div><div class="oly-bucket-label">3 公升桶（空）</div></div>
         </div>`
       },
       {
-        title: "步驟 2：用 5 L 桶倒滿 3 L 小水桶",
-        desc: "把大水桶的水倒入小水桶直到滿出來，5 − 3 ＝ 2，大水桶裡剛好留下 2 L！",
+        title: "步驟 2：用 5 公升桶倒滿 3 公升小水桶",
+        desc: "5 − 3 ＝ 2 公升。目前：大桶剩 2 公升、小桶滿 3 公升。",
         visual: `<div class="oly-buckets">
-          <div class="oly-bucket"><div class="oly-bucket-body" style="height:120px"><div class="oly-bucket-water" style="height:40%"></div><span class="oly-bucket-val">2 L</span></div><div class="oly-bucket-label">5 L 桶（剩 2 L）</div></div>
-          <div class="oly-bucket"><div class="oly-bucket-body" style="height:80px"><div class="oly-bucket-water" style="height:100%"></div><span class="oly-bucket-val">3 L</span></div><div class="oly-bucket-label">3 L 桶（滿）</div></div>
+          <div class="oly-bucket"><div class="oly-bucket-body" style="height:120px"><div class="oly-bucket-water" style="height:40%"></div><span class="oly-bucket-val">2 公升</span></div><div class="oly-bucket-label">5 公升桶（剩 2）</div></div>
+          <div class="oly-bucket"><div class="oly-bucket-body" style="height:80px"><div class="oly-bucket-water" style="height:100%"></div><span class="oly-bucket-val">3 公升</span></div><div class="oly-bucket-label">3 公升桶（滿）</div></div>
         </div>`
       },
       {
-        title: "步驟 3：把 3 L 小水桶的水全部倒掉",
-        desc: "我們已經得到寶貴的 2 L 了，先把小水桶倒空，準備拿來暫存這 2 L。",
+        title: "步驟 3：把 3 公升小水桶全部倒掉",
+        desc: "把小桶清空來暫存這 2 公升。目前：大桶 2 公升、小桶 0 公升。",
         visual: `<div class="oly-buckets">
-          <div class="oly-bucket"><div class="oly-bucket-body" style="height:120px"><div class="oly-bucket-water" style="height:40%"></div><span class="oly-bucket-val">2 L</span></div><div class="oly-bucket-label">5 L 桶（保留 2 L）</div></div>
-          <div class="oly-bucket"><div class="oly-bucket-body" style="height:80px"><div class="oly-bucket-water" style="height:0%"></div><span class="oly-bucket-val">0 L</span></div><div class="oly-bucket-label">3 L 桶（倒空）</div></div>
+          <div class="oly-bucket"><div class="oly-bucket-body" style="height:120px"><div class="oly-bucket-water" style="height:40%"></div><span class="oly-bucket-val">2 公升</span></div><div class="oly-bucket-label">5 公升桶（保留 2）</div></div>
+          <div class="oly-bucket"><div class="oly-bucket-body" style="height:80px"><div class="oly-bucket-water" style="height:0%"></div><span class="oly-bucket-val">0 公升</span></div><div class="oly-bucket-label">3 公升桶（倒空）</div></div>
         </div>`
       },
       {
-        title: "步驟 4：把 2 L 倒進 3 L 小水桶",
-        desc: "現在小水桶裡有 2 L 的水，還剩下「剛好 1 L」的空位可以裝水喔！",
+        title: "步驟 4：把大桶的 2 公升倒進 3 公升小水桶",
+        desc: "小桶還能再裝 1 公升（3 − 2 ＝ 1）。目前：大桶 0 公升、小桶 2 公升。",
         visual: `<div class="oly-buckets">
-          <div class="oly-bucket"><div class="oly-bucket-body" style="height:120px"><div class="oly-bucket-water" style="height:0%"></div><span class="oly-bucket-val">0 L</span></div><div class="oly-bucket-label">5 L 桶（倒空）</div></div>
-          <div class="oly-bucket"><div class="oly-bucket-body" style="height:80px"><div class="oly-bucket-water" style="height:67%"></div><span class="oly-bucket-val">2 L</span></div><div class="oly-bucket-label">3 L 桶（還能裝 1 L）</div></div>
+          <div class="oly-bucket"><div class="oly-bucket-body" style="height:120px"><div class="oly-bucket-water" style="height:0%"></div><span class="oly-bucket-val">0 公升</span></div><div class="oly-bucket-label">5 公升桶（倒空）</div></div>
+          <div class="oly-bucket"><div class="oly-bucket-body" style="height:80px"><div class="oly-bucket-water" style="height:67%"></div><span class="oly-bucket-val">2 公升</span></div><div class="oly-bucket-label">3 公升桶（還缺 1）</div></div>
         </div>`
       },
       {
-        title: "步驟 5：再次把 5 L 大水桶裝滿水",
-        desc: "大水桶重新裝滿 5 L，準備倒掉 1 L，就可以得到 4 L 了！",
+        title: "步驟 5：再次把 5 公升大水桶裝滿水",
+        desc: "準備用大桶倒掉 1 公升。目前：大桶 5 公升、小桶 2 公升。",
         visual: `<div class="oly-buckets">
-          <div class="oly-bucket"><div class="oly-bucket-body" style="height:120px"><div class="oly-bucket-water" style="height:100%"></div><span class="oly-bucket-val">5 L</span></div><div class="oly-bucket-label">5 L 桶（再裝滿）</div></div>
-          <div class="oly-bucket"><div class="oly-bucket-body" style="height:80px"><div class="oly-bucket-water" style="height:67%"></div><span class="oly-bucket-val">2 L</span></div><div class="oly-bucket-label">3 L 桶（已有 2 L）</div></div>
+          <div class="oly-bucket"><div class="oly-bucket-body" style="height:120px"><div class="oly-bucket-water" style="height:100%"></div><span class="oly-bucket-val">5 公升</span></div><div class="oly-bucket-label">5 公升桶（裝滿）</div></div>
+          <div class="oly-bucket"><div class="oly-bucket-body" style="height:80px"><div class="oly-bucket-water" style="height:67%"></div><span class="oly-bucket-val">2 公升</span></div><div class="oly-bucket-label">3 公升桶（已有 2）</div></div>
         </div>`
       },
       {
-        title: "步驟 6：5 L 桶倒滿 3 L 桶 → 大成功！",
-        desc: "小水桶只需要 1 L 就滿了，所以 5 − 1 ＝ 4。大水桶裡面剛好就是 4 L 的水！",
+        title: "步驟 6：大桶倒滿小桶 → 達成目標！",
+        desc: "小桶只差 1 公升就滿了，所以 5 − 1 ＝ 4 公升。大桶剛好 4 公升！",
         visual: `<div class="oly-buckets">
-          <div class="oly-bucket"><div class="oly-bucket-body" style="height:120px;border-color:#2aaf83"><div class="oly-bucket-water" style="height:80%;background:linear-gradient(180deg,#6ce3b8,#2aaf83)"></div><span class="oly-bucket-val">4 L</span></div><div class="oly-bucket-label" style="color:#137451">5 L 桶（剛好 4 L！）</div></div>
-          <div class="oly-bucket"><div class="oly-bucket-body" style="height:80px"><div class="oly-bucket-water" style="height:100%"></div><span class="oly-bucket-val">3 L</span></div><div class="oly-bucket-label">3 L 桶（倒滿 3 L）</div></div>
+          <div class="oly-bucket"><div class="oly-bucket-body" style="height:120px;border-color:#2aaf83"><div class="oly-bucket-water" style="height:80%;background:linear-gradient(180deg,#6ce3b8,#2aaf83)"></div><span class="oly-bucket-val">4 公升</span></div><div class="oly-bucket-label" style="color:#137451">5 公升桶（剛好 4 公升！）</div></div>
+          <div class="oly-bucket"><div class="oly-bucket-body" style="height:80px"><div class="oly-bucket-water" style="height:100%"></div><span class="oly-bucket-val">3 公升</span></div><div class="oly-bucket-label">3 公升桶（滿）</div></div>
         </div>`,
-        answer: "🎉 答對關鍵：5 L 桶裡剛好剩下 4 L 的水！"
+        answer: "🎉 答對關鍵：大桶裡剛好剩下 4 公升的水！"
       }
     ]
   },
   {
     id: 2,
-    title: "三個水壺合起來 5 L",
+    title: "三個水壺合起來 5 公升",
     tag: "線段圖基準量",
-    q: "甲、乙、丙三個水壺合起來共有 5 L。已知甲比乙多 600 mL，乙比丙多 400 mL。請問甲、乙、丙原本各有多少容量？",
+    conds: [
+      "甲、乙、丙三個水壺合起來共有 5 公升",
+      "甲比乙多 600 毫升",
+      "乙比丙多 400 毫升"
+    ],
+    ask: "請問：甲、乙、丙原本各有多少容量？",
     introDiagram: `
       <div class="oly-visual-caption">🗺️ 題目示意圖（線段圖）</div>
       <div style="width:100%;display:flex;flex-direction:column;gap:8px;align-items:center">
         <div class="oly-bar-row"><span class="oly-bar-name">丙</span><div class="oly-bar-track"><div class="oly-seg base">1 份</div></div></div>
-        <div class="oly-bar-row"><span class="oly-bar-name">乙</span><div class="oly-bar-track"><div class="oly-seg base">1 份</div><div class="oly-seg p400">+400 mL</div></div></div>
-        <div class="oly-bar-row"><span class="oly-bar-name">甲</span><div class="oly-bar-track"><div class="oly-seg base">1 份</div><div class="oly-seg p400">+400 mL</div><div class="oly-seg p600">+600 mL</div></div></div>
+        <div class="oly-bar-row"><span class="oly-bar-name">乙</span><div class="oly-bar-track"><div class="oly-seg base">1 份</div><div class="oly-seg p400">＋400 毫升</div></div></div>
+        <div class="oly-bar-row"><span class="oly-bar-name">甲</span><div class="oly-bar-track"><div class="oly-seg base">1 份</div><div class="oly-seg p400">＋400 毫升</div><div class="oly-seg p600">＋600 毫升</div></div></div>
       </div>
-      <div class="oly-target-badge">📦 合計：共 5 L（5000 mL）</div>`,
+      <div class="oly-target-badge">📦 合計：共 5 公升（5000 毫升）</div>`,
     predict: {
-      q: "先猜猜看：甲比乙多 600 mL，乙比丙多 400 mL，那「甲比丙」多多少 mL？",
-      opts: ["600 mL", "1000 mL", "200 mL"],
-      answer: "1000 mL",
-      okMsg: "答對了！400 ＋ 600 ＝ 1000 mL，甲比丙多 1 L！",
+      q: "先猜猜看：甲比乙多 600 毫升，乙比丙多 400 毫升，那「甲比丙」多多少毫升？",
+      opts: ["600 毫升", "1000 毫升", "200 毫升"],
+      answer: "1000 毫升",
+      okMsg: "答對了！400 ＋ 600 ＝ 1000 毫升，甲比丙多 1 公升！",
       tryMsg: "想想看：甲 ＞ 乙 ＞ 丙，兩段差距要合起來喔！"
     },
     steps: [
-      { title: "步驟 1：統一單位成毫升（mL）", desc: "先把 5 L 換成 5000 mL，並用最小的「丙」當作 1 份基準量。", visual: `<div class="oly-flow"><span class="oly-chip">5 L ＝ 5000 mL</span><span class="oly-chip">丙 ＝ 1 份</span></div>` },
-      { title: "步驟 2：用線段圖看多出來的部分", desc: "乙比丙多 400 mL；甲比丙多 400＋600＝1000 mL。", visual: `<div class="oly-flow"><span class="oly-chip">乙多 400 mL</span><span class="oly-chip">甲多 1000 mL</span></div>` },
-      { title: "步驟 3：扣除多出來的部分，算出 3 等份", desc: "全部多出 1400 mL。扣掉後：5000 − 1400 ＝ 3600 mL（3 份丙）。", visual: `<div class="oly-flow"><span class="oly-chip">5000</span><span>−</span><span class="oly-chip minus">1400</span><span>＝</span><span class="oly-chip plus">3600 mL</span></div>` },
-      { title: "步驟 4：先求丙，再推回乙和甲", desc: "丙＝1200 mL；乙＝1600 mL；甲＝2200 mL。", visual: `<div class="oly-flow"><span class="oly-chip">丙 1 L 200 mL</span><span class="oly-chip">乙 1 L 600 mL</span><span class="oly-chip">甲 2 L 200 mL</span></div>`, answer: "🎉 答案：甲 2 L 200 mL、乙 1 L 600 mL、丙 1 L 200 mL" }
+      { title: "步驟 1：統一單位，把最小的丙當作 1 份", desc: "先把 5 公升換成 5000 毫升，並把最小的「丙」當作 1 份基準。", visual: `<div class="oly-flow"><span class="oly-chip">5 公升 ＝ 5000 毫升</span><span class="oly-chip">丙當作 1 份</span></div>` },
+      { title: "步驟 2：算出乙和甲各比丙多多少", desc: "乙比丙多 400 毫升；甲比乙多 600 毫升，所以甲比丙多 400 ＋ 600 ＝ 1000 毫升。", visual: `<div class="oly-flow"><span class="oly-chip">乙多 400 毫升</span><span class="oly-chip">甲多 1000 毫升</span></div>` },
+      { title: "步驟 3：扣掉多出來的部分，算出 1 份（丙）", desc: "扣掉多出的 400 ＋ 1000 ＝ 1400 毫升後，剩下 5000 − 1400 ＝ 3600 毫升。因為 3 份一樣長，所以丙 ＝ 3600 ÷ 3 ＝ 1200 毫升。", visual: `<div class="oly-flow"><span class="oly-chip">5000 − 1400 ＝ 3600 毫升</span><span class="oly-chip plus">3600 ÷ 3 ＝ 1200 毫升</span></div>` },
+      { title: "步驟 4：由丙推回乙和甲", desc: "丙 ＝ 1200 毫升；乙 ＝ 1200 ＋ 400 ＝ 1600 毫升；甲 ＝ 1600 ＋ 600 ＝ 2200 毫升。", visual: `<div class="oly-flow"><span class="oly-chip">丙 1 公升 200 毫升</span><span class="oly-chip">乙 1 公升 600 毫升</span><span class="oly-chip">甲 2 公升 200 毫升</span></div>`, answer: "🎉 答案：甲 2 公升 200 毫升、乙 1 公升 600 毫升、丙 1 公升 200 毫升" }
     ]
   },
   {
     id: 3,
     title: "看不見的淨變化",
     tag: "容量守恆",
-    q: "太空站原本有 3 L 500 mL 的水。第一天補入 800 mL，第二天用掉 1 L 200 mL，第三天又補進 400 mL。請問現在共有多少水？",
+    conds: [
+      "太空站原本有 3 公升 500 毫升的水",
+      "第 1 天補入 800 毫升，第 2 天用掉 1 公升 200 毫升，第 3 天補進 400 毫升"
+    ],
+    ask: "請問：這三天後，現在共有多少水？",
     introDiagram: `
       <div class="oly-visual-caption">🗺️ 題目示意圖（水量變化時間軸）</div>
       <div class="oly-flow">
-        <span class="oly-chip">原本 3 L 500 mL</span><span>→</span>
-        <span class="oly-chip plus">+800 mL</span><span>→</span>
-        <span class="oly-chip minus">-1200 mL</span><span>→</span>
-        <span class="oly-chip plus">+400 mL</span>
+        <span class="oly-chip">原本 3 公升 500 毫升</span><span>→</span>
+        <span class="oly-chip plus">＋800 毫升</span><span>→</span>
+        <span class="oly-chip minus">−1200 毫升</span><span>→</span>
+        <span class="oly-chip plus">＋400 毫升</span>
       </div>`,
     predict: {
       q: "先猜猜看：這三天過後，太空站的水是變多、變少，還是不變？",
       opts: ["變多", "變少", "不變"],
       answer: "不變",
-      okMsg: "眼力真好！補進 800＋400＝1200 mL，用掉 1200 mL，剛好抵消！",
-      tryMsg: "把補進的 800 mL 跟 400 mL 合起來比比看！"
+      okMsg: "眼力真好！補進 800 ＋ 400 ＝ 1200 毫升，用掉 1200 毫升，剛好抵消！",
+      tryMsg: "把補進的 800 毫升跟 400 毫升合起來比比看！"
     },
     steps: [
-      { title: "步驟 1：寫出每天的變化", desc: "第一天 ＋800 mL、第二天 −1200 mL、第三天 ＋400 mL。", visual: `<div class="oly-flow"><span class="oly-chip plus">＋800</span><span class="oly-chip minus">−1200</span><span class="oly-chip plus">＋400</span></div>` },
-      { title: "步驟 2：先算「增加」的總和", desc: "800 ＋ 400 ＝ 1200 mL。", visual: `<div class="oly-flow"><span class="oly-chip plus">＋800</span><span>＋</span><span class="oly-chip plus">＋400</span><span>＝</span><span class="oly-chip plus">＋1200 mL</span></div>` },
-      { title: "步驟 3：跟「用掉」的量抵消", desc: "1200 − 1200 ＝ 0 mL，完全抵消！", visual: `<div class="oly-flow"><span class="oly-chip plus">＋1200</span><span class="oly-chip minus">−1200</span><span>＝</span><span class="oly-chip zero">淨變化 0 mL</span></div>`, answer: "🎉 答案：淨增加 0 mL，現在共有 3 L 500 mL" }
+      { title: "步驟 1：寫出每天的變化", desc: "先統一單位：第 1 天 ＋800 毫升、第 2 天 −1200 毫升、第 3 天 ＋400 毫升。", visual: `<div class="oly-flow"><span class="oly-chip plus">＋800 毫升</span><span class="oly-chip minus">−1200 毫升</span><span class="oly-chip plus">＋400 毫升</span></div>` },
+      { title: "步驟 2：把「補進」的合起來", desc: "補進的總和：800 ＋ 400 ＝ 1200 毫升。", visual: `<div class="oly-flow"><span class="oly-chip plus">＋800</span><span>＋</span><span class="oly-chip plus">＋400</span><span>＝</span><span class="oly-chip plus">＋1200 毫升</span></div>` },
+      { title: "步驟 3：補進與用掉剛好抵消", desc: "補進 1200 毫升、用掉 1200 毫升，1200 − 1200 ＝ 0 毫升，水量沒有改變！", visual: `<div class="oly-flow"><span class="oly-chip plus">＋1200</span><span class="oly-chip minus">−1200</span><span>＝</span><span class="oly-chip zero">淨變化 0 毫升</span></div>`, answer: "🎉 答案：淨增加 0 毫升，現在共有 3 公升 500 毫升" }
     ]
   },
   {
     id: 4,
     title: "單位陷阱與逆向還原",
     tag: "識破干擾條件",
-    q: "一桶果汁喝掉一半後，還剩下 1 L 750 mL。如果再倒出 900 mL，這桶果汁原本共有多少毫升？",
+    conds: [
+      "一桶果汁喝掉一半後，還剩下 1 公升 750 毫升",
+      "後來又再倒出 900 毫升"
+    ],
+    ask: "請問：這桶果汁「原本」共有多少毫升？",
     introDiagram: `
       <div class="oly-visual-caption">🗺️ 題目示意圖</div>
       <div class="oly-barrel-wrap">
         <div class="oly-barrel">
           <div class="oly-barrel-top">一半喝掉</div>
-          <div class="oly-barrel-bottom">一半剩<br>1 L 750 mL</div>
+          <div class="oly-barrel-bottom">一半剩<br>1 公升 750 毫升</div>
         </div>
-        <span class="oly-chip dashed">再倒出 900 mL ?</span>
+        <span class="oly-chip dashed">再倒出 900 毫升</span>
       </div>`,
     predict: {
-      q: "想算出「這桶果汁原本共有多少」，會用到「再倒出 900 mL」嗎？",
+      q: "想算出「這桶果汁原本共有多少」，會用到「再倒出 900 毫升」嗎？",
       opts: ["會用到", "不會用到"],
       answer: "不會用到",
       okMsg: "太敏銳了！你識破題目隱藏的干擾陷阱了！",
       tryMsg: "題目問的是「原本」有多少，不是「後來」喔！"
     },
     steps: [
-      { title: "步驟 1：劃掉干擾條件", desc: "「再倒出 900 mL」是後來才發生的，跟原本有多少無關。", visual: `<div class="oly-flow"><span class="oly-chip trap">再倒出 900 mL（干擾條件）</span></div>` },
-      { title: "步驟 2：換成毫升", desc: "1 L 750 mL ＝ 1750 mL。", visual: `<div class="oly-flow"><span class="oly-chip">一半 ＝ 1750 mL</span></div>` },
-      { title: "步驟 3：一半 × 2 還原整桶", desc: "1750 × 2 ＝ 3500 mL。", visual: `<div class="oly-flow"><span class="oly-chip">1750</span><span>＋</span><span class="oly-chip">1750</span><span>＝</span><span class="oly-chip plus">3500 mL</span></div>`, answer: "🎉 答案：原本共有 3500 毫升（3 L 500 mL）" }
+      { title: "步驟 1：區分「原本」與「後來」", desc: "「再倒出 900 毫升」是後來才發生的干擾動作，算「原本有多少」完全用不到。", visual: `<div class="oly-flow"><span class="oly-chip trap">再倒出 900 毫升（干擾條件）</span></div>` },
+      { title: "步驟 2：把剩下的一半換成毫升", desc: "1 公升 ＝ 1000 毫升，所以 1 公升 750 毫升 ＝ 1750 毫升（這是原本的一半）。", visual: `<div class="oly-flow"><span class="oly-chip">一半 ＝ 1750 毫升</span></div>` },
+      { title: "步驟 3：一半 × 2 還原整桶", desc: "原本整桶就是兩份一半：1750 ＋ 1750 ＝ 3500 毫升。", visual: `<div class="oly-flow"><span class="oly-chip">1750</span><span>＋</span><span class="oly-chip">1750</span><span>＝</span><span class="oly-chip plus">3500 毫升</span></div>`, answer: "🎉 答案：原本共有 3500 毫升（3 公升 500 毫升）" }
     ]
   },
   {
     id: 5,
     title: "等量代換天平推理",
     tag: "等量代換",
-    q: "1 大瓶果汁 ＝ 3 小罐果汁；2 小罐果汁 ＝ 600 mL。請問 2 大瓶 ＋ 1 小罐合起來是多少公升幾毫升？",
+    conds: [
+      "1 大瓶果汁 ＝ 3 小罐果汁",
+      "2 小罐果汁 ＝ 600 毫升"
+    ],
+    ask: "請問：2 大瓶 ＋ 1 小罐合起來是多少公升幾毫升？",
     introDiagram: `
       <div class="oly-visual-caption">🗺️ 題目示意圖（等量關係）</div>
       <div class="oly-scale-eq">🍾 1 大瓶 ＝ 🥫🥫🥫 3 小罐</div>
-      <div class="oly-scale-eq">🥫🥫 2 小罐 ＝ 600 mL</div>
+      <div class="oly-scale-eq">🥫🥫 2 小罐 ＝ 600 毫升</div>
       <div class="oly-scale-eq ask">❓ 問：🍾🍾 2 大瓶 ＋ 🥫 1 小罐 ＝ ？</div>`,
     predict: {
-      q: "先猜猜看：2 小罐果汁 ＝ 600 mL，那 1 小罐是多少 mL？",
-      opts: ["200 mL", "300 mL", "400 mL"],
-      answer: "300 mL",
-      okMsg: "答對了！找到最小單位 1 小罐＝300 mL！",
-      tryMsg: "把 600 mL 平分成 2 小罐喔！"
+      q: "先猜猜看：2 小罐果汁 ＝ 600 毫升，那 1 小罐是多少毫升？",
+      opts: ["200 毫升", "300 毫升", "400 毫升"],
+      answer: "300 毫升",
+      okMsg: "答對了！找到最小單位 1 小罐 ＝ 300 毫升！",
+      tryMsg: "把 600 毫升平分成 2 小罐喔！"
     },
     steps: [
-      { title: "步驟 1：先算 1 小罐", desc: "600 ÷ 2 ＝ 300 mL。", visual: `<div class="oly-flow"><span class="oly-chip plus">1 小罐 ＝ 300 mL</span></div>` },
-      { title: "步驟 2：再算 1 大瓶", desc: "3 × 300 ＝ 900 mL。", visual: `<div class="oly-flow"><span class="oly-chip plus">1 大瓶 ＝ 900 mL</span></div>` },
-      { title: "步驟 3：計算 2 大瓶 ＋ 1 小罐", desc: "1800 ＋ 300 ＝ 2100 mL ＝ 2 L 100 mL。", visual: `<div class="oly-flow"><span class="oly-chip">1800</span><span>＋</span><span class="oly-chip">300</span><span>＝</span><span class="oly-chip plus">2 L 100 mL</span></div>`, answer: "🎉 答案：合起來是 2 公升 100 毫升（2100 mL）" }
+      { title: "步驟 1：先找出最小單位「1 小罐」", desc: "2 小罐 ＝ 600 毫升，所以 1 小罐 ＝ 600 ÷ 2 ＝ 300 毫升。", visual: `<div class="oly-flow"><span class="oly-chip plus">1 小罐 ＝ 300 毫升</span></div>` },
+      { title: "步驟 2：往上替換算出「1 大瓶」", desc: "1 大瓶 ＝ 3 小罐 ＝ 3 × 300 ＝ 900 毫升。", visual: `<div class="oly-flow"><span class="oly-chip plus">1 大瓶 ＝ 900 毫升</span></div>` },
+      { title: "步驟 3：計算 2 大瓶 ＋ 1 小罐", desc: "2 大瓶 ＝ 1800 毫升，再加 1 小罐 300 毫升 ＝ 2100 毫升 ＝ 2 公升 100 毫升。", visual: `<div class="oly-flow"><span class="oly-chip">1800</span><span>＋</span><span class="oly-chip">300</span><span>＝</span><span class="oly-chip plus">2 公升 100 毫升</span></div>`, answer: "🎉 答案：合起來是 2 公升 100 毫升（2100 毫升）" }
     ]
   }
 ];
@@ -889,15 +913,22 @@ let olyIndex = 0;
 let olyStep = -1;
 let olyPracIndex = 0;
 
-// Tap-to-pour Bucket Simulator State
+// Practice 1: Faucet + Bucket Sim State (Pure Chinese)
 const simLevels = [
-  { label: "7 L / 3 L → 4 L", capA: 7, capB: 3, target: 4 },
-  { label: "5 L / 3 L → 4 L", capA: 5, capB: 3, target: 4 },
-  { label: "7 L / 5 L → 4 L", capA: 7, capB: 5, target: 4 }
+  { label: "7 公升／3 公升 → 量 4 公升", capA: 7, capB: 3, target: 4 },
+  { label: "5 公升／3 公升 → 量 4 公升", capA: 5, capB: 3, target: 4 },
+  { label: "7 公升／5 公升 → 量 4 公升", capA: 7, capB: 5, target: 4 }
 ];
 let simLevelIdx = 0;
 let simA = 0, simB = 0, simSteps = 0, simSelected = null;
-let simLast = "點一下水桶，就可以開始玩囉！";
+let simLast = "先點選上方水龍頭裝水，或點選水桶操作！";
+
+// Practice 2: Line Segment Step 1 solved state
+let p2Step1Done = false;
+
+// Practice 3: Net Change interactive cards
+let p3Picked = [false, false, false];
+let p3DirDone = false;
 
 function renderOlympiad() {
   const modeSwitch = `<div class="oly-mode-switch" role="tablist">
@@ -910,7 +941,6 @@ function renderOlympiad() {
   $("#olyTabPrac").onclick = () => { olyTab = "practice"; renderOlympiad(); };
   if (olyTab === "teach") bindOlyTeach();
   else bindOlyPractice();
-  colorizeCapacityText();
 }
 
 function renderOlyTeach() {
@@ -921,11 +951,12 @@ function renderOlyTeach() {
   if (olyStep === -1) {
     const p = item.predict;
     const optsHtml = p.opts.map(o => `<button type="button" class="oly-opt" data-opt="${esc(o)}">${esc(o)}</button>`).join("");
+    const condsHtml = (item.conds || []).map(c => `<li>${esc(c)}</li>`).join("");
     return `<div class="oly-selector">${pills}</div>
       <div class="oly-step-box">
         <div class="oly-step-badge">✦ 先學一題｜${esc(item.tag)}</div>
         <h2 class="oly-step-title">第 ${item.id} 題：${esc(item.title)}</h2>
-        <p class="oly-step-desc">${esc(item.q)}</p>
+        <ul class="oly-cond-list">${condsHtml}<li class="oly-q-ask">${esc(item.ask)}</li></ul>
         <div class="oly-visual">${item.introDiagram}</div>
         <div class="oly-predict-box">
           <div class="oly-predict-q">🤔 ${esc(p.q)}</div>
@@ -986,7 +1017,10 @@ function bindOlyTeach() {
   if ($("#olyTrySimilarBtn")) $("#olyTrySimilarBtn").onclick = () => {
     olyTab = "practice";
     olyPracIndex = olyIndex;
-    if (olyIndex === 0) { simLevelIdx = 0; simA = 0; simB = 0; simSteps = 0; simSelected = null; simLast = "點一下水桶選取，再按裝滿或點另一個水桶倒水！"; }
+    if (olyIndex === 0) {
+      simLevelIdx = 0; simA = 0; simB = 0; simSteps = 0; simSelected = null;
+      simLast = "先點選上方水龍頭裝水，或點選水桶操作！";
+    }
     renderOlympiad();
   };
   if ($("#olyNextQBtn")) $("#olyNextQBtn").onclick = () => {
@@ -997,117 +1031,161 @@ function bindOlyTeach() {
 }
 
 function renderOlyPractice() {
-  const labels = ["1. 倒水模擬", "2. 線段填空", "3. 淨變化", "4. 劃掉陷阱", "5. 天平階梯"];
+  const labels = ["1. 倒水模擬", "2. 線段圖填空", "3. 淨變化", "4. 劃掉干擾句", "5. 天平代換"];
   const pills = labels.map((lb, i) => `<button type="button" class="oly-pill ${i === olyPracIndex ? "active" : ""}" data-prac-idx="${i}">${lb}</button>`).join("");
   let body = "";
 
   if (olyPracIndex === 0) {
+    /* 第 1 關：水龍頭＋選取該桶才出現純中文按鈕＋空桶灰底禁用 */
     const lvl = simLevels[simLevelIdx];
     const won = simA === lvl.target || simB === lvl.target;
     const hA = Math.round(92 + (lvl.capA / 7) * 44);
     const hB = Math.round(92 + (lvl.capB / 7) * 44);
     const lvlBtns = simLevels.map((lv, i) => `<button type="button" class="sim-lvl-btn ${i === simLevelIdx ? "active" : ""}" data-sim-lvl="${i}">${lv.label}</button>`).join("");
-    const selLabel = simSelected === "A" ? `${lvl.capA} L 大桶` : simSelected === "B" ? `${lvl.capB} L 小桶` : "";
 
     body = `<div class="oly-step-box">
-      <div class="sim-goal">🎯 任務目標：量出剛好 ${lvl.target} L 的水</div>
+      <div class="sim-goal">🎯 任務目標：量出剛好 ${lvl.target} 公升的水</div>
       <div class="sim-levels">${lvlBtns}</div>
-      <h3 class="oly-step-title">用 ${lvl.capA} L 大桶與 ${lvl.capB} L 小桶倒水</h3>
-      <div class="oly-visual">
-        <div class="tap-buckets">
-          <div class="tap-bucket ${simSelected === "A" ? "selected" : ""} ${simSelected === "B" ? "pour-target" : ""} ${simA === lvl.target ? "win-bucket" : ""}" id="tapBucketA" role="button" tabindex="0">
-            <div class="tap-bucket-tag">${simSelected === "A" ? "已選取" : "點我倒入"}</div>
-            <div class="tap-bucket-body" style="height:${hA}px">
-              <div class="tap-bucket-water" style="height:${(simA / lvl.capA) * 100}%"></div>
-              <span class="tap-bucket-val">${simA} L</span>
+      <h3 class="oly-step-title">用 ${lvl.capA} 公升大桶與 ${lvl.capB} 公升小桶倒水</h3>
+
+      <div class="sim-stage">
+        <!-- 大桶區 -->
+        <div class="sim-col">
+          <button type="button" class="sim-faucet-btn" id="faucetA" aria-label="裝滿大桶">🚰 裝滿大桶</button>
+          <div class="sim-bucket-hit ${simSelected === "A" ? "selected" : ""} ${simA === lvl.target ? "win-bucket" : ""}" id="pickBucketA" role="button" tabindex="0">
+            <div class="oly-bucket">
+              <div class="oly-bucket-body" style="height:${hA}px">
+                <div class="oly-bucket-water" style="height:${(simA / lvl.capA) * 100}%"></div>
+                <span class="oly-bucket-val">${simA} 公升</span>
+              </div>
+              <div class="oly-bucket-label">${lvl.capA} 公升大桶</div>
             </div>
-            <div class="tap-bucket-label">${lvl.capA} L 大桶</div>
           </div>
-          <div class="tap-bucket ${simSelected === "B" ? "selected" : ""} ${simSelected === "A" ? "pour-target" : ""} ${simB === lvl.target ? "win-bucket" : ""}" id="tapBucketB" role="button" tabindex="0">
-            <div class="tap-bucket-tag">${simSelected === "B" ? "已選取" : "點我倒入"}</div>
-            <div class="tap-bucket-body" style="height:${hB}px">
-              <div class="tap-bucket-water" style="height:${(simB / lvl.capB) * 100}%"></div>
-              <span class="tap-bucket-val">${simB} L</span>
-            </div>
-            <div class="tap-bucket-label">${lvl.capB} L 小桶</div>
+          <div class="sim-actions-slot">
+            ${simSelected === "A" ? `
+              <button type="button" class="sim-act-btn" id="actAtoB" ${simA === 0 ? "disabled" : ""}>倒到小桶</button>
+              <button type="button" class="sim-act-btn dump" id="actDumpA" ${simA === 0 ? "disabled" : ""}>倒掉</button>
+            ` : ""}
           </div>
         </div>
-        <div class="tap-actions">
-          ${simSelected
-            ? `<button type="button" class="tap-action-btn fill" id="simFillSel">🚰 裝滿 ${selLabel}</button>
-               <button type="button" class="tap-action-btn empty" id="simEmptySel">🗑️ 倒掉 ${selLabel}</button>`
-            : `<span class="tap-hint-bar">👆 點一下水桶選取 → 再點另一個水桶倒水；或按裝滿／倒掉</span>`
-          }
+
+        <!-- 小桶區 -->
+        <div class="sim-col">
+          <button type="button" class="sim-faucet-btn" id="faucetB" aria-label="裝滿小桶">🚰 裝滿小桶</button>
+          <div class="sim-bucket-hit ${simSelected === "B" ? "selected" : ""} ${simB === lvl.target ? "win-bucket" : ""}" id="pickBucketB" role="button" tabindex="0">
+            <div class="oly-bucket">
+              <div class="oly-bucket-body" style="height:${hB}px">
+                <div class="oly-bucket-water" style="height:${(simB / lvl.capB) * 100}%"></div>
+                <span class="oly-bucket-val">${simB} 公升</span>
+              </div>
+              <div class="oly-bucket-label">${lvl.capB} 公升小桶</div>
+            </div>
+          </div>
+          <div class="sim-actions-slot">
+            ${simSelected === "B" ? `
+              <button type="button" class="sim-act-btn" id="actBtoA" ${simB === 0 ? "disabled" : ""}>倒到大桶</button>
+              <button type="button" class="sim-act-btn dump" id="actDumpB" ${simB === 0 ? "disabled" : ""}>倒掉</button>
+            ` : ""}
+          </div>
         </div>
-        <div class="sim-log">${won ? `🎉 哇！剛好 ${lvl.target} L！你用了 ${simSteps} 步過關啦！` : esc(simLast)}</div>
       </div>
+
+      <div class="sim-log">${won ? `🎉 太棒了！你用了 ${simSteps} 步量出剛好 ${lvl.target} 公升！` : esc(simLast)}</div>
       ${won ? `<div class="oly-ans-banner">過關成功！你真的自己做到啦！</div>` : ""}
       <div class="btn-row" style="justify-content:center">
         <button type="button" class="btn secondary" id="simReset">↻ 重來</button>
-        ${won ? `<button type="button" class="btn green" id="pracNextBtn">挑戰下一題 →</button>` : ""}
+        ${won ? `<button type="button" class="btn green" id="pracNextBtn">挑戰下一關 →</button>` : ""}
       </div>
     </div>`;
   } else if (olyPracIndex === 1) {
+    /* 第 2 關：線段圖填空（含動態視覺變化） */
     body = `<div class="oly-step-box">
-      <div class="oly-step-badge">🎮 動手挑戰 2｜線段填空</div>
-      <h3 class="oly-step-title">甲、乙兩壺合起來 3 L，甲比乙多 600 mL。甲、乙各有多少？</h3>
-      <div class="prac-card-inner" id="p2s1">
-        <div class="prac-step-row">第 1 步：3000 − 600 ＝ <input class="prac-input" id="p2d" inputmode="numeric" placeholder="?"> mL</div>
+      <div class="oly-step-badge">🎮 動手挑戰 2｜線段圖填空</div>
+      <h3 class="oly-step-title">甲、乙兩壺合起來 3000 毫升，甲比乙多 600 毫升。甲、乙各有多少？</h3>
+      <div class="oly-visual">
+        <div class="oly-visual-caption">${p2Step1Done ? "已扣掉多出的 600 毫升，現在 2 份一樣長！" : "先把多出的 600 毫升扣掉，讓兩條一樣長"}</div>
+        <div class="oly-bar-row"><span class="oly-bar-name">乙</span><div class="oly-bar-track"><div class="oly-seg base">1 份</div></div></div>
+        <div class="oly-bar-row"><span class="oly-bar-name">甲</span><div class="oly-bar-track"><div class="oly-seg base">1 份</div><div class="oly-seg p600 ${p2Step1Done ? "removed" : ""}">＋600 毫升</div></div></div>
+      </div>
+      <div class="prac-card-inner ${p2Step1Done ? "done" : ""}" id="p2s1">
+        <div class="prac-step-row">第 1 步：3000 − 600 ＝ <input class="prac-input ${p2Step1Done ? "ok" : ""}" id="p2d" inputmode="numeric" placeholder="?" value="${p2Step1Done ? "2400" : ""}"> 毫升</div>
         <button type="button" class="btn" id="p2c1">檢查第 1 步</button>
       </div>
-      <div class="prac-card-inner locked" id="p2s2">
-        <div class="prac-step-row">第 2 步：乙 ＝ <input class="prac-input" id="p2b" inputmode="numeric" placeholder="?"> mL，甲 ＝ <input class="prac-input" id="p2a" inputmode="numeric" placeholder="?"> mL</div>
+      <div class="prac-card-inner ${p2Step1Done ? "" : "locked"}" id="p2s2">
+        <div class="prac-step-row">第 2 步：乙 ＝ <input class="prac-input" id="p2b" inputmode="numeric" placeholder="?"> 毫升，甲 ＝ <input class="prac-input" id="p2a" inputmode="numeric" placeholder="?"> 毫升</div>
         <button type="button" class="btn green" id="p2c2">確認答案</button>
       </div>
       <div class="feedback" id="pracFb"></div>
     </div>`;
   } else if (olyPracIndex === 2) {
+    /* 第 3 關：淨變化（可點擊圖卡＋即時計算小提示） */
+    const items = [
+      { idx: 0, type: "minus", val: 700, label: "上午用掉", text: "700 毫升" },
+      { idx: 1, type: "plus", val: 1200, label: "下午補進", text: "1 公升 200 毫升" },
+      { idx: 2, type: "minus", val: 500, label: "晚上用掉", text: "500 毫升" }
+    ];
+    const sumMinus = (p3Picked[0] ? 700 : 0) + (p3Picked[2] ? 500 : 0);
+    const sumPlus = p3Picked[1] ? 1200 : 0;
     body = `<div class="oly-step-box">
       <div class="oly-step-badge">🎮 動手挑戰 3｜淨變化</div>
-      <h3 class="oly-step-title">基地原有 4 L 200 mL 水。上午用掉 700 mL，下午補進 1 L 200 mL，晚上又用掉 500 mL。現在有多少水？</h3>
-      <div class="oly-predict-box">
-        <div class="oly-predict-q">第 1 步：這一天水箱的水量是？</div>
-        <div class="oly-predict-opts">
-          <button type="button" class="oly-opt p3-dir" data-dir="more">變多</button>
-          <button type="button" class="oly-opt p3-dir" data-dir="less">變少</button>
-          <button type="button" class="oly-opt p3-dir" data-dir="same">不變</button>
+      <h3 class="oly-step-title">基地原有 4 公升 200 毫升水。請點點看下面的變化卡片：</h3>
+      <div class="oly-visual">
+        <div class="net-cards">
+          ${items.map(it => `<button type="button" class="net-card ${it.type}-type ${p3Picked[it.idx] ? "picked" : ""}" data-net-idx="${it.idx}">${it.label}<br>${it.type === "minus" ? "−" : "＋"} ${it.text}</button>`).join("")}
+        </div>
+        <div class="net-totals">
+          <span class="net-pill minus">減少合起來：${sumMinus} 毫升</span>
+          <span class="net-pill plus">增加合起來：${sumPlus} 毫升</span>
         </div>
       </div>
-      <div class="prac-card-inner locked" id="p3s2">
-        <div class="prac-step-row">第 2 步：現在共有 <input class="prac-input" id="p3l" inputmode="numeric" style="width:72px"> L <input class="prac-input" id="p3m" inputmode="numeric" style="width:94px"> mL</div>
+      <div class="oly-predict-box">
+        <div class="oly-predict-q">第 1 步：全部合起來看，水箱的水量是？</div>
+        <div class="oly-predict-opts">
+          <button type="button" class="oly-opt p3-dir ${p3DirDone ? "" : ""}" data-dir="more">變多了</button>
+          <button type="button" class="oly-opt p3-dir" data-dir="less">變少了</button>
+          <button type="button" class="oly-opt p3-dir ${p3DirDone ? "picked-ok" : ""}" data-dir="same">不變</button>
+        </div>
+      </div>
+      <div class="prac-card-inner ${p3DirDone ? "" : "locked"}" id="p3s2">
+        <div class="prac-step-row">第 2 步：現在共有 <input class="prac-input" id="p3l" inputmode="numeric" style="width:72px"> 公升 <input class="prac-input" id="p3m" inputmode="numeric" style="width:94px"> 毫升</div>
         <button type="button" class="btn green" id="p3c">確認答案</button>
       </div>
       <div class="feedback" id="pracFb"></div>
     </div>`;
   } else if (olyPracIndex === 3) {
+    /* 第 4 關：劃掉干擾句 */
     body = `<div class="oly-step-box">
-      <div class="oly-step-badge">🎮 動手挑戰 4｜劃掉陷阱</div>
+      <div class="oly-step-badge">🎮 動手挑戰 4｜劃掉干擾句</div>
       <h3 class="oly-step-title">請點一下「這題用不到」的那句話，把它劃掉！</h3>
       <div class="trap-sentences">
-        <button type="button" class="trap-sent" data-trap="0">一瓶鮮奶喝掉一半後，剩下 850 mL。</button>
-        <button type="button" class="trap-sent" data-trap="1">媽媽後來又買了 1 L 的果汁。</button>
+        <button type="button" class="trap-sent" data-trap="0">一瓶鮮奶喝掉一半後，剩下 850 毫升。</button>
+        <button type="button" class="trap-sent" data-trap="1">媽媽後來又買了 1 公升的果汁。</button>
         <button type="button" class="trap-sent" data-trap="0">請問這瓶鮮奶原本有多少毫升？</button>
       </div>
       <div class="prac-card-inner locked" id="p4s2">
-        <div class="prac-step-row">鮮奶原本有 <input class="prac-input" id="p4ans" inputmode="numeric" placeholder="?"> mL</div>
+        <div class="prac-step-row">850 × 2 ＝ <input class="prac-input" id="p4ans" inputmode="numeric" placeholder="?"> 毫升</div>
         <button type="button" class="btn green" id="p4c">確認答案</button>
       </div>
       <div class="feedback" id="pracFb"></div>
     </div>`;
   } else {
+    /* 第 5 關：天平代換階梯（含小圖示與等式） */
     body = `<div class="oly-step-box">
-      <div class="oly-step-badge">🎮 動手挑戰 5｜天平階梯</div>
-      <h3 class="oly-step-title">1 大壺 ＝ 2 小壺；3 小壺 ＝ 900 mL。請問 1 大壺 ＋ 2 小壺 合起來是多少毫升？</h3>
+      <div class="oly-step-badge">🎮 動手挑戰 5｜天平代換階梯</div>
+      <h3 class="oly-step-title">1 大壺 ＝ 2 小壺；3 小壺 ＝ 900 毫升。請問 1 大壺 ＋ 2 小壺 是多少毫升？</h3>
       <div class="prac-card-inner" id="p5s1">
-        <div class="prac-step-row">第 1 階：1 小壺 ＝ <input class="prac-input" id="p5s" inputmode="numeric" placeholder="?"> mL</div>
+        <div class="scale-mini">🫖🫖🫖 3 小壺 ＝ 900 毫升</div>
+        <div class="prac-step-row">第 1 階：1 小壺 ＝ <input class="prac-input" id="p5s" inputmode="numeric" placeholder="?"> 毫升</div>
         <button type="button" class="btn" id="p5c1">檢查第 1 階</button>
       </div>
       <div class="prac-card-inner locked" id="p5s2">
-        <div class="prac-step-row">第 2 階：1 大壺 ＝ <input class="prac-input" id="p5b" inputmode="numeric" placeholder="?"> mL</div>
+        <div class="scale-mini">🏺 1 大壺 ＝ 🫖🫖 2 小壺</div>
+        <div class="prac-step-row">第 2 階：1 大壺 ＝ <input class="prac-input" id="p5b" inputmode="numeric" placeholder="?"> 毫升</div>
         <button type="button" class="btn" id="p5c2">檢查第 2 階</button>
       </div>
       <div class="prac-card-inner locked" id="p5s3">
-        <div class="prac-step-row">第 3 階：1 大壺 ＋ 2 小壺 ＝ <input class="prac-input" id="p5tot" inputmode="numeric" placeholder="?"> mL</div>
+        <div class="scale-mini">🏺 1 大壺 ＋ 🫖🫖 2 小壺 ＝ ？</div>
+        <div class="prac-step-row">第 3 階：合起來 ＝ <input class="prac-input" id="p5tot" inputmode="numeric" placeholder="?"> 毫升</div>
         <button type="button" class="btn green" id="p5c3">確認答案</button>
       </div>
       <div class="feedback" id="pracFb"></div>
@@ -1128,7 +1206,8 @@ function bindOlyPractice() {
 
   if (olyPracIndex === 0) {
     const lvl = simLevels[simLevelIdx];
-    const done = (msg) => {
+    const step = (msg) => {
+      simSteps++;
       simLast = msg;
       if (simA === lvl.target || simB === lvl.target) celebrate();
       renderOlympiad();
@@ -1137,88 +1216,119 @@ function bindOlyPractice() {
       btn.onclick = () => {
         simLevelIdx = Number(btn.dataset.simLvl);
         simA = 0; simB = 0; simSteps = 0; simSelected = null;
-        simLast = "已換新題目！點一下水桶開始倒水吧！";
+        simLast = "已換新題目！先點選上方水龍頭裝水吧！";
         renderOlympiad();
       };
     });
-    const tap = (which) => {
-      if (simSelected === null) {
-        simSelected = which;
-        simLast = `已選取 ${which === "A" ? lvl.capA : lvl.capB} L 桶！按「裝滿 / 倒掉」，或點另一個水桶倒水。`;
-        renderOlympiad();
-        return;
-      }
-      if (simSelected === which) { simSelected = null; simLast = "已取消選取。"; renderOlympiad(); return; }
-      if (simSelected === "A" && which === "B") {
-        if (simA === 0) { simLast = `${lvl.capA} L 桶是空的，先裝滿吧！`; simSelected = null; renderOlympiad(); return; }
-        const move = Math.min(simA, lvl.capB - simB);
-        simA -= move; simB += move; simSteps++; simSelected = null;
-        done(move > 0 ? `嘩啦啦～倒了 ${move} L 到 ${lvl.capB} L 桶！` : `${lvl.capB} L 桶已經滿囉！`);
-      } else {
-        if (simB === 0) { simLast = `${lvl.capB} L 桶是空的，先裝滿吧！`; simSelected = null; renderOlympiad(); return; }
-        const move = Math.min(simB, lvl.capA - simA);
-        simB -= move; simA += move; simSteps++; simSelected = null;
-        done(move > 0 ? `嘩啦啦～倒了 ${move} L 到 ${lvl.capA} L 桶！` : `${lvl.capA} L 桶已經滿囉！`);
-      }
+    $("#faucetA").onclick = () => {
+      simA = lvl.capA; simSelected = "A";
+      step(`打開水龍頭，大桶裝滿 ${lvl.capA} 公升！`);
     };
-    $("#tapBucketA").onclick = () => tap("A");
-    $("#tapBucketB").onclick = () => tap("B");
-    if ($("#simFillSel")) $("#simFillSel").onclick = () => {
-      if (simSelected === "A") { simA = lvl.capA; simSteps++; simSelected = null; done(`咕嚕咕嚕～${lvl.capA} L 大桶裝滿了！`); }
-      else { simB = lvl.capB; simSteps++; simSelected = null; done(`咕嚕咕嚕～${lvl.capB} L 小桶裝滿了！`); }
+    $("#faucetB").onclick = () => {
+      simB = lvl.capB; simSelected = "B";
+      step(`打開水龍頭，小桶裝滿 ${lvl.capB} 公升！`);
     };
-    if ($("#simEmptySel")) $("#simEmptySel").onclick = () => {
-      if (simSelected === "A") { simA = 0; simSteps++; simSelected = null; done(`倒空 ${lvl.capA} L 大桶囉！`); }
-      else { simB = 0; simSteps++; simSelected = null; done(`倒空 ${lvl.capB} L 小桶囉！`); }
+    $("#pickBucketA").onclick = () => {
+      simSelected = (simSelected === "A") ? null : "A";
+      renderOlympiad();
     };
-    $("#simReset").onclick = () => { simA = 0; simB = 0; simSteps = 0; simSelected = null; simLast = "已重置，再試一次！"; renderOlympiad(); };
+    $("#pickBucketB").onclick = () => {
+      simSelected = (simSelected === "B") ? null : "B";
+      renderOlympiad();
+    };
+    if ($("#actAtoB")) $("#actAtoB").onclick = () => {
+      const move = Math.min(simA, lvl.capB - simB);
+      simA -= move; simB += move;
+      step(move > 0 ? `把 ${move} 公升的水倒到小桶！` : "小桶已經滿囉！");
+    };
+    if ($("#actBtoA")) $("#actBtoA").onclick = () => {
+      const move = Math.min(simB, lvl.capA - simA);
+      simB -= move; simA += move;
+      step(move > 0 ? `把 ${move} 公升的水倒到大桶！` : "大桶已經滿囉！");
+    };
+    if ($("#actDumpA")) $("#actDumpA").onclick = () => { simA = 0; step("把大桶的水全部倒掉了。"); };
+    if ($("#actDumpB")) $("#actDumpB").onclick = () => { simB = 0; step("把小桶的水全部倒掉了。"); };
+    $("#simReset").onclick = () => {
+      simA = 0; simB = 0; simSteps = 0; simSelected = null;
+      simLast = "已重置！先點選上方水龍頭裝水吧！";
+      renderOlympiad();
+    };
   } else if (olyPracIndex === 1) {
     $("#p2c1").onclick = () => {
       if (Number($("#p2d").value.trim()) === 2400) {
-        $("#p2s1").classList.add("done"); $("#p2d").classList.add("ok"); $("#p2s2").classList.remove("locked");
-        showFb("第 1 步對了！接著把 2400 mL 平分成 2 份。", true);
+        p2Step1Done = true;
+        renderOlympiad();
+        showFb("第 1 步對了！線段圖多出的 600 毫升已扣掉，接著把 2400 平分成 2 份。", true);
       } else showFb("再算算看：3000 − 600 是多少？", false);
     };
     $("#p2c2").onclick = () => {
       if (Number($("#p2b").value) === 1200 && Number($("#p2a").value) === 1800) {
-        $("#p2s2").classList.add("done"); celebrate(); showFb("🎉 完全答對！乙 1200 mL、甲 1800 mL！", true);
-      } else showFb("提示：乙＝2400 ÷ 2＝1200，甲＝1200＋600。", false);
+        $("#p2s2").classList.add("done"); celebrate();
+        showFb("🎉 完全答對！乙 1200 毫升、甲 1800 毫升！", true);
+      } else showFb("提示：乙 ＝ 2400 ÷ 2 ＝ 1200，甲比乙多 600 喔！", false);
     };
   } else if (olyPracIndex === 2) {
-    document.querySelectorAll(".p3-dir").forEach(btn => {
+    document.querySelectorAll(".net-card").forEach(btn => {
       btn.onclick = () => {
-        document.querySelectorAll(".p3-dir").forEach(b => b.classList.remove("picked-ok", "picked-try"));
-        if (btn.dataset.dir === "same") { btn.classList.add("picked-ok"); $("#p3s2").classList.remove("locked"); showFb("答對了！用掉 1200 mL、補進 1200 mL，完全不變！", true); }
-        else { btn.classList.add("picked-try"); showFb("把用掉的 700 和 500 加起來跟 1200 比比看！", false); }
+        const i = Number(btn.dataset.netIdx);
+        p3Picked[i] = !p3Picked[i];
+        renderOlympiad();
       };
     });
-    $("#p3c").onclick = () => {
-      if (Number($("#p3l").value) === 4 && Number($("#p3m").value) === 200) { $("#p3s2").classList.add("done"); celebrate(); showFb("🎉 完全答對！依然是 4 L 200 mL！", true); }
-      else showFb("水量不變，所以還是原本的 4 L 200 mL 喔！", false);
+    document.querySelectorAll(".p3-dir").forEach(btn => {
+      btn.onclick = () => {
+        if (btn.dataset.dir === "same") {
+          p3DirDone = true;
+          renderOlympiad();
+          showFb("答對了！用掉 1200 毫升、補進 1200 毫升，完全不變！", true);
+        } else {
+          btn.classList.add("picked-try");
+          showFb("把上面三張卡片都點亮看看：減少合起來和增加合起來是不是一樣多？", false);
+        }
+      };
+    });
+    if ($("#p3c")) $("#p3c").onclick = () => {
+      if (Number($("#p3l").value) === 4 && Number($("#p3m").value) === 200) {
+        $("#p3s2").classList.add("done"); celebrate();
+        showFb("🎉 完全答對！依然是 4 公升 200 毫升！", true);
+      } else showFb("水量不變，所以還是原本的 4 公升 200 毫升喔！", false);
     };
   } else if (olyPracIndex === 3) {
     document.querySelectorAll(".trap-sent").forEach(btn => {
       btn.onclick = () => {
-        if (btn.dataset.trap === "1") { btn.classList.add("struck"); $("#p4s2").classList.remove("locked"); showFb("抓到了！買果汁跟鮮奶原本有多少無關！", true); }
-        else { btn.classList.add("safe-picked"); showFb("這句跟算鮮奶有關，不能劃掉喔！", false); }
+        if (btn.dataset.trap === "1") {
+          btn.classList.add("struck"); $("#p4s2").classList.remove("locked");
+          showFb("抓到了！買果汁跟鮮奶原本有多少無關！現在算 850 × 2 吧。", true);
+        } else {
+          btn.classList.add("safe-picked");
+          showFb("這句跟算鮮奶有關，不能劃掉喔！再找找看。", false);
+        }
       };
     });
     $("#p4c").onclick = () => {
-      if (Number($("#p4ans").value) === 1700) { $("#p4s2").classList.add("done"); celebrate(); showFb("🎉 完全答對！850 × 2 ＝ 1700 mL！", true); }
-      else showFb("提示：850 mL 是「一半」，整瓶就是 850 × 2。", false);
+      if (Number($("#p4ans").value) === 1700) {
+        $("#p4s2").classList.add("done"); celebrate();
+        showFb("🎉 完全答對！850 × 2 ＝ 1700 毫升！", true);
+      } else showFb("提示：850 毫升是「一半」，整瓶就是 850 ＋ 850。", false);
     };
   } else {
     $("#p5c1").onclick = () => {
-      if (Number($("#p5s").value) === 300) { $("#p5s1").classList.add("done"); $("#p5s").classList.add("ok"); $("#p5s2").classList.remove("locked"); showFb("第 1 階過關！接著算 1 大壺。", true); }
-      else showFb("提示：900 ÷ 3 ＝ 300。", false);
+      if (Number($("#p5s").value) === 300) {
+        $("#p5s1").classList.add("done"); $("#p5s").classList.add("ok"); $("#p5s2").classList.remove("locked");
+        showFb("第 1 階過關！接著算 1 大壺（2 小壺）。", true);
+      } else showFb("提示：900 ÷ 3 ＝ 300。", false);
     };
     $("#p5c2").onclick = () => {
-      if (Number($("#p5b").value) === 600) { $("#p5s2").classList.add("done"); $("#p5b").classList.add("ok"); $("#p5s3").classList.remove("locked"); showFb("第 2 階過關！最後把 1 大壺 ＋ 2 小壺加起來！", true); }
-      else showFb("提示：2 × 300 ＝ 600。", false);
+      if (Number($("#p5b").value) === 600) {
+        $("#p5s2").classList.add("done"); $("#p5b").classList.add("ok"); $("#p5s3").classList.remove("locked");
+        showFb("第 2 階過關！最後把 1 大壺 ＋ 2 小壺加起來！", true);
+      } else showFb("提示：2 × 300 ＝ 600。", false);
     };
     $("#p5c3").onclick = () => {
-      if (Number($("#p5tot").value) === 1200) { $("#p5s3").classList.add("done"); celebrate(); showFb("🎉 全部過關！600 ＋ 600 ＝ 1200 mL！", true); }
-      else showFb("提示：600 ＋ 600 ＝ 1200。", false);
+      if (Number($("#p5tot").value) === 1200) {
+        $("#p5s3").classList.add("done"); celebrate();
+        showFb("🎉 全部過關！600 ＋ 600 ＝ 1200 毫升！", true);
+      } else showFb("提示：1 大壺（600）＋ 2 小壺（600）是多少？", false);
     };
   }
 }
