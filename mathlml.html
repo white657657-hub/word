@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b3d">
-<title>太空數學冒險｜容量補給站 V78</title>
+<title>太空數學冒險｜容量補給站 V81</title>
 <style>
 :root{
   --navy:#101b3d;--navy2:#192952;--panel:#ffffff;--ink:#17213d;--muted:#64708a;
@@ -342,6 +342,17 @@ footer{color:#d7e2f8;text-align:center;font-size:13px;padding:10px 4px 0}
 .scale-mini{font-size:17px;font-weight:900;color:#1e3557;display:inline-flex;align-items:center;gap:6px;margin-bottom:4px}
 @keyframes olyPopIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 
+/* Olympiad teaching and practice: shared visual language */
+.oly-teach .oly-open-area{width:100%}
+.oly-teach .oly-step-title{margin-top:12px}
+.oly-teach .oly-visual{width:100%;margin:12px auto 16px}
+.oly-teach .oly-cond-list{width:100%}
+.oly-teach .oly-target-badge{margin:6px auto}
+.oly-teach .sim-stage.teach-stage{margin:8px auto;grid-template-rows:68px auto auto;pointer-events:none}
+.oly-teach .teach-stage .sim-bucket-body{width:112px}
+.oly-teach .teach-stage .sim-faucet-row svg{width:64px;height:58px;display:block}
+.oly-teach .oly-predict-box{border-top:1px solid #e6edf8;padding-top:16px}
+@media(max-width:650px){.oly-teach .teach-stage .sim-bucket-body{width:94px}}
 /* Responsive */
 @media(max-width:860px){
   .workspace-layout{flex-direction:column;gap:10px}
@@ -401,7 +412,7 @@ footer{color:#d7e2f8;text-align:center;font-size:13px;padding:10px 4px 0}
   </aside>
   <div class="workspace-main">
    <main id="main"></main>
-   <footer>太空補給站 V78・慢慢想、仔細看，每一次修正都是成長。</footer>
+   <footer>太空補給站 V81・慢慢想、仔細看，每一次修正都是成長。</footer>
   </div>
  </div>
 </div>
@@ -1086,13 +1097,27 @@ function renderOlympiad() {
     <button type="button" class="oly-mode-btn ${olyTab === "practice" ? "active" : ""}" id="olyTabPrac">🎮 動手挑戰（5 類）</button>
   </div>`;
   const content = olyTab === "teach" ? renderOlyTeach() : renderOlyPractice();
-  $("#main").innerHTML = `<section class="card oly-card">${modeSwitch}${content}</section>`;
+  $("#main").innerHTML = `<section class="card oly-card ${olyTab === "teach" ? "oly-teach" : "oly-practice"}">${modeSwitch}${content}</section>`;
   $("#olyTabTeach").onclick = () => { olyTab = "teach"; showHint = false; renderOlympiad(); };
   $("#olyTabPrac").onclick = () => { olyTab = "practice"; showHint = false; renderOlympiad(); };
   if (olyTab === "teach") bindOlyTeach();
   else bindOlyPractice();
 }
 
+function teachBucketVisual(big,small){
+ const bigCap=5,smallCap=3;
+ return `<div class="sim-stage teach-stage" aria-label="大桶 ${big} 公升，小桶 ${small} 公升">
+ <div class="sim-faucet-row">${faucetSVG(true)}</div><div class="sim-faucet-row">${faucetSVG(false)}</div>
+ <div class="sim-bucket-body big" style="height:124px"><div class="sim-bucket-water big" style="height:${big/bigCap*100}%"></div><span class="sim-bucket-val">${big} 公升</span></div>
+ <div class="sim-bucket-body small" style="height:108px"><div class="sim-bucket-water small" style="height:${small/smallCap*100}%"></div><span class="sim-bucket-val">${small} 公升</span></div>
+ <div class="sim-bucket-label big">5 公升大桶</div><div class="sim-bucket-label small">3 公升小桶</div></div>`;
+}
+function teachVisual(item,html,step){
+ if(item.id!==1)return html;
+ const values=[[0,0],[5,0],[2,3],[2,0],[0,2],[5,2],[4,3]];
+ const pair=values[step+1]||values[0];
+ return `<div class="oly-target-badge">🎯 目標：量出剛好 4 公升</div>${teachBucketVisual(...pair)}`;
+}
 function renderOlyTeach() {
   const item = olympiadBank[olyIndex];
   const totalSteps = item.steps.length;
@@ -1103,10 +1128,11 @@ function renderOlyTeach() {
     const condsHtml = (item.conds || []).map(c => `<li>${esc(c)}</li>`).join("");
     return `<div class="oly-selector">${pills}</div>
       <div class="oly-open-area">
+        <div class="oly-progress-line">第 ${olyIndex + 1} 題 ／ 共 ${olympiadBank.length} 題</div>
         <div class="oly-step-badge">先學一題｜${esc(item.tag)}</div>
         <h2 class="oly-step-title">第 ${item.id} 題：${esc(item.title)}</h2>
         <ul class="oly-cond-list">${condsHtml}<li class="oly-q-ask">${esc(item.ask)}</li></ul>
-        <div class="oly-visual">${item.introDiagram}</div>
+        <div class="oly-visual">${teachVisual(item,item.introDiagram,-1)}</div>
         <div class="oly-predict-box"><div class="oly-predict-q">🤔 ${esc(p.q)}</div><div class="oly-predict-opts">${optsHtml}</div><div class="oly-predict-fb" id="olyPredictFb"></div></div>
         <div class="btn-row" style="justify-content:center;margin-top:12px"><button type="button" class="btn green" id="olyStartBtn">一步一步看解法 →</button></div>
       </div>`;
@@ -1119,7 +1145,7 @@ function renderOlyTeach() {
       <div class="oly-stage-dots">${dots}</div>
       <div class="oly-step-badge">第 ${olyStep + 1} 步／共 ${totalSteps} 步</div>
       <h3 class="oly-step-title">${esc(s.title)}</h3>
-      <div class="oly-visual">${s.visual}</div>
+      <div class="oly-visual">${teachVisual(item,s.visual,olyStep)}</div>
       <p class="oly-step-desc">${esc(s.desc)}</p>
       ${s.answer ? `<div class="oly-ans-banner">${esc(s.answer)}</div>` : ""}
       ${isLast ? `<div class="oly-try-box"><p>你剛學會招式了，換你上場破關！</p><button type="button" class="btn green" id="olyTrySimilarBtn">換你試試看！類似題挑戰 →</button></div>` : ""}
@@ -1178,8 +1204,8 @@ function renderOlyPractice() {
         <div class="sim-bucket-body small" style="height:${hB}px"><div class="sim-bucket-water small" style="height:${(simB / lvl.capB) * 100}%"></div><span class="sim-bucket-val">${simB} 公升</span></div>
         <div class="sim-bucket-label big">${lvl.capA} 公升大桶</div>
         <div class="sim-bucket-label small">${lvl.capB} 公升小桶</div>
-        <div class="sim-actions-row"><button type="button" class="sim-act-btn to-small" id="actAtoB" ${simA === 0 ? "disabled" : ""}>倒到小桶</button><button type="button" class="sim-act-btn dump" id="actDumpA" ${simA === 0 ? "disabled" : ""}>倒掉</button></div>
-        <div class="sim-actions-row"><button type="button" class="sim-act-btn to-big" id="actBtoA" ${simB === 0 ? "disabled" : ""}>倒到大桶</button><button type="button" class="sim-act-btn dump" id="actDumpB" ${simB === 0 ? "disabled" : ""}>倒掉</button></div>
+        <div class="sim-actions-row"><button type="button" class="sim-act-btn to-small" id="actAtoB" ${simA === 0 || simB >= lvl.capB ? "disabled" : ""}>倒到小桶</button><button type="button" class="sim-act-btn dump" id="actDumpA" ${simA === 0 ? "disabled" : ""}>倒掉</button></div>
+        <div class="sim-actions-row"><button type="button" class="sim-act-btn to-big" id="actBtoA" ${simB === 0 || simA >= lvl.capA ? "disabled" : ""}>倒到大桶</button><button type="button" class="sim-act-btn dump" id="actDumpB" ${simB === 0 ? "disabled" : ""}>倒掉</button></div>
       </div>
       <div class="sim-log">${won ? `🎉 太棒了！你用了 ${simSteps} 步量出剛好 ${lvl.target} 公升！` : `${esc(simLast)}（已用 ${simSteps} 步）`}</div>
       ${won ? `<div class="oly-ans-banner">過關成功！按下方「下一題 →」繼續挑戰！</div>` : ""}
@@ -1249,8 +1275,8 @@ function bindOlyPractice() {
     const step = (msg) => { simSteps++; simLast = msg; if (simA === lvl.target || simB === lvl.target) { if(!simCleared[lvl.id])olyRecord(true,`${simSteps} 步`,"完成倒水"); simCleared[lvl.id] = true; try { localStorage.setItem("v75_sim_cleared", JSON.stringify(simCleared)); } catch {} celebrate(); } renderOlympiad(); };
     $("#faucetA").onclick = () => { simA = lvl.capA; step(`打開水龍頭，大桶裝滿 ${lvl.capA} 公升！`); };
     $("#faucetB").onclick = () => { simB = lvl.capB; step(`打開水龍頭，小桶裝滿 ${lvl.capB} 公升！`); };
-    $("#actAtoB").onclick = () => { const move = Math.min(simA, lvl.capB - simB); simA -= move; simB += move; step(move > 0 ? `把大桶的 ${move} 公升倒到小桶！` : "小桶已經滿囉！"); };
-    $("#actBtoA").onclick = () => { const move = Math.min(simB, lvl.capA - simA); simB -= move; simA += move; step(move > 0 ? `把小桶的 ${move} 公升倒到大桶！` : "大桶已經滿囉！"); };
+    $("#actAtoB").onclick = () => { const move = Math.max(0,Math.min(simA, lvl.capB - simB)); simA -= move; simB += move; step(move > 0 ? `成功倒入小桶 ${move} 公升！大桶剩 ${simA} 公升，小桶有 ${simB} 公升。` : "小桶已經滿了，請先倒掉或倒回大桶。"); };
+    $("#actBtoA").onclick = () => { const move = Math.max(0,Math.min(simB, lvl.capA - simA)); simB -= move; simA += move; step(move > 0 ? `成功倒入大桶 ${move} 公升！大桶有 ${simA} 公升，小桶剩 ${simB} 公升。` : "大桶已經滿了，請先倒掉一些水。"); };
     $("#actDumpA").onclick = () => { simA = 0; step("把大桶的水全部倒掉了。"); };
     $("#actDumpB").onclick = () => { simB = 0; step("把小桶的水全部倒掉了。"); };
     $("#ctrlReset").onclick = () => { simA = 0; simB = 0; simSteps = 0; showHint = false; simLast = "已重置，再試一次！"; renderOlympiad(); };
