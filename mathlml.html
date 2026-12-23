@@ -1,10 +1,456 @@
+
+Gemini
+新對話
+媒體庫
+已排定
+自訂
+
+顯示更多
+新增筆記本
+Untitled notebook
+Family Dispute and Housing Conflicts
+Untitled notebook
+所有筆記本
+程式碼檢視與修正
+每日練習題排程
+程式碼文法訂正與檢查
+寶可夢英語學習程式碼審查
+英文單字遊戲程式碼審查與修正
+英文 Prompt 文法修正與建議
+屁屁偵探精裝本適合年齡
+書本封面角色化为真人
+無法產生漫畫封面
+調整娃娃髮型
+建立練習計畫
+復古電影海報製作
+兒童專注力精油配方建議
+資安採購職缺家庭背景潤飾
+西瓜與蘋果大小比較
+柳丁變色的科學原理
+甲魚介紹與圖片
+兒童問題解答請求
+和 Gemini 的對話
+幫我確認一下
+
+2026/12/22 11:55
+
+這份《太空數學冒險｜容量補給站 V31》(math3_v31.html) 整體架構與介面設計非常完整，針對平板操作、位值對齊與進退位練習的體驗都考慮得很周到。   
+math3_v31.html
+
+幫你仔細檢查了程式碼邏輯、資料結構與 UI 行為，以下是需要注意的錯誤與潛在問題：
+
+1. 程式碼與邏輯錯誤（建議優先修正）
+CSS 裡有一個多餘的 \n 字元
+
+在 /* Capacity story: students enter every digit... */ 前面多了一個純文字的 \n，這會導致緊接在後面的 .app-entry-head, .app-entry-sub, .app-entry-row 樣式規則被瀏覽器忽略。
+
+「進退位」開關與 capacityAppBank 篩選邏輯衝突
+
+renderStory() 會依 regroupMode 篩選題庫：開啟（both）時只會出現需要進位或退位的題目；關閉（all）時是全部題目（含進退位），而不是「關閉進退位只出不進退位題目」。
+
+頂部開關文字顯示「進退位：開啟／關閉」，家長或孩子可能會以為關閉後就不會出現進退位題，建議把關閉時的篩選條件改成 !needsCarry(item) && !needsBorrow(item)，或將文案調整得更精確。
+
+家長紀錄中的「提示使用次數」永遠是 0
+
+renderParent() 會加總 readingHints、calcHints、answerHints，但 renderStory() 裡建立的 log 物件是 hints:{reading:0, calculation:0, answer:0}（且 V13 版面已隱藏提示按鈕，也沒有寫入這三個欄位），因此家長專區永遠會顯示 讀題 0 次｜計算 0 次｜答案 0 次。
+
+單位換算第二題寫死題目文字
+
+renderConvert() 裡當 item.extraAnswer !== undefined 時，HTML 直接寫死 "2500 毫升等於 ... 公升 ... 毫升"，沒有讀取 item.q。未來如果新增同類型的雙格換算題，畫面還是會顯示 2500 毫升。
+
+故事應用題 storyLog 沒有處理「錯誤作答」紀錄
+
+checkApp 只在答對時才把資料 push 進 state.storyLog 與呼叫 record(true, ...)；如果孩子答錯很多次但最後沒按下一題或放棄，學習紀錄與正確率統計會完全失真（看起來像 100% 正確率）。
+
+直式計算 checkApp 的 opSwitch 驗證漏洞
+
+在 renderStory() 中，系統允許孩子點擊 opSwitch 切換 ＋ / －，但檢查時是用 selectedOp === "+" ? av + bv : av - bv 去比對孩子的直式結果。如果題目原本是加法，孩子把符號切成減法並算出減法結果，只要最後「答案框」填對（或剛好沒被擋），calcCorrect 還是會判定為 true，沒有驗證 selectedOp === item.op。
+
+
+math3_v31.html
+2. 操作體驗與小瑕疵（可視需求調整）
+直式輸入框 inputmode="numeric" 跳格順序
+
+目前在 second 的個位（O）填完後會跳到 calc 的個位（O），接著從右往左填（個→十→百→L），這很符合直式計算習慣。但若孩子按 Backspace 刪空 calc 的十位，程式是往 digitInputs[i-1]（即左邊的百位）跳，而不是往右跳回個位，刪除時游標方向會跟輸入相反。
+
+側邊欄初始狀態圖示未同步
+
+若使用者上次把側邊欄收合了，重新整理頁面時雖然會加上 .sidebar-collapsed 樣式，但按鈕上的箭頭文字仍停留在 ‹‹（收合單元選單），建議在初始化時同步更新箭頭與 aria-label。
+
+未使用的舊程式碼與變數
+
+storyBank 與 renderVertical() 在目前的流程中完全沒有被呼叫到，留在檔案裡不影響執行，但之後維護時可以先清理或備份。
+
+
+math3_v31.html
+如果你想直接修好這些地方，我可以幫你把修正後的完整程式碼段或特定函式整理出來！請問你想先從哪個部分開始調整？
+
+UIUX的部分呢
+
+2026/12/22 12:40
+
+從實際給孩子在平板上做題的角度來看，這份 UI/UX 其實已經把直式對齊、單位分色、側欄可收合這幾件最影響低年級手感的事做得不錯；不過因為歷代版本（V9/V10/V13/V31）層層覆蓋，目前也殘留了一些互動與視覺細節會影響體驗：
+
+1. 互動與操作手感（最影響做題順暢度）
+自動跳格與退刪方向不一致：直式結果列改成從個位往公升填很貼合算數習慣，但按退格鍵（Backspace）時卻照 DOM 順序往回跳，孩子改數字時容易覺得游標「暴衝」。
+
+加減切換鈕缺少狀態回饋：opSwitch 只有換符號文字，沒有明顯的視覺差異（例如顏色或按壓狀態），且只出現在第二列左側；對剛學減法的孩子來說，偶爾會不確定目前到底是在做加還是減。
+
+答對彈窗自動關閉偏快：winModal 會在 2.6 秒後自動跳下一題，孩子還沒看清楚稱讚或想自己按「下一題」時畫面就切走了；若改為保留手動按鈕（或拉長並顯示倒數提示），親子共學會更從容。
+
+比較題預設符號帶有暗示性：大小比較一開始固定顯示 <，孩子有時會直接按確認碰運氣；若改成 ? 或空白框（未選不能送出），測驗效度會更好。
+
+排序題的 ↑/↓ 按鈕其實很加分：在平板瀏覽器上，上下鍵通常比原生拖曳更穩、不易誤觸，這點可以保留，只要把按鈕間距再拉開一点即可。
+
+2. 版面架構與樣式疊加問題
+CSS 覆蓋鏈過長、殘留死元件：檔案裡有 .hero{display:none!important} 與多個隱藏提示的規則，畫面雖然乾淨，但進度條等 DOM 仍在更新，後續改版很容易出現「改了沒效」或意外被蓋掉的情況。
+
+頂部與側欄入口微幅重疊：上方已有「家長紀錄」，側欄又有「學習紀錄」；在較窄的平板或分割畫面下，頂部開關＋按鈕＋標題會滿緊湊。
+
+直式表頭與輸入框的視覺節奏：公升（橘色）與毫升（藍色）分色很清楚，但 carry-row（進／退位列）的虛線格與一般輸入格長相接近，初次使用時孩子可能會把進位格當成一般數字格。
+
+3. 回饋文案與無障礙細節
+答對／卡關回饋偏簡短：故事題的回饋多為「完成！」或「再檢查直式的計算結果」，少了一點能指出「哪一個位值或哪一步」的具體線索。
+
+彈窗焦點與鍵盤支援：winModal 開啟時沒有把焦點移到「下一題」按鈕，關閉後也未回到原本操作區；另外部分按鈕的 aria-label 在切換狀態後沒有同步更新。
+
+如果你打算針對彥勛平常使用的裝置（例如 iPad 橫向或直向）做一輪微調，最值得先動的是「修正退刪跳格＋答對彈窗改手動／延長＋比較題預設改 ?」；你平常主要是讓他在哪種螢幕尺寸上操作？
+
+直向
+
+2026/12/22 12:40
+
+如果以直向（像 iPad 直拿或手機直立）來看 math3_v31.html，最先會卡住的不是「美不美」，而是橫向空間被切掉之後的連鎖反應。
+
+1. 直向最容易出事的地方
+直式計算列容易擠爆或觸發橫向捲動：在 <= 650px 裡，.story-flow-card .app-entry-row 排了「項目、符號、L、百位、十位、個位」六欄，加上 .story-flow-card .app-entry-head, .app-entry-sub, .app-entry-row{min-width:510px}（或 490px）與 op-switch 的寬度，直向螢幕很容易出現左右擠壓、按鈕靠太近、甚至需要滑動才看得到最右邊的個位格。
+
+側邊欄在直向吃掉太多寬度：.side-nav 即使縮到 54px~58px，在直向畫面裡還是會把作答區壓縮；若沒有主動收合，直式六欄與「答案」輸入框會更緊。
+
+比較題左右兩側易換行斷字：.compare-equation 採三欄網格，直向時 1公升250毫升 − 500毫升 這類字串若塞在狹窄卡片裡，容易折成多行、視覺重心散掉。
+
+頂部工具列容易擠成一排高壓帶：品牌名稱、模式標題、進退位開關、任務首頁、家長紀錄在窄寬度下會互相搶空間，直向時上方「看題目＋算直式」的可視高度會被進一步吃掉。
+
+2. 針對直向最值得做的 3 個調整
+直式改用更緊湊的直向比例：把「項目」欄縮短或合併成更精簡的列標（例如「第 1 數」「第 2 數」「結果」），並讓 op-switch 高度略降、拿掉過大的 min-width，優先保住 L / 百 / 十 / 個四個數字格的寬度。
+
+直向預設收合側欄（或改為上方精簡膠囊列）：讓作答區吃到完整寬度；單元切換只在需要跳題時打開。
+
+答案區改為直向堆疊：公升 與 毫升 兩格在窄螢幕上改上下或自適應換行，避免輸入框被壓到太窄而看不全位數。
+
+如果你要我直接改這份檔案，我可以先幫你把直向響應式（<= 768px / portrait）的直式六欄、比較題與頂部列整理成可直接替換的 CSS/HTML 片段；你希望保留側欄收合，還是直向時讓單元列改成上方可滑動？
+
+希望可以在同一頁面中完成所有計算跟答題
+
+不用滑捲軸
+
+2026/12/22 12:41
+
+要在直向螢幕上同一頁完成計算與答題、不用滑捲軸，關鍵不是把字變小，而是把「垂直高度預算」重新切分（以 100dvh 為主軸），並把原本分散在上下、左右的三塊內容收進一張一屏能放下的卡片裡。
+
+1. 直向一屏版面配置（目標高度預算）
+頂部列（約 48–54px）：保留品牌、目前單元、進退位開關；「任務首頁」與「家長紀錄」在直向收合進選單或精簡圖示，避免折成兩層。
+
+單元切換（約 40–44px）：直向預設收合側欄，改為頂部單行可滑動膠囊或抽屜按鈕，把左右寬度全還給作答區。
+
+題目列（約 68–84px）：固定 2–3 行內顯示，拿掉多餘標題與裝飾留白，公升／毫升用徽章分色。
+
+直式計算區（約 270–320px）：拿掉 min-width: 510px 的強制橫向撐開，列標縮成「1st / 2nd / 答」或「甲 / 乙 / 答」，carry-row 壓到 30–34px、數字格 44–50px，讓六欄在直向剛好貼齊不觸發橫向捲動。
+
+答案與按鈕列（約 86–104px）：答案框與「確認／下一題」併排或緊湊雙欄，回饋訊息改成固定高度的單行條（不撐開版面）。
+
+2. 順手一起修掉的「不用滑」地雷
+取消 overflow-x: auto 造成的雙向拉扯：直式外層若仍保留橫向捲動，孩子在直向觸控時很容易誤滑。
+
+修正 Backspace 退格方向：結果列改成從個位往公升填時，退格也往反方向回退，減少改字時的停頓。
+
+答對回饋改為頁內膠囊或輕量提示：避免彈窗遮住畫面還要等自動跳題；若保留星星慶祝，用角落動畫即可。
+
+3. 可直接替換的直向一屏 CSS 骨架
+CSS
+@media (orientation: portrait), (max-width: 820px) {
+  html, body { height: 100dvh; overflow: hidden; }
+  .app { height: 100dvh; display: flex; flex-direction: column; padding: 8px 10px 10px; gap: 6px; }
+  .workspace-layout { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+  .side-nav { width: 100%; flex: 0 0 auto; flex-direction: row; overflow-x: auto; padding: 4px 6px; border-radius: 12px; }
+  .side-collapse, .collapse-text { display: none; }
+  .side-nav-items { flex-direction: row; gap: 6px; }
+  .side-item { min-height: 36px; padding: 6px 10px; font-size: 13px; }
+  .workspace-main { flex: 1; min-height: 0; display: flex; }
+  #main, .story-flow-card { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 10px; gap: 8px; }
+  .story-fixed-panel { padding: 8px 10px; margin: 0; }
+  .story-fixed-panel .story { font-size: clamp(16px, 2.3vw, 20px); line-height: 1.35; }
+  .story-work-panel, .story-answer-panel { padding: 6px; margin: 0; }
+  .app-math-panel { overflow: visible; padding: 8px 6px; }
+  .story-flow-card .app-entry-head,
+  .story-flow-card .app-entry-sub,
+  .story-flow-card .app-entry-row {
+    min-width: 0;
+    grid-template-columns: 46px 44px minmax(44px, 1fr) repeat(3, minmax(40px, 1fr));
+    column-gap: 4px;
+  }
+  .story-flow-card .app-entry-row .digit { height: 46px !important; min-height: 46px; font-size: 21px !important; }
+  .story-flow-card .carry-row .carry-digit { height: 30px !important; min-height: 30px; font-size: 15px !important; }
+  .story-flow-card .op-switch { width: 42px; height: 40px; min-height: 40px; font-size: 22px; }
+  .final-answer-line { margin: 4px 0; gap: 8px; font-size: 16px; }
+  .story-flow-card .answer-input { min-height: 44px !important; height: 44px; font-size: 20px !important; width: 110px; }
+  .btn-row { margin-top: 6px; gap: 8px; }
+  .story-flow-card .btn { min-height: 44px; padding: 8px 14px; font-size: 16px; flex: 1; }
+  footer { display: none; }
+}
+4. 實務提醒
+像 iPad 直向（約 768×1024 或 820×1180）通常能完整塞進一屏；若是較矮的手機直向，題目太長仍可能微幅壓縮，這時可把「進／退位」列改成點一下才展開，或把「答案」與「確認」排在同一列。
+
+要不要我直接幫你把這段直向一屏樣式整合進 math3_v31.html（順便把 CSS 裡多餘的 \n 與退格方向一起修好）？
+
+這版 math3_v35.html 已經把上一輪提到的幾個核心問題修得非常乾淨，尤其是邏輯與直向一屏排版都有明顯進步：
+
+已經修好的重點
+直向一屏版面到位：加入了 100dvh、overflow: hidden 與直向專用 @media 規則，並將側邊欄在直向轉為上方橫向膠囊列、移除了原本 min-width: 510px 的限制，讓六欄直式與答案區能塞進同一畫面而不觸發捲軸。
+
+進退位開關邏輯一致：getStoryPracticeBank() 現在關閉（all）時改為篩選 !needsCarry && !needsBorrow，開關文字也改成「只練進退位／不進退位」，與實際題庫完全吻合。
+
+作答紀錄與診斷更準確：新增了 logStoryAttempt()，答錯也會寫入 storyLog 並紀錄 carryMarkCorrect；同時在 checkApp 補上了 selectedOp !== item.op 的驗證，堵住了切換符號矇對的漏洞。
+
+退格方向與側欄狀態同步：結果列按 Backspace 時現在會照 resultOrder 往回跳（從個位往十、百、公升退），側邊欄初始化時也會同步更新收合箭頭與文字。
+
+單位換算不再寫死題目：renderConvert() 已改用 item.q.replace(...) 動態帶入題目文字。
+
+移除無效提示統計：家長專區拿掉了永遠顯示 0 的提示使用次數區塊，改為顯示更有參考價值的「進位／退位標記」指標。   
+math3_v35.html
+
+還剩下幾個可以微調的小地方
+CSS 裡多餘的 \n 還在：在 /* Capacity story: students enter every digit... */ 前面仍有一個純文字的 \n，雖然後面有 V35 的規則覆蓋大部分版面，但清掉會更保險。
+
+家長專區的 renderParent() 高度與捲動：因為直向樣式把 html, body 與 .workspace-main 設成了 overflow: hidden，切換到「學習紀錄」或「量杯讀刻度」時，如果內容超過一屏高度，可能會被裁切而無法往下滑看完整表格。
+
+建議只在「故事應用題」卡片鎖定一屏（或給 #main / .card 加上 overflow-y: auto 作為保險），這樣做題時不用捲動，家長看紀錄表格時也能順暢往下滑。
+
+頂部「進退位」狀態文字偏長：直向窄螢幕上「只練進退位／不進退位」五個字放在頂部工具列可能會稍微擠壓品牌標題，若覺得太緊可以縮成「進退位／基礎」。
+
+比較題預設符號與答對彈窗：大小比較一開始仍預設顯示 <，而答對後的 winModal 仍是 2.6 秒自動跳下一題；這兩點比較偏向個人操作習慣，覺得順手的話可以維持現狀。   
+math3_v35.html
+
+整體來說，這版已經可以直接拿給孩子在直向平板上實測了；只要補上「學習紀錄頁可垂直捲動」的保險規則（並順手刪掉那個 \n），體驗就會非常完整。需要我直接給你那幾行 CSS 修補嗎？
+
+幫忙QA
+
+2026/12/22 16:36
+
+這版 math3_v37.html 在直式六欄對齊、加減／比較切換按鈕與提示位置、進退位開關整合上都比 V35 更成熟；不過實際跑 QA 檢視程式與版面規則時，仍揪出 1 個高風險版面問題 與幾個 互動／資料細節。   
+math3_v35.html
++ 1
+
+高風險問題（建議優先修）
+直向／窄螢幕鎖死捲軸，導致非故事題與「家長紀錄」被裁切：在 @media (orientation: portrait) and (max-width: 1024px), (max-width: 768px) 中將 html, body 與 .workspace-main #main 設為 overflow: hidden，但只有 .story-flow-card 做了單頁壓縮；切換到「量杯讀刻度」（多杯橫向捲動）、排序題或「家長紀錄」（統計表與匯出／清除按鈕）時，超出高度的內容會滑不到也點不到。
+
+修法：讓 .card 或非 story 模式的 #main 允許 overflow-y: auto（或只對 story 啟用鎖高），家長專區才能完整操作。
+
+
+math3_v37.html
+功能與互動細節
+排序題缺少「下一題」按鈕：renderCompare() 的比大小模式有 nextCompare，但 order（由小到大排列）只給了「確認排序」；若卡住或想跳題，只能靠切換單元重進。
+
+故事題進退位標記只驗 carry[0] 且未擋多餘填寫：needMark 為 false 時 markOK 會是 null，即使孩子在不需進退位的題目亂填 1 也不會被提醒；另外 renderVertical() 仍在檔案內但未被 render() 呼叫，且其輸入查詢指向不存在的 #verticalPanel（屬殘留程式，建議清理或併入測試）。
+
+CSS 殘留字面 \n：/* Capacity story... */ 前面仍有 \n，雖不致讓整份樣式失效，順手刪掉會更乾淨。
+
+
+math3_v37.html
+已確認運作正常的項目
+故事題作答紀錄與防呆：logStoryAttempt() 會記錄 placeValueCorrect、calcCorrect、carryMarkCorrect、finalAnswerCorrect 與耗時；答錯時 flow.logged 維持 false，可繼續訂正。
+
+單位換算輸入欄：renderConvert() 對 extraAnswer（公升＋毫升）與單一單位題都有對應輸入框與 Enter 送出。
+
+進退位篩選與本機儲存：getStoryPracticeBank() 與 syncRegroupSwitch() 狀態一致，且 localStorage 有包 try/catch。
+
+
+math3_v37.html
+如果你要直接上平板給彥勛測，建議先解掉 家長紀錄／非故事題捲動被鎖死 這一項；需要我直接輸出修補後的片段或整份 V38 嗎？
+
+有一些題目是否沒有答案框
+
+2026/12/22 16:37
+
+沒有「文字輸入框」的題目主要在「比較排序」這一頁，但那是刻意設計的互動元件，不是漏掉作答區；其他目前會用到的題型（故事應用題、量杯讀刻度、單位換算）都有提供數字輸入欄。   
+math3_v37.html
+
+各單元的作答方式整理如下：
+
+故事應用題（renderStory）：有直式數字格，下方也有答案輸入框（毫升題為 #appAnswer，混合單位題為 #appAnswerL 與 #appAnswerMl）。
+
+量杯讀刻度（renderJug）：毫升題有 #jugAnswer，公升／毫升題有 #jugL 與 #jugMl。
+
+單位換算（renderConvert）：雙單位題有 #convertL 與 #convertMl，單一單位題有 #answerInput。
+
+比較排序（renderCompare）：三種題型都沒有文字輸入框。
+
+比大小（relation）：用中間的 #relationToggle 按鈕切換 <、>、=。
+
+排序（order）：用每列的 ↑ / ↓ 按鈕調整順序。
+
+選擇（opts）：直接點選 .choice 選項按鈕作答。
+
+未使用的 renderVertical()：程式裡還留著這段函式但沒有被 render() 呼叫，只有直式格子、沒有另外的答案框。
+
+
+math3_v37.html
+如果孩子在「比較排序」時常忘記可以直接點按鈕、或你希望排序題也補上「下一題」按鈕，我可以幫你把提示文字寫得更清楚或順手加上跳題鍵。   
+math3_v37.html
+
+要幫我順手補上排序題的「下一題」按鈕與操作提示嗎？
+
+是
+幫QA一下
+
+並以兒童數學啟蒙專家
+
+以小學三年級兒童角度
+
+確認這樣是否可行
+
+是否會讓孩子過度依賴科技
+
+並檢視題目是否題意合適
+
+另再幫我多亂數加一些題目
+
+題目出現不要每次都是一樣的
+
+2026/12/23 10:55
+
+這份 math3_v60.html 已經把「公升橘、毫升藍」的語意色彩、直式六欄對齊、借位紅斜線與鎖定徽章做得相當完整，整體方向是對的。以下從 QA 檢視、兒童數學啟蒙專家、小三孩子視角 三個角度幫你盤點，並附上可直接替換的亂數洗牌與擴充題庫程式。
+
+一、QA 程式與互動檢視
+題目順序目前是固定的（非亂數）：renderStory、renderCalc、renderJug、renderConvert、renderCompare 都是用 state.index % bank.length 依序取題，每次重開或切換單元都會從同一題開始。
+
+切題時漏重設 state.answered：renderJug() 與 renderConvert() 的「下一題」按鈕只做了 state.index++ 與 render()，沒有重設 state.answered = false；若上一題曾觸發過防呆狀態，切題時較容易卡住。
+
+進退位開關與題庫篩選有落差：頂部「進退位」開關只在 both（只練進退位）與 all（程式裡實際過濾的是「無進退位」）之間切換，但 getStoryPracticeBank() 沒有把 capacityAppBank 擴充題的進退位分類做完整防呆檢查（例如 L 借位或 m 剛好 0 的題目）。
+
+殘留未使用函式與資料：檔案內仍有 storyBank 與 renderVertical() 未被呼叫；另外 renderParent() 匯出檔名仍寫 v10。
+
+二、專家與小三孩子視角評估
+可行性（高，但建議搭配「紙筆過渡」）：小三剛接觸公升與毫升的進退位，直式欄位＋顏色提示能降低抄寫對齊的挫折感；不過 story 模式下第一個數、第二個數已預填進格子，孩子少了一步「自己從題目抽數字並對齊」的練習。
+
+是否會過度依賴科技：單靠螢幕點選、自動對齊與即時跳窗獎勵，確實容易讓孩子習慣「等提示、按按鈕試誤」。建議採 「螢幕練 10～15 分鐘＋紙本寫 2～3 題完整算式」 的雙軌制，尤其借位劃線與單位換算要能脫離色塊也能寫對。
+
+題意是否合適：
+
+多數「太空補給／水箱／果汁」情境貼近小三生活，但部分題目像「實驗室調配溶液」「清洗太空裝備」較抽象，可穿插更多生活量杯、超商飲料瓶、澆花水壺。
+
+capacityAppBank 中有幾題答案是 0 公升 450 毫升，但仍顯示雙欄輸入框，小三容易疑惑 0 要不要填。
+
+compareBank 的 1L250mL − 500mL 與 500mL 題目偏簡單（左邊減完就比右邊大），可增加「跨單位相等陷阱」（如 3L 40mL vs 3040mL）。
+
+從小三孩子的角度看：「有星星跟彩帶很好玩，可是如果每次都一樣的題目會覺得像背答案；有時候不知道 0 公升 要不要寫，還有借位按錯會緊張。」
+
+三、多加題目＋每次不重複的亂數做法
+建議在 <script> 內加入洗牌抽題佇列（deck / 輪抽不連號），讓每個單元每次進入都會打亂順序，整輪跑完再重新洗牌，避免短時間內一直抽到同一題；同時補齊 calcBank、jugBank、convertBank、compareBank 與 capacityAppBank 的題數。
+
+JavaScript
+// 1. 亂數洗牌抽題器（整輪不重複，洗完再進下一輪）
+const decks = Object.create(null);
+function pickFromDeck(key, list) {
+  if (!Array.isArray(list) || list.length === 0) return null;
+  if (!decks[key] || decks[key].pos >= decks[key].order.length) {
+    const prevLast = decks[key]?.order?.at(-1);
+    const order = shuffle(list.map((_, i) => i));
+    if (order.length > 1 && order[0] === prevLast) {
+      [order[0], order[1]] = [order[1], order[0]];
+    }
+    decks[key] = { order, pos: 0 };
+  }
+  const idx = decks[key].order[decks[key].pos++];
+  return list[idx];
+}
+
+// 2. 補充容量計算題庫（含進位、退位、整公升扣毫升）
+calcBank.push(
+  {title:"容量計算 9",a:1850,b:950,op:"+",answer:2800},
+  {title:"容量計算 10",a:3200,b:1850,op:"−",answer:1350},
+  {title:"容量計算 11",a:2460,b:1780,op:"+",answer:4240},
+  {title:"容量計算 12",a:4000,b:1250,op:"−",answer:2750},
+  {title:"容量計算 13",a:1090,b:2940,op:"+",answer:4030},
+  {title:"容量計算 14",a:5050,b:2680,op:"−",answer:2370}
+);
+
+// 3. 補充量杯讀刻度題庫
+jugBank.push(
+  {title:"校園運動會補水",values:[1000,1000,500,200],answer:2700,mode:"ml",hint:"先算滿杯 2000 毫升，再加上 500 和 200 毫升。"},
+  {title:"植物角澆水任務",values:[1000,700,300],answer:2000,mode:"mixed",hint:"700 毫升加 300 毫升剛好是 1000 毫升（1 公升）。"},
+  {title:"露營飲水桶",values:[1000,1000,1000,1000,900],answer:4900,mode:"ml",hint:"4 個滿杯是 4000 毫升，再加 900 毫升。"}
+);
+
+// 4. 補充單位換算題庫（含容易錯的補 0 題）
+convertBank.push(
+  {q:"4 公升 50 毫升等於幾毫升？",answer:4050,unit:"毫升",hint:"50 毫升只有十位和個位，百位要補 0。"},
+  {q:"3005 毫升等於幾公升幾毫升？",answer:3,extraAnswer:5,unit:"公升",hint:"3000 毫升是 3 公升，剩下 5 毫升。"},
+  {q:"6 公升等於幾毫升？",answer:6000,unit:"毫升",hint:"1 公升＝1000 毫升。"},
+  {q:"1700 毫升等於幾公升幾毫升？",answer:1,extraAnswer:700,unit:"公升",hint:"千位數就是公升，後面是毫升。"}
+);
+
+// 5. 補充比較排序題庫
+compareBank.push(
+  {q:"4 公升 40 毫升和 4400 毫升",left:"4L40mL",right:"4400mL",relation:"<",hint:"4L40mL 是 4040mL，比 4400mL 小。"},
+  {q:"5 公升和 5000 毫升",left:"5L",right:"5000mL",relation:"=",hint:"單位換算後一樣大。"},
+  {q:"哪一個容量最適合裝一杯牛奶？",opts:["250毫升","5公升"],answer:"250毫升",hint:"5 公升像大桶水，一杯牛奶大約 250 毫升。"},
+  {q:"由小到大排列：",order:["1公升50毫升","900毫升","2公升"],answer:["900毫升","1公升50毫升","2公升"],hint:"先統一換成毫升再排。"}
+);
+在 renderStory()、renderCalc()、renderJug()、renderConvert()、renderCompare() 裡，把原本的 bank[state.index % bank.length] 改成呼叫 pickFromDeck("story", practiceBank)（以及對應的 "calc"、"jug"、"convert"、"compare"），並在「下一題」事件加上 state.answered = false; 即可。
+
+如果你希望我直接把這段亂數抽題、擴充題庫與修正 state.answered 整合成 math3_v61.html，也可以告訴我，另外你平常會讓彥勛用平板連續練幾題？
+
+直接把這段亂數抽題、擴充題庫與修正 state.answered 整合成 math3_v61.html
+
+
+
+我會看他狀況讓他練習
+
+Your HTML file is ready
+
+「HTML」圖示
+math3_v61
+ HTML 
+2026/12/23 11:04
+
+已幫你將亂數抽題、擴充題庫與 state.answered 修正整合成 math3_v61.html，可以直接存下來在平板上開啟給彥勛練習：
+
+不重複亂數洗牌抽題（pickFromDeck）：五個單元（story、calc、jug、convert、compare）都改為整輪隨機不重複抽題，且新一輪第一題不會與上一輪最後一題撞題；故事題也會依「進退位／不進退位」開關各自維護抽題佇列。   
+下載 math3_v60.html
+
+擴充四個單元的題庫：
+
+容量計算（calcBank）：新增 6 題（第 9～14 題），共 14 題。
+
+量杯讀刻度（jugBank）：新增 3 題，共 8 題，並同步修正進度條總數改讀 jugBank.length。
+
+單位換算（convertBank）：新增 4 題（含補 0 陷阱題），共 9 題。
+
+比較排序（compareBank）：新增 4 題（含跨單位陷阱、生活量感與新排序題），共 18 題。
+
+修正切題與版本細節：補上 renderJug() 與 renderConvert() 按「下一題」時的 state.answered = false;，並將頁面標題與家長紀錄匯出檔名同步更新為 V61（space-math-capacity-v61-records.json）。   
+下載 math3_v60.html
+
+你可以先看他在平板上練這幾個單元時，哪一類題目（例如補 0 換算或借位劃線）比較容易卡住，再隨時調整題量或搭配紙筆寫幾題就好。
+
+
+
+
+
+
+
+Gemini 是 AI，有時可能會出錯。
+
+升級
+正在分析
 <!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b3d">
-<title>太空數學冒險｜容量補給站 V35</title>
+<title>太空數學冒險｜容量補給站 V61</title>
 <style>
 :root{
   --navy:#101b3d;--navy2:#192952;--panel:#ffffff;--ink:#17213d;--muted:#64708a;
@@ -147,7 +593,7 @@ footer{color:#d7e2f8;text-align:center;font-size:13px;padding:18px}
 .carry-row .carry-digit{height:38px;min-height:38px;border:1.5px dashed #aab6c8;background:#fff;color:#e18b20;font-size:20px;font-weight:900}
 .op-switch{border:0;background:#2868df;color:#fff;border-radius:12px;width:44px;height:48px;font-size:27px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #194ca8}
 .op-switch:active{transform:translateY(2px);box-shadow:0 1px 0 #194ca8}
-\n/* Capacity story: students enter every digit; no tap-to-place chips */
+/* Capacity story: students enter every digit; no tap-to-place chips */
 .app-entry-head,.app-entry-sub,.app-entry-row{display:grid;grid-template-columns:minmax(86px,1fr) 54px repeat(4,minmax(45px,1fr));gap:7px;align-items:center}
 .app-entry-head{text-align:center;font-weight:900;color:#53627d;font-size:15px}
 .app-entry-head .ml-head{grid-column:4/7}
@@ -442,7 +888,7 @@ button{touch-action:manipulation}
 .compare-instruction strong{display:inline-block;color:#205eb4;font-size:19px;margin:0 4px}
 .compare-instruction.subtle{font-size:13px;font-weight:700;color:#71809a;margin:0 auto 10px}
 
-/* V35：容量直式欄位標題，依使用者參考圖調整 */
+/* V44：容量直式欄位標題，依使用者參考圖調整 */
 .app-entry-head{
  background:#1c4269;color:#fff;border-radius:9px 9px 0 0;
  min-height:52px;padding:10px 6px;margin:0;
@@ -460,7 +906,7 @@ button{touch-action:manipulation}
 .app-entry-sub span:nth-child(5),
 .app-entry-sub span:nth-child(6){font-weight:900}
 
-/* V35：表頭、位值列、輸入列使用完全相同的六欄網格 */
+/* V44：表頭、位值列、輸入列使用完全相同的六欄網格 */
 .story-flow-card .app-entry-head,
 .story-flow-card .app-entry-sub,
 .story-flow-card .app-entry-row{
@@ -492,12 +938,12 @@ button{touch-action:manipulation}
 }
 
 
-/* V35：比較符號操作提示，直接置於符號下方 */
+/* V44：比較符號操作提示，直接置於符號下方 */
 .compare-symbol-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:66px}
 .compare-tap-hint{font-size:12px;line-height:1.2;font-weight:900;color:#d93636;white-space:nowrap}
 .compare-toggle{display:block;flex:0 0 auto}
 
-/* V35：加減與大小比較切換控制採一致的藍色按鈕、紅色提示 */
+/* V44：加減與大小比較切換控制採一致的藍色按鈕、紅色提示 */
 .op-switch{width:66px;min-height:62px;border:0;border-radius:12px;background:#2864dc;color:#fff;
  box-shadow:0 3px 0 #1748a8;padding:5px 3px;gap:2px}
 .op-switch span{font-size:30px;line-height:1;color:#fff}
@@ -514,7 +960,7 @@ button{touch-action:manipulation}
 }
 
 
-/* V35：兩種切換提示統一放在按鈕外、正下方 */
+/* V44：兩種切換提示統一放在按鈕外、正下方 */
 .op-control-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .op-switch{width:66px;height:62px;min-height:62px;padding:0;display:flex;align-items:center;justify-content:center;
  border:0;border-radius:12px;background:#2864dc;color:#fff;font-size:34px;font-weight:950;
@@ -531,7 +977,7 @@ button{touch-action:manipulation}
 }
 
 
-/* V35：加減符號欄獨立保留足夠寬度，按鈕不壓到第一個數字欄 */
+/* V44：加減符號欄獨立保留足夠寬度，按鈕不壓到第一個數字欄 */
 .story-flow-card .app-entry-head,
 .story-flow-card .app-entry-sub,
 .story-flow-card .app-entry-row{
@@ -558,7 +1004,7 @@ button{touch-action:manipulation}
 .compare-side .compare-ml{color:#236bc3}
 
 
-/* V35：直式操作欄重新平衡，避免按鈕擠壓輸入格 */
+/* V44：直式操作欄重新平衡，避免按鈕擠壓輸入格 */
 .story-flow-card .app-entry-head,
 .story-flow-card .app-entry-sub,
 .story-flow-card .app-entry-row{
@@ -624,7 +1070,7 @@ button{touch-action:manipulation}
 }
 
 
-/* V35：單位顏色延伸到直式輸入框；結果列從個位開始輸入 */
+/* V44：單位顏色延伸到直式輸入框；結果列從個位開始輸入 */
 .story-flow-card .app-entry-row input[data-pos="L"]{
  border-color:#E9A34B;background:#FFFAF3;
 }
@@ -643,7 +1089,7 @@ button{touch-action:manipulation}
 }
 
 
-/* V35：練習範圍設定，讓家長可依目前課程切換題庫 */
+/* V44：練習範圍設定，讓家長可依目前課程切換題庫 */
 .practice-filter{display:flex;align-items:center;justify-content:flex-start;gap:10px;
  flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;background:#f3f6fb;
  border:1px solid #dce5f1;border-radius:12px}
@@ -656,7 +1102,7 @@ button{touch-action:manipulation}
 @media(max-width:650px){.practice-filter{gap:7px;padding:8px}.practice-filter label{font-size:13px}.practice-select{flex:1;min-width:0;font-size:14px}.practice-count{margin-left:0}}
 
 
-/* V35：進退位開關併入頂部工具列，節省 iPad 練習空間 */
+/* V44：進退位開關併入頂部工具列，節省 iPad 練習空間 */
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap}
 .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
 .regroup-control{display:flex;align-items:center;gap:7px;white-space:nowrap}
@@ -684,7 +1130,7 @@ button{touch-action:manipulation}
 }
 
 
-/* V35：左側可收合單元導覽，減少平板操作與垂直捲動 */
+/* V44：左側可收合單元導覽，減少平板操作與垂直捲動 */
 .workspace-layout{display:flex;align-items:stretch;gap:14px;min-height:calc(100vh - 110px)}
 .side-nav{width:214px;flex:0 0 214px;align-self:stretch;background:linear-gradient(180deg,#14284d,#1b3765);
  border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:10px 9px;color:#eef4ff;
@@ -739,7 +1185,7 @@ button{touch-action:manipulation}
 }
 
 
-/* V35：修正頂部「進退位」標籤對比與開關文字重疊 */
+/* V44：修正頂部「進退位」標籤對比與開關文字重疊 */
 .regroup-control{
  display:flex;align-items:center;gap:8px;white-space:nowrap;
  padding:5px 9px;border:1px solid rgba(255,255,255,.2);
@@ -776,7 +1222,7 @@ button{touch-action:manipulation}
 }
 
 
-/* V35：更直覺的側欄收合控制，並降低計算格的視覺重量 */
+/* V44：更直覺的側欄收合控制，並降低計算格的視覺重量 */
 .side-collapse{
  min-height:44px;justify-content:flex-start;padding:8px 12px;
  background:#ffffff18;border:1px solid #ffffff45;
@@ -821,7 +1267,7 @@ button{touch-action:manipulation}
 }
 
 
-/* V35：目前單元標題併入品牌列，節省垂直版面 */
+/* V44：目前單元標題併入品牌列，節省垂直版面 */
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand-name{white-space:nowrap}
 .mode-title{
@@ -844,7 +1290,7 @@ button{touch-action:manipulation}
 }
 
 
-/* V35：iPad 直向單頁練習版，減少垂直捲動 */
+/* V44：iPad 直向單頁練習版，減少垂直捲動 */
 @media (orientation: portrait), (max-width: 820px) {
   html, body { height: 100dvh; overflow: hidden; }
   .app { height: 100dvh; display: flex; flex-direction: column; padding: 8px 10px 10px; gap: 6px; }
@@ -877,7 +1323,7 @@ button{touch-action:manipulation}
 }
 
 
-/* V35：iPad 直向優先版，確保直式欄位不觸發橫向捲動 */
+/* V44：iPad 直向優先版，確保直式欄位不觸發橫向捲動 */
 @media (orientation: portrait) and (max-width: 1024px), (max-width: 768px) {
   html, body { width:100%; height:100dvh; overflow:hidden; }
   .app { width:100%; max-width:none; height:100dvh; min-height:0; overflow:hidden;
@@ -961,6 +1407,562 @@ button{touch-action:manipulation}
   footer { display:none!important; }
 }
 
+
+/* V44：進／退位填寫區統一使用中性灰色虛線 */
+.story-flow-card .carry-row .carry-digit,
+.story-flow-card .app-entry-row.carry-row input[data-pos="L"],
+.story-flow-card .app-entry-row.carry-row input[data-pos="H"],
+.story-flow-card .app-entry-row.carry-row input[data-pos="T"],
+.story-flow-card .app-entry-row.carry-row input[data-pos="O"]{
+  border:2px dashed #AEB7C2!important;
+  background:#FFFFFF!important;
+  color:#344054!important;
+  box-shadow:none;
+}
+.story-flow-card .carry-row .carry-digit:focus{
+  border-color:#778596!important;
+  outline:2px solid rgba(119,133,150,.16);
+  outline-offset:1px;
+}
+
+
+/* V44：單位換算題確保每題都有明確答案輸入欄 */
+.convert-inline-question .inline-answer{
+ display:inline-block;vertical-align:middle;box-sizing:border-box;
+ min-width:78px;width:clamp(78px,18vw,150px);min-height:48px;
+ border:2px solid #8aa9d7;border-radius:11px;background:#fff;
+ padding:6px 8px;font-size:21px;text-align:center;
+}
+@media (orientation:portrait), (max-width:820px){
+ .convert-inline-question{margin:12px auto;font-size:clamp(17px,2.4vw,22px);line-height:1.55}
+ .convert-inline-question .inline-answer{min-width:68px;width:clamp(68px,17vw,112px);min-height:44px;font-size:19px}
+}
+
+
+/* V44：非故事單元允許在主內容區垂直捲動，避免量杯、排序及家長紀錄被裁切 */
+@media (orientation: portrait) and (max-width: 1024px), (max-width: 768px) {
+  .workspace-main #main[data-mode]:not([data-mode="story"]) {
+    min-height:0;
+    height:100%;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    padding-bottom:18px;
+  }
+  .workspace-main #main[data-mode="story"] {
+    overflow:hidden;
+  }
+  .workspace-main #main[data-mode="compare"] .order-list {
+    max-height:none;
+  }
+}
+
+
+/* V44：進／退位欄改為純灰底，不顯示任何框線 */
+.story-flow-card .carry-row .carry-digit{
+  border:0!important;
+  background:#E5E7EB!important;
+  color:#344054!important;
+  box-shadow:none!important;
+  border-radius:8px;
+  outline:0!important;
+}
+.story-flow-card .carry-row .carry-digit:focus{
+  border:0!important;
+  background:#D1D5DB!important;
+  box-shadow:inset 0 0 0 2px #9CA3AF!important;
+  outline:0!important;
+}
+
+
+/* V44：切換提示改灰字；運算符號按鈕與數字輸入格水平置中 */
+.story-flow-card .op-control-wrap{
+  position:relative!important;
+  height:54px!important;
+  min-height:54px!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:0!important;
+}
+.story-flow-card .op-switch{
+  width:44px!important;
+  height:44px!important;
+  min-height:44px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0!important;
+}
+.story-flow-card .op-tap-hint{
+  position:absolute!important;
+  top:calc(100% + 1px)!important;
+  left:50%!important;
+  transform:translateX(-50%);
+  width:max-content!important;
+  max-width:76px;
+  color:#8B929C!important;
+  font-size:9px!important;
+  line-height:1.1!important;
+  white-space:nowrap;
+  margin:0!important;
+}
+@media (orientation:portrait), (max-width:820px){
+ .story-flow-card .op-control-wrap{height:46px!important;min-height:46px!important}
+ .story-flow-card .op-switch{width:38px!important;height:38px!important;min-height:38px!important}
+ .story-flow-card .op-tap-hint{color:#8B929C!important;font-size:8px!important}
+}
+
+/* V44：統一故事題與量杯題的文字尺度，避免量杯題字級忽大忽小 */
+.jug-question{
+ font-size:clamp(20px,2.8vw,27px)!important;
+ line-height:1.55!important;
+ font-weight:650!important;
+ margin:12px 0 16px!important;
+}
+.jug-flow-card .sub,
+#main:has(.measuring-scroll) .sub{
+ font-size:clamp(16px,2vw,19px);
+ line-height:1.6;
+}
+
+/* V44：第二列灰底標記欄，供孩子自行運用 */
+.story-flow-card .carry-row-extra{margin-top:0!important;margin-bottom:7px!important}
+.story-flow-card .carry-row-extra .carry-digit{
+ background:#E5E7EB!important;
+ border:0!important;
+ color:#344054!important;
+ box-shadow:none!important;
+}
+
+/* V44：借位開關與格子刪除線 */
+.borrow-tool-wrap{
+ display:flex;align-items:center;justify-content:center;gap:10px;
+ flex-wrap:wrap;margin:10px 0 0;
+}
+.borrow-toggle{
+ min-width:132px;min-height:46px;padding:9px 18px;
+ font-size:17px!important;font-weight:900;
+}
+.borrow-toggle.active{
+ background:#2864dc!important;color:#fff!important;
+ box-shadow:0 4px 0 #1748a8!important;
+}
+.borrow-tool-note{font-size:13px;color:#7b8493;font-weight:700}
+.story-flow-card .digit.borrow-struck{
+ background-image:linear-gradient(
+  to bottom,
+  transparent calc(50% - 1.5px),
+  #d94848 calc(50% - 1.5px),
+  #d94848 calc(50% + 1.5px),
+  transparent calc(50% + 1.5px)
+ )!important;
+}
+@media(max-width:650px){
+ .borrow-tool-wrap{gap:6px;margin-top:8px}
+ .borrow-toggle{min-height:42px;font-size:16px!important}
+ .borrow-tool-note{font-size:12px;text-align:center}
+ .jug-question{font-size:20px!important;line-height:1.55!important}
+}
+
+/* V45：導覽列字級提高，平板仍維持單列 */
+.side-item{font-size:16px!important;min-height:44px!important;gap:8px!important}
+.side-item .side-icon{font-size:19px!important}
+.side-item .side-label{font-size:15px!important;font-weight:850!important}
+@media(max-width:650px){.side-item{padding:9px 11px!important}.side-item .side-label{font-size:14px!important}}
+/* V45：故事題運算符號顏色，減法使用紅色 */
+.op-switch{background:#2864dc!important;box-shadow:0 3px 0 #194ca8!important}
+.op-switch.is-subtract{background:#d94b4b!important;box-shadow:0 3px 0 #a92e2e!important}
+
+/* V45：比大小符號色彩語意：大於藍、小於紅、等於黃；提示用中性紫灰 */
+.compare-toggle{background:#2864dc;color:#fff}
+.compare-toggle.rel-greater{background:#2864dc;box-shadow:0 3px 0 #1748a8}
+.compare-toggle.rel-less{background:#d94b4b;box-shadow:0 3px 0 #a92e2e}
+.compare-toggle.rel-equal{background:#f2c94c;color:#493800;box-shadow:0 3px 0 #c49b22}
+.compare-tap-hint{color:#756b91!important;font-size:14px!important;font-weight:800!important}
+.calc-question{max-width:620px;margin:18px auto;padding:18px;border:2px solid #dbe5f3;border-radius:18px;background:#f8faff;display:grid;grid-template-columns:1fr;gap:9px;text-align:center}
+.calc-number{font-size:clamp(24px,3vw,32px);font-weight:900;color:#1b355d;letter-spacing:1px}
+.calc-op{font-size:30px;font-weight:950;color:#2864dc}
+.calc-rule{height:3px;background:#304765;margin:4px 8px}
+.calc-answer{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.calc-answer label{display:flex;align-items:center;gap:7px;font-size:21px;font-weight:900}
+.calc-answer .answer-input{width:125px;max-width:35vw;font-size:25px;padding:8px}
+.calc-hint{text-align:center;color:#6d7890;font-size:16px;font-weight:700}
+@media(max-width:650px){.calc-question{padding:13px;margin:12px auto}.calc-number{font-size:24px}.calc-answer .answer-input{width:100px}}
+
+.calc-format{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:5px 0}
+.calc-format-btn{border:1.5px solid #d5deec;border-radius:10px;padding:8px 13px;background:#fff;color:#42536d;font-size:15px;font-weight:850}
+.calc-format-btn.active{background:#e9e4f4;border-color:#9584b8;color:#554477}
+
+/* V47：借位開關移至進／退位列，採用明確的滑動開關 */
+.story-flow-card .borrow-inline{display:flex;align-items:center;justify-content:center;min-width:0}
+.story-flow-card .borrow-switch{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ padding:2px;border:0;background:transparent;color:#52627d;font-size:11px;font-weight:900;
+ cursor:pointer;min-width:46px;min-height:38px;box-shadow:none;
+}
+.borrow-switch-track{
+ width:38px;height:21px;border-radius:99px;background:#cbd3df;padding:2px;
+ display:flex;align-items:center;transition:background .16s ease;
+}
+.borrow-switch-knob{
+ display:block;width:17px;height:17px;border-radius:50%;background:#fff;
+ box-shadow:0 1px 3px #26354a55;transform:translateX(0);transition:transform .16s ease;
+}
+.borrow-switch.is-on .borrow-switch-track{background:#2864dc}
+.borrow-switch.is-on .borrow-switch-knob{transform:translateX(17px)}
+.borrow-switch.is-on .borrow-switch-label{color:#245fb8}
+.story-flow-card .digit.borrow-locked{
+ color:#172b4d!important;
+ background-image:linear-gradient(to bottom,transparent calc(50% - 2px),#d94343 calc(50% - 2px),#d94343 calc(50% + 2px),transparent calc(50% + 2px))!important;
+}
+.story-flow-card .digit.borrow-locked:focus{box-shadow:none!important;border-color:inherit!important}
+@media(max-width:650px){
+ .story-flow-card .borrow-switch{min-width:38px;font-size:10px}
+ .borrow-switch-track{width:34px;height:19px}
+ .borrow-switch-knob{width:15px;height:15px}
+ .borrow-switch.is-on .borrow-switch-knob{transform:translateX(15px)}
+}
+
+/* V48：容量計算改為與故事應用題相同的直式欄位 */
+.calc-flow-card .calc-equation{
+ display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+ margin:10px auto 16px;padding:12px 8px;border-radius:14px;
+ background:#f4f7fc;color:#1c3154;font-size:clamp(20px,3vw,27px);font-weight:900;
+}
+.calc-flow-card .calc-equation b{color:#2864dc;font-size:30px}
+.calc-flow-card .calc-equation strong{color:#53627d;font-size:25px}
+.calc-flow-card .calc-work-panel{margin-top:8px}
+.calc-flow-card .calc-op-sign{display:flex;align-items:center;justify-content:center;
+ width:44px;height:44px;border-radius:10px;background:#2864dc;color:#fff;font-size:27px;font-weight:900}
+.calc-flow-card .calc-digit:disabled{opacity:1;cursor:not-allowed}
+.calc-flow-card .calc-digit.calc-regroup-mark{
+ color:#172b4d!important;
+ background-image:linear-gradient(to bottom,transparent calc(50% - 2px),#d94343 calc(50% - 2px),#d94343 calc(50% + 2px),transparent calc(50% + 2px))!important;
+}
+.calc-flow-card .calc-digit.calc-regroup-mark:disabled{border-color:#8da9d7!important}
+.calc-flow-card .calc-format{margin:14px 0 8px}
+.calc-flow-card .calc-answer{margin:8px auto 4px}
+@media(max-width:650px){
+ .calc-flow-card .calc-equation{font-size:19px;gap:7px;padding:9px 4px}
+ .calc-flow-card .calc-op-sign{width:36px;height:40px}
+}
+
+/* V50：借位開關改為「文字在左、滑動鈕在右」的橫向樣式，參照使用者示意圖 */
+.story-flow-card .borrow-inline{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ min-width:0!important;overflow:visible!important;
+}
+.story-flow-card .borrow-switch{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:center!important;gap:7px!important;
+ min-width:86px!important;min-height:38px!important;padding:2px 3px!important;
+ border:0!important;background:transparent!important;color:#253b61!important;
+ font-size:14px!important;font-weight:900!important;box-shadow:none!important;
+}
+.story-flow-card .borrow-switch-label{
+ order:0!important;display:inline-block!important;white-space:nowrap!important;
+ color:#253b61!important;font-size:14px!important;line-height:1!important;
+}
+.story-flow-card .borrow-switch-track{
+ order:1!important;flex:0 0 43px!important;width:43px!important;height:25px!important;
+ box-sizing:border-box!important;border-radius:99px!important;background:#aeb9c8!important;
+ padding:2px!important;display:flex!important;align-items:center!important;
+ transition:background .16s ease!important;
+}
+.story-flow-card .borrow-switch-knob{
+ width:21px!important;height:21px!important;flex:0 0 21px!important;
+ border-radius:50%!important;background:#fff!important;
+ transform:translateX(0)!important;transition:transform .16s ease!important;
+ box-shadow:0 1px 3px rgba(0,0,0,.22)!important;
+}
+.story-flow-card .borrow-switch.is-on .borrow-switch-track{background:#2864dc!important}
+.story-flow-card .borrow-switch.is-on .borrow-switch-knob{transform:translateX(18px)!important}
+.story-flow-card .borrow-switch.is-on .borrow-switch-label{color:#245fb8!important}
+@media(max-width:650px){
+ .story-flow-card .borrow-switch{gap:4px!important;min-width:78px!important;font-size:12px!important}
+ .story-flow-card .borrow-switch-label{font-size:12px!important}
+ .story-flow-card .borrow-switch-track{flex-basis:37px!important;width:37px!important;height:22px!important}
+ .story-flow-card .borrow-switch-knob{width:18px!important;height:18px!important;flex-basis:18px!important}
+ .story-flow-card .borrow-switch.is-on .borrow-switch-knob{transform:translateX(15px)!important}
+}
+
+/* V51: 借位標記及容量計算易讀版 */
+.borrow-switch, .calc-borrow-switch {touch-action:manipulation}
+.story-flow-card .borrow-inline,.calc-flow-card .borrow-inline{display:flex;align-items:center;justify-content:center;overflow:visible;min-width:0}
+.story-flow-card .borrow-switch,.calc-flow-card .borrow-switch{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-width:84px!important;min-height:38px!important;padding:2px!important;border:0!important;background:transparent!important;color:#253b61!important;font-weight:900!important;box-shadow:none!important;}
+.borrow-switch-label{order:0!important;white-space:nowrap;font-size:14px;color:#253b61}
+.borrow-switch-track{order:1!important;width:43px!important;height:25px!important;flex:0 0 43px!important;border-radius:99px;background:#aeb9c8!important;padding:2px!important;display:flex!important;align-items:center!important}
+.borrow-switch-knob{width:21px!important;height:21px!important;flex:0 0 21px!important;border-radius:50%;background:white;transform:translateX(0)!important;box-shadow:0 1px 3px #0004}
+.borrow-switch.is-on .borrow-switch-track{background:#2864dc!important}
+.borrow-switch.is-on .borrow-switch-knob{transform:translateX(18px)!important}
+.story-flow-card .digit.borrow-locked,.calc-flow-card .digit.borrow-locked{cursor:crosshair;opacity:1!important}
+.story-flow-card .digit.borrow-locked:not(.borrow-struck),.calc-flow-card .digit.borrow-locked:not(.borrow-struck){background-image:none!important}
+.story-flow-card .digit.borrow-struck,.calc-flow-card .digit.borrow-struck{
+ background-image:linear-gradient(155deg,transparent 46%,#e03b3b 47%,#e03b3b 53%,transparent 54%)!important;
+ background-repeat:no-repeat!important;background-size:100% 100%!important;
+}
+.calc-flow-card .calc-question-panel{background:#f4f8ff;border:2px solid #c9dcf6;border-radius:16px;padding:15px 18px 16px;margin-bottom:12px}
+.calc-flow-card .calc-question-title{font-size:clamp(27px,3.5vw,38px);font-weight:950;line-height:1.25;color:#142d58;margin:0 0 12px}
+.calc-flow-card .calc-equation{background:white;border:1px solid #dae5f3;border-radius:12px;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:9px;color:#172e52;font-size:clamp(23px,3.2vw,32px);font-weight:900;padding:11px 12px;margin:0}
+.calc-flow-card .calc-equation b{color:#d13c3c;font-size:inherit}
+.calc-flow-card .calc-equation strong{color:#172e52;font-size:inherit}
+.calc-flow-card .calc-answer{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:9px 0}
+.calc-flow-card .calc-answer strong{font-size:19px;color:#172e52}
+.calc-flow-card .calc-answer label{display:flex;align-items:center;gap:5px;font-size:19px;font-weight:900;color:#172e52}
+.calc-flow-card .calc-answer .answer-input{width:clamp(74px,15vw,114px);min-height:46px;font-size:23px;padding:6px}
+.calc-flow-card .calc-work-panel{margin:0!important}
+.calc-flow-card .calc-op-sign{background:#2864dc;color:white}
+.calc-flow-card .calc-op-sign.minus{background:#d24b4b}
+@media(max-width:650px){.calc-flow-card .calc-question-panel{padding:10px;margin-bottom:5px}.calc-flow-card .calc-question-title{font-size:26px;margin-bottom:7px}.calc-flow-card .calc-equation{font-size:clamp(20px,5vw,26px);padding:8px 7px;gap:5px}.calc-flow-card .calc-answer label{font-size:16px}.borrow-switch-label{font-size:11px}.borrow-switch-track{width:35px!important;flex-basis:35px!important;height:21px!important}.borrow-switch-knob{width:17px!important;height:17px!important;flex-basis:17px!important}.borrow-switch.is-on .borrow-switch-knob{transform:translateX(14px)!important}.story-flow-card .borrow-switch,.calc-flow-card .borrow-switch{gap:3px!important;min-width:55px!important}}
+@media (orientation:portrait) and (max-width:1024px),(max-width:768px){.workspace-main #main[data-mode="calc"]{overflow-y:auto!important;overflow-x:hidden!important}.calc-flow-card{flex:none!important}.calc-flow-card .calc-question-title{font-size:clamp(24px,3.2vw,33px)}}
+
+
+/* V52: compact red slash drawn only across the numeral, same angle for every cell */
+.story-flow-card .app-entry-row .digit.borrow-struck,
+.calc-flow-card .app-entry-row .digit.borrow-struck {
+  background-image:linear-gradient(45deg,transparent 44%,#e54b4b 45%,#e54b4b 53%,transparent 54%)!important;
+  background-size:28px 32px!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+}
+/* Borrow annotations hold up to two numerals such as 10; keep the pair centered. */
+.story-flow-card .carry-row .carry-digit,
+.calc-flow-card .carry-row .carry-digit {
+  font-variant-numeric:tabular-nums;
+  text-align:center;
+  letter-spacing:0;
+  padding-left:1px!important;
+  padding-right:1px!important;
+  font-size:clamp(16px,2.4vw,21px)!important;
+}
+
+
+/* V53 - worksheet layout inspired by primary-school place-value practice */
+.story-flow-card .borrow-switch.borrow-unavailable,
+.calc-flow-card .borrow-switch.borrow-unavailable{display:none!important}
+.story-flow-card .app-math-panel{background:#fff;border:0;padding:10px 12px}
+.story-flow-card .app-entry-head{background:#f2f5f9!important;color:#526581!important;border-radius:12px 12px 0 0;padding:8px 5px;min-height:40px}
+.story-flow-card .app-entry-head .liter-head{color:#ad6510!important;border-color:#cad5e5}
+.story-flow-card .app-entry-head .ml-head{color:#446785!important}
+.story-flow-card .app-entry-sub{background:#f2f5f9!important;color:#65758b;margin:0 0 7px!important}
+.story-flow-card .carry-row .carry-digit{border:2px dashed #aeb8c4!important;background:#fff!important;border-radius:9px;color:#1c5a86!important}
+.story-flow-card .carry-row .carry-digit:focus{background:#eef6ff!important;border-color:#6c9dde!important}
+.story-flow-card .app-entry-row:not(.carry-row) .digit{background-color:#fff!important;border-color:#b9cfe6;box-shadow:none}
+.story-flow-card .app-entry-row input[data-row="calc"]{border-width:2.5px!important}
+.story-flow-card .app-entry-row input[data-row="calc"][data-pos="L"]{border-color:#3275eb!important;color:#2362d1!important}
+.story-flow-card .app-entry-row input[data-row="calc"][data-pos="H"]{border-color:#20ae69!important;color:#188a53!important}
+.story-flow-card .app-entry-row input[data-row="calc"][data-pos="T"]{border-color:#19a99b!important;color:#158b83!important}
+.story-flow-card .app-entry-row input[data-row="calc"][data-pos="O"]{border-color:#f29a18!important;color:#bd760e!important}
+.calc-flow-card .operand-filled{font-weight:900!important;font-size:clamp(25px,3.5vw,34px)!important;border-color:transparent!important;border-bottom-color:#e7edf4!important;border-radius:4px!important;background-color:#fff!important}
+.calc-flow-card .operand-filled[data-pos="L"]{color:#275ce6!important}
+.calc-flow-card .operand-filled[data-pos="H"]{color:#17a95e!important}
+.calc-flow-card .operand-filled[data-pos="T"]{color:#159d96!important}
+.calc-flow-card .operand-filled[data-pos="O"]{color:#ee930d!important}
+.calc-flow-card .app-entry-rule{height:3px;background:#344054;margin:9px 0 10px 27%}
+/* Marked operands show a short consistent slash, without filling or covering the whole cell. */
+.story-flow-card .app-entry-row .digit.borrow-struck,
+.calc-flow-card .app-entry-row .digit.borrow-struck{
+ background-image:linear-gradient(45deg,transparent 45%,#e54b4b 46%,#e54b4b 53%,transparent 54%)!important;
+ background-size:28px 32px!important;background-position:center center!important;background-repeat:no-repeat!important;
+}
+@media(max-width:650px){.story-flow-card .app-math-panel{padding:5px 3px}.calc-flow-card .operand-filled{font-size:24px!important}}
+
+
+/* V54 Unified capacity color system: L = orange; mL = blue everywhere */
+:root{--liter-orange:#d97706;--liter-orange-light:#fff6e8;--liter-border:#f0a146;
+ --ml-blue:#2468c9;--ml-blue-light:#f0f6ff;--ml-border:#6d9de4;}
+.capacity-l,.story-number .unit-l,.unit-l,.compare-l,.painted-l{color:var(--liter-orange)!important;font-weight:900}
+.capacity-ml,.story-number .unit-ml,.unit-ml,.compare-ml,.painted-ml{color:var(--ml-blue)!important;font-weight:900}
+#main[data-mode="convert"] #answerInput.answer-liter{color:var(--liter-orange)!important;border-color:var(--liter-border)!important;background:var(--liter-orange-light)!important}
+/* All place-value cells, including entered numbers and answers. */
+.story-flow-card .app-entry-row input[data-pos="L"],
+.calc-flow-card .app-entry-row input[data-pos="L"]{
+ color:var(--liter-orange)!important;border-color:var(--liter-border)!important;background-color:var(--liter-orange-light)!important;
+}
+.story-flow-card .app-entry-row input[data-pos="H"],
+.story-flow-card .app-entry-row input[data-pos="T"],
+.story-flow-card .app-entry-row input[data-pos="O"],
+.calc-flow-card .app-entry-row input[data-pos="H"],
+.calc-flow-card .app-entry-row input[data-pos="T"],
+.calc-flow-card .app-entry-row input[data-pos="O"]{
+ color:var(--ml-blue)!important;border-color:var(--ml-border)!important;background-color:var(--ml-blue-light)!important;
+}
+.story-flow-card .app-entry-head .liter-head{color:var(--liter-orange)!important;border-color:var(--liter-border)!important}
+.story-flow-card .app-entry-head .ml-head{color:var(--ml-blue)!important;border-color:var(--ml-border)!important}
+.story-flow-card .app-entry-sub span:nth-child(n+4){color:var(--ml-blue)!important}
+.story-flow-card .carry-row input[data-row="carry"],.story-flow-card .carry-row input[data-row="carry2"],
+.calc-flow-card .carry-row input[data-row="carry"]{background-color:#fff!important;border-style:dashed!important}
+.story-flow-card .carry-row input[data-pos="L"],.calc-flow-card .carry-row input[data-pos="L"]{border-color:var(--liter-border)!important}
+.story-flow-card .carry-row input[data-pos="H"],.story-flow-card .carry-row input[data-pos="T"],.story-flow-card .carry-row input[data-pos="O"],
+.calc-flow-card .carry-row input[data-pos="H"],.calc-flow-card .carry-row input[data-pos="T"],.calc-flow-card .carry-row input[data-pos="O"]{border-color:var(--ml-border)!important}
+.story-flow-card input[data-row="calc"][data-pos="L"]{border-color:var(--liter-border)!important;color:var(--liter-orange)!important}
+.story-flow-card input[data-row="calc"][data-pos="H"],.story-flow-card input[data-row="calc"][data-pos="T"],.story-flow-card input[data-row="calc"][data-pos="O"]{border-color:var(--ml-border)!important;color:var(--ml-blue)!important}
+.calc-flow-card .operand-filled[data-pos="L"]{color:var(--liter-orange)!important}
+.calc-flow-card .operand-filled[data-pos="H"],.calc-flow-card .operand-filled[data-pos="T"],.calc-flow-card .operand-filled[data-pos="O"]{color:var(--ml-blue)!important}
+/* Shared answer format for story and calculation, plus conversion and measuring cups. */
+#appAnswerL,#calcL,#jugL,#convertL{color:var(--liter-orange)!important;border-color:var(--liter-border)!important;background:var(--liter-orange-light)!important}
+#appAnswerMl,#calcMl,#jugMl,#convertMl,#jugAnswer{color:var(--ml-blue)!important;border-color:var(--ml-border)!important;background:var(--ml-blue-light)!important}
+#main[data-mode="convert"] #answerInput{color:var(--ml-blue);border-color:var(--ml-border);background:var(--ml-blue-light)}
+#main[data-mode="compare"] .compare-side{border-color:#d7e2f0;background:#fff}
+/* A single consistent panel/neutral text style across practice modes */
+#main .card{background:#fff;color:#172e52}
+#main .question-tag{color:#285da5;background:#ebf3ff}
+#main .btn{border-radius:13px}
+#main .feedback{border-radius:13px}
+/* Preserve a carefully sized red slash on the digit, never the entire input. */
+.story-flow-card .app-entry-row .digit.borrow-struck,.calc-flow-card .app-entry-row .digit.borrow-struck{
+ background-image:linear-gradient(45deg,transparent 45%,#e54b4b 46%,#e54b4b 53%,transparent 54%)!important;
+ background-size:28px 32px!important;background-position:center center!important;background-repeat:no-repeat!important}
+
+
+/* V55 QA: labels and input borders use exactly two semantic unit colors. */
+:root{--liter-orange:#d97706;--liter-border:#e9a34b;--ml-blue:#2468c9;--ml-border:#82a8e8}
+/* Both number and unit text inside each answer label share the same color. */
+.final-answer-line label:has(#appAnswerL),.final-answer-line label:has(#calcL),
+.final-answer-line label:has(#jugL),.convert-inline-question:has(#convertL) .painted-l{color:var(--liter-orange)!important}
+.final-answer-line label:has(#appAnswerMl),.final-answer-line label:has(#appAnswer),
+.final-answer-line label:has(#calcMl),.final-answer-line label:has(#jugMl),
+.final-answer-line:has(#jugAnswer) .unit-ml,
+.convert-inline-question:has(#convertMl) .painted-ml{color:var(--ml-blue)!important}
+/* All L positions orange; every mL place-value position blue (no rainbow). */
+.story-flow-card .app-entry-row input[data-pos="L"],.calc-flow-card .app-entry-row input[data-pos="L"]{
+ border-color:var(--liter-border)!important;color:var(--liter-orange)!important}
+.story-flow-card .app-entry-row input[data-pos="H"],.story-flow-card .app-entry-row input[data-pos="T"],.story-flow-card .app-entry-row input[data-pos="O"],
+.calc-flow-card .app-entry-row input[data-pos="H"],.calc-flow-card .app-entry-row input[data-pos="T"],.calc-flow-card .app-entry-row input[data-pos="O"]{
+ border-color:var(--ml-border)!important;color:var(--ml-blue)!important}
+/* Apply unit colors to result outlines despite earlier rainbow declarations. */
+.story-flow-card .app-entry-row input[data-row="calc"][data-pos="L"]{border-color:var(--liter-border)!important;color:var(--liter-orange)!important}
+.story-flow-card .app-entry-row input[data-row="calc"][data-pos="H"],.story-flow-card .app-entry-row input[data-row="calc"][data-pos="T"],.story-flow-card .app-entry-row input[data-row="calc"][data-pos="O"]{border-color:var(--ml-border)!important;color:var(--ml-blue)!important}
+#appAnswerL,#calcL,#jugL,#convertL{color:var(--liter-orange)!important;border-color:var(--liter-border)!important}
+#appAnswerMl,#appAnswer,#calcMl,#jugMl,#jugAnswer,#convertMl{color:var(--ml-blue)!important;border-color:var(--ml-border)!important}
+/* mL labels and comparison-side figures. */
+.capacity-ml,.unit-ml,.compare-ml,.painted-ml{color:var(--ml-blue)!important}
+.capacity-l,.unit-l,.compare-l,.painted-l{color:var(--liter-orange)!important}
+
+
+/* V56 consistent capacity worksheet, same header and two annotation rows in story and calculation. */
+.story-flow-card .app-entry-head{
+ background:#1d4165!important;color:#fff!important;
+ border-radius:13px 13px 0 0!important;
+ padding:6px 5px!important;min-height:62px!important;
+ display:grid!important;align-items:center!important;
+}
+.story-flow-card .app-entry-head span{color:#fff}
+.story-flow-card .app-entry-head .liter-head{
+ display:flex;align-items:center;justify-content:center;
+ min-height:50px;border:3px solid #f2a13c!important;
+ border-radius:12px;color:#ffa842!important;
+ background:#1d4165!important;font-size:clamp(15px,2vw,21px)!important;font-weight:950!important;
+}
+.story-flow-card .app-entry-head .ml-head{
+ display:flex;align-items:center;justify-content:center;
+ min-height:50px;border:3px solid #75a6ea!important;
+ border-radius:12px;color:#fff!important;
+ background:#1d4165!important;font-size:clamp(15px,2vw,21px)!important;font-weight:950!important;
+}
+.story-flow-card .app-entry-sub{
+ min-height:38px!important;background:#e8eff8!important;color:#435b78!important;
+ padding:6px 5px!important;border-radius:0 0 10px 10px!important;
+}
+.story-flow-card .app-entry-sub span:nth-child(n+4){color:#435b78!important;font-weight:900}
+/* Borrow and backup annotations are identical in both learning modes. */
+.story-flow-card .carry-row,.calc-flow-card .carry-row{margin:5px 0!important}
+.story-flow-card .carry-row .carry-digit,.calc-flow-card .carry-row .carry-digit{
+ border:2px dashed #acb7c6!important;background:#fff!important;
+ min-height:34px!important;font-size:clamp(16px,2.4vw,20px)!important;
+ padding:1px!important;letter-spacing:0;text-align:center;
+}
+.story-flow-card .carry-row input[data-pos="L"]{color:#d97706!important;border-color:#e9a34b!important}
+.story-flow-card .carry-row input[data-pos="H"],.story-flow-card .carry-row input[data-pos="T"],.story-flow-card .carry-row input[data-pos="O"]{color:#2468c9!important;border-color:#82a8e8!important}
+/* Form remains full width without forcing a 500px minimum on iPad. */
+@media (orientation:portrait) and (max-width:1024px),(max-width:768px){
+ .story-flow-card .app-entry-head .liter-head,.story-flow-card .app-entry-head .ml-head{min-height:37px!important;font-size:clamp(11px,2vw,16px)!important;border-width:2px!important}
+ .story-flow-card .app-entry-head{min-height:45px!important;padding:4px 2px!important}
+ .story-flow-card .app-entry-sub{min-height:30px!important}
+ .workspace-main #main[data-mode="calc"]{overflow-y:auto!important;min-height:0}
+}
+
+
+/* V57: given operands are ready, subtraction is initially in borrowing mode. */
+.story-flow-card .app-entry-row .digit.borrow-locked{cursor:pointer}
+.story-flow-card .app-entry-row .digit.borrow-locked:focus{outline:2px solid #699ade;outline-offset:2px}
+
+
+/* V58: lock badge for a crossed-out borrowed digit; the red slash stays visible. */
+.borrow-digit-wrap{position:relative;min-width:0;width:100%;display:block}
+.borrow-digit-wrap>.digit{display:block;width:100%}
+.borrow-lock-icon{position:absolute;right:0;top:-7px;display:none;align-items:center;justify-content:center;
+ width:20px;height:20px;border-radius:7px;background:#fff7e8;border:1.5px solid #e4ae50;
+ font-size:12px;line-height:1;box-shadow:0 1px 3px #0002;pointer-events:none;z-index:2}
+.borrow-digit-wrap>.borrow-struck+.borrow-lock-icon{display:flex}
+@media(max-width:650px){.borrow-lock-icon{width:16px;height:16px;top:-6px;right:-2px;font-size:10px;border-radius:5px}}
+
+
+/* V59: Two explicit mutually exclusive operations, sized for children's touch interaction */
+.story-flow-card .operation-pair{display:flex;justify-content:center;align-items:center;gap:4px;width:100%;min-width:0}
+.story-flow-card .operation-option{min-width:0;flex:1 1 0;height:42px;border:2px solid #c9d6e7;border-radius:10px;
+ background:#f5f7fc;color:#50647f;font-size:24px;font-weight:950;padding:0;box-shadow:none;touch-action:manipulation}
+.story-flow-card .operation-option.add.selected{background:#2379df;color:white;border-color:#2379df;box-shadow:0 3px 0 #1955a6}
+.story-flow-card .operation-option.minus.selected{background:#dc4848;color:white;border-color:#dc4848;box-shadow:0 3px 0 #a72d2d}
+.story-flow-card .operation-option:focus-visible{outline:3px solid #f2b34a;outline-offset:2px}
+.story-flow-card .operation-option:not(.selected){opacity:.85}
+/* Widen only symbol column enough for two buttons, without squeezing numerical digits on iPad. */
+.story-flow-card .app-entry-head,.story-flow-card .app-entry-sub,.story-flow-card .app-entry-row{
+ grid-template-columns:minmax(70px,1fr) minmax(84px,92px) minmax(52px,.9fr) repeat(3,minmax(40px,1fr))!important;
+}
+@media(max-width:650px){
+ .story-flow-card .app-entry-head,.story-flow-card .app-entry-sub,.story-flow-card .app-entry-row{
+  grid-template-columns:51px 70px minmax(38px,1fr) repeat(3,minmax(28px,1fr))!important;column-gap:3px!important;
+ }
+ .story-flow-card .operation-pair{gap:2px}
+ .story-flow-card .operation-option{height:39px;font-size:20px;border-radius:8px}
+}
+
+
+/* V60 semantic color palette: only two unit colors across every question. */
+:root{
+ --liter-orange:#d97706;
+ --liter-border:#e9a34b;
+ --liter-orange-light:#fff6e8;
+ --ml-blue:#2468c9;
+ --ml-border:#82a8e8;
+ --ml-blue-light:#f0f6ff;
+}
+/* Headings on dark navy need lightened unit text to stay legible. */
+.story-flow-card .app-entry-head .liter-head{color:#ffad44!important;border-color:var(--liter-border)!important}
+.story-flow-card .app-entry-head .ml-head{color:#b9d8ff!important;border-color:var(--ml-border)!important}
+/* All other places use precisely the same orange and blue foreground. */
+#main .capacity-l,#main .unit-l,#main .compare-l,#main .painted-l{color:var(--liter-orange)!important}
+#main .capacity-ml,#main .unit-ml,#main .compare-ml,#main .painted-ml{color:var(--ml-blue)!important}
+#main .app-entry-row input[data-pos="L"]{color:var(--liter-orange)!important;border-color:var(--liter-border)!important}
+#main .app-entry-row input[data-pos="H"],#main .app-entry-row input[data-pos="T"],#main .app-entry-row input[data-pos="O"]{color:var(--ml-blue)!important;border-color:var(--ml-border)!important}
+#main .app-entry-row[data-is-result] input[data-pos="L"],
+#main .app-entry-row input[data-row="calc"][data-pos="L"]{color:var(--liter-orange)!important;border-color:var(--liter-border)!important}
+#main .app-entry-row input[data-row="calc"][data-pos="H"],
+#main .app-entry-row input[data-row="calc"][data-pos="T"],
+#main .app-entry-row input[data-row="calc"][data-pos="O"]{
+ color:var(--ml-blue)!important;border-color:var(--ml-border)!important}
+#appAnswerL,#calcL,#jugL,#convertL{color:var(--liter-orange)!important;border-color:var(--liter-border)!important}
+#appAnswerMl,#appAnswer,#calcMl,#jugMl,#jugAnswer,#convertMl{color:var(--ml-blue)!important;border-color:var(--ml-border)!important}
+#main .final-answer-line label:has(#appAnswerL),#main .final-answer-line label:has(#calcL),
+#main .final-answer-line label:has(#jugL){color:var(--liter-orange)!important}
+#main .final-answer-line label:has(#appAnswerMl),#main .final-answer-line label:has(#appAnswer),
+#main .final-answer-line label:has(#calcMl),#main .final-answer-line label:has(#jugMl){color:var(--ml-blue)!important}
+#main[data-mode="convert"] #answerInput.answer-liter{color:var(--liter-orange)!important;border-color:var(--liter-border)!important;background:var(--liter-orange-light)!important}
+#main[data-mode="convert"] #answerInput:not(.answer-liter){color:var(--ml-blue)!important;border-color:var(--ml-border)!important;background:var(--ml-blue-light)!important}
+/* Improve touch legibility while preserving compact iPad portrait grid. */
+#main .operation-option{min-height:42px}
+#main .operation-option[aria-pressed="true"]{opacity:1;outline-offset:2px}
+.story-flow-card .app-entry-label{font-weight:850}
+@media(max-width:650px){
+ #main .operation-option{min-height:42px}
+ .story-flow-card .app-entry-row input.digit{font-size:clamp(19px,5vw,24px)!important}
+ .story-flow-card .app-entry-row .carry-digit{font-size:clamp(16px,4.5vw,19px)!important}
+}
+
 </style>
 </head>
 <body>
@@ -984,6 +1986,7 @@ button{touch-action:manipulation}
    <button type="button" class="side-collapse" id="sideCollapse" aria-label="收合或展開單元選單" title="收合／展開選單"><span class="collapse-glyph" aria-hidden="true">‹‹</span><span class="collapse-text">收合單元選單</span></button>
    <div class="side-nav-items" id="tabs">
     <button class="side-item active" data-mode="story" title="故事應用題"><span class="side-icon">▤</span><span class="side-label">故事應用題</span></button>
+    <button class="side-item" data-mode="calc" title="容量計算"><span class="side-icon">＋</span><span class="side-label">容量計算</span></button>
     <button class="side-item" data-mode="jug" title="量杯讀刻度"><span class="side-icon">◫</span><span class="side-label">量杯讀刻度</span></button>
     <button class="side-item" data-mode="convert" title="單位換算"><span class="side-icon">⇄</span><span class="side-label">單位換算</span></button>
     <button class="side-item" data-mode="compare" title="比較排序"><span class="side-icon">⇋</span><span class="side-label">比較排序</span></button>
@@ -1044,7 +2047,7 @@ const capacityAppBank = [
  {title:"基地水庫清點",q:"基地水庫原有 7 公升水，使用了 3 公升 850 毫升。還剩下多少水？",displayA:"7 公升",displayB:"3 公升 850 毫升",a:{L:7,m:0},b:{L:3,m:850},op:"−",answer:{L:3,m:150},unit:"公升、毫升",goal:"remaining",change:"less"},
  {title:"太空船水箱補滿",q:"太空船水箱原有 2 公升 640 毫升，補給人員又加入 2 公升 360 毫升。現在共有多少水？",displayA:"2 公升 640 毫升",displayB:"2 公升 360 毫升",a:{L:2,m:640},b:{L:2,m:360},op:"+",answer:{L:5,m:0},unit:"公升、毫升",goal:"now",change:"more"},
 
- /* V35：依序安排「無進退位 → 單次進位／退位 → 跨單位混合」 */
+ /* V44：依序安排「無進退位 → 單次進位／退位 → 跨單位混合」 */
  {title:"果汁分裝",q:"果汁壺有 2 公升 120 毫升，又倒入 1 公升 230 毫升。現在有多少果汁？",displayA:"2 公升 120 毫升",displayB:"1 公升 230 毫升",a:{L:2,m:120},b:{L:1,m:230},op:"+",answer:{L:3,m:350},unit:"公升、毫升",goal:"now",change:"more"},
  {title:"水壺補水",q:"水壺原有 3 公升 450 毫升，又加入 200 毫升。現在有多少水？",displayA:"3 公升 450 毫升",displayB:"200 毫升",a:{L:3,m:450},b:{L:0,m:200},op:"+",answer:{L:3,m:650},unit:"公升、毫升",goal:"now",change:"more"},
  {title:"飲料分裝",q:"大瓶有 4 公升 760 毫升，倒出 2 公升 130 毫升後，還剩多少？",displayA:"4 公升 760 毫升",displayB:"2 公升 130 毫升",a:{L:4,m:760},b:{L:2,m:130},op:"−",answer:{L:2,m:630},unit:"公升、毫升",goal:"remaining",change:"less"},
@@ -1056,15 +2059,25 @@ const capacityAppBank = [
  {title:"太空站補給",q:"太空站有 2 公升 560 毫升，又送來 1 公升 780 毫升。現在共有多少？",displayA:"2 公升 560 毫升",displayB:"1 公升 780 毫升",a:{L:2,m:560},b:{L:1,m:780},op:"+",answer:{L:4,m:340},unit:"公升、毫升",goal:"now",change:"more"},
  {title:"農場灌溉",q:"農場水槽有 6 公升 120 毫升，灌溉用掉 2 公升 850 毫升，還剩多少？",displayA:"6 公升 120 毫升",displayB:"2 公升 850 毫升",a:{L:6,m:120},b:{L:2,m:850},op:"−",answer:{L:3,m:270},unit:"公升、毫升",goal:"remaining",change:"less"},
  {title:"飲料調配",q:"先倒入 1 公升 275 毫升，再倒入 2 公升 825 毫升。總共多少？",displayA:"1 公升 275 毫升",displayB:"2 公升 825 毫升",a:{L:1,m:275},b:{L:2,m:825},op:"+",answer:{L:4,m:100},unit:"公升、毫升",goal:"now",change:"more"},
- {title:"清洗器材",q:"清洗器材原有 5 公升 40 毫升，用掉 2 公升 680 毫升，還剩多少？",displayA:"5 公升 40 毫升",displayB:"2 公升 680 毫升",a:{L:5,m:40},b:{L:2,m:680},op:"−",answer:{L:2,m:360},unit:"公升、毫升",goal:"remaining",change:"less"}
-
+ {title:"清洗器材",q:"清洗器材原有 5 公升 40 毫升，用掉 2 公升 680 毫升，還剩多少？",displayA:"5 公升 40 毫升",displayB:"2 公升 680 毫升",a:{L:5,m:40},b:{L:2,m:680},op:"−",answer:{L:2,m:360},unit:"公升、毫升",goal:"remaining",change:"less"},
+ {title:"餅乾烘焙",q:"做一批餅乾需要 1 公升 200 毫升的牛奶，已經倒入 750 毫升，還需要多少牛奶？",displayA:"1 公升 200 毫升",displayB:"750 毫升",a:{L:1,m:200},b:{L:0,m:750},op:"−",answer:{L:0,m:450},unit:"公升、毫升",goal:"need",change:"less",hint:"總共需要的牛奶，扣掉已經倒入的部分。"},
+ {title:"每日飲水紀錄",q:"小安今天建議攝取 1 公升 500 毫升的水，目前已喝了 860 毫升，還差多少才達到目標？",displayA:"1 公升 500 毫升",displayB:"860 毫升",a:{L:1,m:500},b:{L:0,m:860},op:"−",answer:{L:0,m:640},unit:"公升、毫升",goal:"need",change:"less",hint:"目標飲水量減去已經喝下的水量。"},
+ {title:"植物實驗觀察",q:"自然課進行植物生長實驗，甲盆每天澆 350 毫升水，乙盆每天澆 420 毫升水，兩盆一天共用多少水？",displayA:"350 毫升",displayB:"420 毫升",a:{L:0,m:350},b:{L:0,m:420},op:"+",answer:{L:0,m:770},unit:"公升、毫升",goal:"now",change:"more",hint:"兩盆植物用水量合起來，要把兩個容量相加。"},
+ {title:"魚缸換水",q:"魚缸原有 3 公升 250 毫升的水，換水時倒掉 1 公升 780 毫升，魚缸還剩多少水？",displayA:"3 公升 250 毫升",displayB:"1 公升 780 毫升",a:{L:3,m:250},b:{L:1,m:780},op:"−",answer:{L:1,m:470},unit:"公升、毫升",goal:"remaining",change:"less",hint:"倒掉的水要從原有水量中扣除，注意毫升不夠減時要借位。"},
+ {title:"科學觀察調配",q:"做簡單的密度觀察實驗，先量取 680 毫升的水，再加入 540 毫升，總共有多少毫升？",displayA:"680 毫升",displayB:"540 毫升",a:{L:0,m:680},b:{L:0,m:540},op:"+",answer:{L:1,m:220},unit:"公升、毫升",goal:"now",change:"more",hint:"先把毫升相加，超過1000毫升要換成公升。"},
+ {title:"雨量收集",q:"雨量觀測桶收集到 2 公升 100 毫升的雨水，之後又收集到 950 毫升，總共收集多少雨水？",displayA:"2 公升 100 毫升",displayB:"950 毫升",a:{L:2,m:100},b:{L:0,m:950},op:"+",answer:{L:3,m:50},unit:"公升、毫升",goal:"now",change:"more",hint:"把兩次收集的雨水相加，毫升滿1000要進位。"},
+ {title:"動物飲水",q:"動物照護員準備 4 公升 300 毫升的飲水，動物喝掉 1 公升 850 毫升，還剩多少水？",displayA:"4 公升 300 毫升",displayB:"1 公升 850 毫升",a:{L:4,m:300},b:{L:1,m:850},op:"−",answer:{L:2,m:450},unit:"公升、毫升",goal:"remaining",change:"less",hint:"喝掉的水要扣除，毫升不夠減時先向公升借位。"}
 ];
 const convertBank = [
  {q:"3 公升等於幾毫升？",answer:3000,unit:"毫升",hint:"1公升等於1000毫升。"},
  {q:"2500 毫升等於幾公升幾毫升？",answer:2,extraAnswer:500,unit:"公升",hint:"1000毫升可以換成1公升，剩下的毫升再寫出來。"},
  {q:"2 公升 80 毫升，一共是多少毫升？",answer:2080,unit:"毫升",hint:"先把2公升換成毫升，再加上80毫升。"},
  {q:"5000 毫升等於幾公升？",answer:5,unit:"公升",hint:"每1000毫升可以換成1公升。"},
- {q:"1 公升 350 毫升等於幾毫升？",answer:1350,unit:"毫升",hint:"1公升先換成1000毫升。"}
+ {q:"1 公升 350 毫升等於幾毫升？",answer:1350,unit:"毫升",hint:"1公升先換成1000毫升。"},
+ {q:"4 公升 50 毫升等於幾毫升？",answer:4050,unit:"毫升",hint:"50 毫升只有十位和個位，百位要補 0。"},
+ {q:"3005 毫升等於幾公升幾毫升？",answer:3,extraAnswer:5,unit:"公升",hint:"3000 毫升是 3 公升，剩下 5 毫升。"},
+ {q:"6 公升等於幾毫升？",answer:6000,unit:"毫升",hint:"1 公升＝1000 毫升。"},
+ {q:"1700 毫升等於幾公升幾毫升？",answer:1,extraAnswer:700,unit:"公升",hint:"千位數就是公升，後面是毫升。"}
 ];
 const compareBank = [
  {q:"1 公升 250 毫升 − 500 毫升",left:"1L250mL − 500mL",right:"500mL",relation:">",hint:"先算左邊：1L250mL－500mL＝750mL，再比較750和500。"},
@@ -1080,32 +2093,52 @@ const compareBank = [
  {q:"900 毫升和 1 公升",left:"900mL",right:"1L",relation:"<",hint:"1L等於1000mL。"},
  {q:"哪一個容量比較大？",opts:["2公升","1800毫升"],answer:"2公升",hint:"先把兩個容量換成相同單位再比較。"},
  {q:"哪一個容量比較小？",opts:["950毫升","1公升"],answer:"950毫升",hint:"1公升等於1000毫升。"},
- {q:"由小到大排列：",order:["800毫升","2公升","1500毫升"],answer:["800毫升","1500毫升","2公升"],hint:"先把公升換成毫升，再依照數量排序。"}
+ {q:"由小到大排列：",order:["800毫升","2公升","1500毫升"],answer:["800毫升","1500毫升","2公升"],hint:"先把公升換成毫升，再依照數量排序。"},
+ {q:"4 公升 40 毫升和 4400 毫升",left:"4L40mL",right:"4400mL",relation:"<",hint:"4L40mL 是 4040mL，比 4400mL 小。"},
+ {q:"5 公升和 5000 毫升",left:"5L",right:"5000mL",relation:"=",hint:"單位換算後一樣大。"},
+ {q:"哪一個容量最適合裝一杯牛奶？",opts:["250毫升","5公升"],answer:"250毫升",hint:"5 公升像大桶水，一杯牛奶大約 250 毫升。"},
+ {q:"由小到大排列：",order:["1公升50毫升","900毫升","2公升"],answer:["900毫升","1公升50毫升","2公升"],hint:"先統一換成毫升再排。"}
 ];
 const state = {mode:"story",index:0,correct:0,attempts:0,stars:load("space_stars",0),xp:load("space_xp",0),logs:load("space_logs",[]),storyLog:load("space_story_log_v9",[]),answered:false,bank:[],current:null,appPlaced:[null,null],appChosenOp:"+",appSelected:null};
 let regroupMode=load("capacity_regroup_mode","both");
 function load(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch{return d}}
 function save(){localStorage.setItem("space_stars",JSON.stringify(state.stars));localStorage.setItem("space_xp",JSON.stringify(state.xp));localStorage.setItem("space_logs",JSON.stringify(state.logs.slice(-300)));localStorage.setItem("space_story_log_v9",JSON.stringify(state.storyLog.slice(-300)))}
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+// V61: 亂數洗牌抽題器（整輪不重複，洗完再進下一輪，避免相鄰兩題重複）
+const decks = Object.create(null);
+function pickFromDeck(key, list) {
+  if (!Array.isArray(list) || list.length === 0) return null;
+  if (!decks[key] || decks[key].pos >= decks[key].order.length) {
+    const prevLast = decks[key]?.order?.length ? decks[key].order[decks[key].order.length - 1] : -1;
+    const order = shuffle(list.map((_, i) => i));
+    if (order.length > 1 && order[0] === prevLast) {
+      const tmp = order[0]; order[0] = order[1]; order[1] = tmp;
+    }
+    decks[key] = { order, pos: 0 };
+  }
+  const idx = decks[key].order[decks[key].pos++];
+  return list[idx];
+}
+
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function setMode(mode){
  if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null}
  $("#winModal").classList.remove("show");
  state.mode=mode;state.index=0;state.answered=false;
- const modeNames={story:"故事應用題",jug:"量杯讀刻度",convert:"單位換算",compare:"比較排序",parent:"學習紀錄"};
+ const modeNames={story:"故事應用題",calc:"容量計算",jug:"量杯讀刻度",convert:"單位換算",compare:"比較排序",parent:"學習紀錄"};
  $("#modeTitle").textContent=modeNames[mode]||"";
  document.querySelectorAll(".side-item").forEach(t=>t.classList.toggle("active",t.dataset.mode===mode));
  render();
 }
 function updateProgress(){
- const totals={story:getStoryPracticeBank().length,jug:5,convert:convertBank.length,compare:compareBank.length,parent:0};
+ const totals={story:getStoryPracticeBank().length,calc:calcBank.length,jug:jugBank.length,convert:convertBank.length,compare:compareBank.length,parent:0};
  const total=totals[state.mode]??0;
  $("#progressText").textContent=total?`${Math.min(state.index+1,total)} / ${total} 題`:"學習紀錄";
  $("#progressBar").style.width=total?`${Math.min((state.index+1)/total*100,100)}%`:"0%";
 }
 function shell(tag,title,story,body){return `<section class="card"><div class="question-tag">✦ ${tag}</div><h2>${title}</h2><div class="story">${story}</div>${body}</section>`}
 function answerField(unit=""){return `<div class="answer-row"><input class="answer-input" id="answerInput" inputmode="numeric" autocomplete="off" aria-label="答案"><span class="unit">${unit}</span></div>`}
-function feedback(msg,kind="info"){const el=$("#feedback");if(el){el.textContent=msg;el.className=`feedback show ${kind}`}}
+function feedback(msg,kind="info"){const el=$("#feedback");if(el){el.textContent=msg;el.className=`feedback show ${kind}`;colorizeCapacityText()}}
 function record(correct,answer,question,kind){state.attempts++;if(correct){state.correct++;state.stars++;state.xp+=10}else state.xp+=2;state.logs.push({date:new Date().toLocaleString("zh-TW"),kind,question,answer:String(answer),correct});save();updateProgress()}
 function celebrate(){const layer=$("#confetti");layer.innerHTML="";layer.classList.add("show");const colors=["#f5bd4f","#ed78a6","#52c6df","#8c78e8","#55bd91"];for(let i=0;i<95;i++){const p=document.createElement("i");p.className="confetti";p.style.left=Math.random()*100+"%";p.style.background=colors[i%colors.length];p.style.animationDelay=Math.random()*.45+"s";p.style.setProperty("--drift",(Math.random()*220-110)+"px");p.style.transform=`rotate(${Math.random()*180}deg)`;layer.appendChild(p)}setTimeout(()=>layer.classList.remove("show"),2100)}
 let advanceTimer=null;
@@ -1133,21 +2166,39 @@ function getStoryPracticeBank(){
  if(regroupMode==="all")return capacityAppBank.filter(item=>!needsCarry(item)&&!needsBorrow(item));
  return capacityAppBank.filter(item=>needsCarry(item)||needsBorrow(item));
 }
+function addBorrowLockBadges(fields){
+ fields.forEach(field=>{
+  if(field.parentElement.classList.contains("borrow-digit-wrap"))return;
+  const wrap=document.createElement("span");wrap.className="borrow-digit-wrap";
+  const badge=document.createElement("span");badge.className="borrow-lock-icon";
+  badge.setAttribute("aria-hidden","true");badge.textContent="🔒";
+  field.parentNode.insertBefore(wrap,field);
+  wrap.appendChild(field);wrap.appendChild(badge);
+ });
+}
 function renderStory(){
  const practiceBank=getStoryPracticeBank();
- const item=practiceBank[state.index%practiceBank.length];state.current=item;
+ const item=pickFromDeck("story_"+regroupMode, practiceBank);state.current=item;
  const startedAt=Date.now();
  const flow={placeValueCorrect:null,calcCorrect:null,finalAnswerCorrect:null,hints:{reading:0,calculation:0,answer:0},wrongAttempts:0,logged:false};
- let selectedOp=item.op;
- const row=(label,key)=>`<div class="app-entry-row"><span class="app-entry-label">${label}</span><span class="op-placeholder">${key==="second"?`<span class="op-control-wrap"><button type="button" class="op-switch" id="opSwitch" aria-label="切換加減">${selectedOp==="+"?"＋":"－"}</button><small class="op-tap-hint">點我切換</small></span>`:""}</span><input class="digit blank" maxlength="1" inputmode="numeric" pattern="[0-9]*" data-row="${key}" data-pos="L" aria-label="${label} L"><input class="digit blank" maxlength="1" inputmode="numeric" pattern="[0-9]*" data-row="${key}" data-pos="H" aria-label="${label} mL百位"><input class="digit blank" maxlength="1" inputmode="numeric" pattern="[0-9]*" data-row="${key}" data-pos="T" aria-label="${label} mL十位"><input class="digit blank" maxlength="1" inputmode="numeric" pattern="[0-9]*" data-row="${key}" data-pos="O" aria-label="${label} mL個位"></div>`;
+ let selectedOp=null;
+ const operandDigit=(key,pos)=>{
+  const source=key==="first"?item.a:key==="second"?item.b:null;
+  if(!source)return "";
+  if(pos==="L")return source.L?String(source.L):"";
+  if(pos==="H")return String(Math.floor(source.m/100));
+  if(pos==="T")return String(Math.floor(source.m/10)%10);
+  return String(source.m%10);
+ };
+ const row=(label,key)=>`<div class="app-entry-row"><span class="app-entry-label">${label}</span><span class="op-placeholder">${key==="second"?`<span class="operation-pair" role="group" aria-label="選擇加法或減法"><button type="button" class="operation-option add" data-op="+" aria-pressed="false" aria-label="選擇加法">＋</button><button type="button" class="operation-option minus" data-op="−" aria-pressed="false" aria-label="選擇減法">－</button></span>`:""}</span><input class="digit blank" maxlength="1" inputmode="numeric" pattern="[0-9]*" data-row="${key}" data-pos="L" aria-label="${label} L" value="${operandDigit(key,"L")}"><input class="digit blank" maxlength="1" inputmode="numeric" pattern="[0-9]*" data-row="${key}" data-pos="H" aria-label="${label} mL百位" value="${operandDigit(key,"H")}"><input class="digit blank" maxlength="1" inputmode="numeric" pattern="[0-9]*" data-row="${key}" data-pos="T" aria-label="${label} mL十位" value="${operandDigit(key,"T")}"><input class="digit blank" maxlength="1" inputmode="numeric" pattern="[0-9]*" data-row="${key}" data-pos="O" aria-label="${label} mL個位" value="${operandDigit(key,"O")}"></div>`;
  const fmt=(l,m)=>`${l?`<span class="unit-l">${l}公升</span>`:""}${m?`<span class="unit-ml">${m}毫升</span>`:""}`;
  const qHtml=esc(item.q).replace(/(\d+) 公升(?: (\d+) 毫升)?/g,(_,l,m)=>fmt(l,m||0)).replace(/(\d+) 毫升/g,(_,m)=>fmt(0,m));
  const storyPanel=`<section class="story-fixed-panel"><div class="story story-prompt">${qHtml}</div></section>`;
  const answer=item.unit==="毫升"?`<div class="final-answer-line"><strong>答案</strong><label><input class="answer-input" id="appAnswer" inputmode="numeric" autocomplete="off" aria-label="答案"> mL</label></div>`:`<div class="final-answer-line"><strong>答案</strong><label><input class="answer-input" id="appAnswerL" inputmode="numeric" autocomplete="off" aria-label="答案 L"> L</label><label><input class="answer-input" id="appAnswerMl" inputmode="numeric" autocomplete="off" aria-label="答案 mL"> mL</label></div>`;
- const mathPanel=`<section class="story-work-panel"><div class="app-math-panel"><div class="app-entry-head"><span>項目</span><span>符號</span><span class="liter-head">公升（L）</span><span class="ml-head">毫升（mL）</span></div><div class="app-entry-sub"><span></span><span></span><span></span><span>百位</span><span>十位</span><span>個位</span></div><div class="app-entry-row carry-row"><span class="app-entry-label">進／退位</span><span></span>${["L","H","T","O"].map(pos=>`<input class="digit carry-digit" maxlength="1" inputmode="numeric" pattern="[0-9]*" data-row="carry" data-pos="${pos}" aria-label="進退位${pos}">`).join("")}</div>${row("第一個數","first")}${row("第二個數","second")}<div class="app-entry-rule"></div>${row("計算結果","calc")}</div></section>`;
+ const mathPanel=`<section class="story-work-panel"><div class="app-math-panel"><div class="app-entry-head"><span>項目</span><span>符號</span><span class="liter-head">公升（L）</span><span class="ml-head">毫升（mL）</span></div><div class="app-entry-sub"><span></span><span></span><span></span><span>百位</span><span>十位</span><span>個位</span></div><div class="app-entry-row carry-row"><span class="app-entry-label">進／退位</span><span class="borrow-inline"><button type="button" class="borrow-switch" id="borrowToggle" role="switch" aria-checked="false" aria-label="借位開關"><span class="borrow-switch-track"><span class="borrow-switch-knob"></span></span><span class="borrow-switch-label">借位</span></button></span>${["L","H","T","O"].map(pos=>`<input class="digit carry-digit" maxlength="2" inputmode="numeric" pattern="[0-9]*" data-row="carry" data-pos="${pos}" aria-label="進退位${pos}">`).join("")}</div><div class="app-entry-row carry-row carry-row-extra"><span class="app-entry-label">備用標記</span><span></span>${["L","H","T","O"].map(pos=>`<input class="digit carry-digit" maxlength="2" inputmode="numeric" pattern="[0-9]*" data-row="carry2" data-pos="${pos}" aria-label="備用標記${pos}">`).join("")}</div>${row("第一個數","first")}${row("第二個數","second")}<div class="app-entry-rule"></div>${row("計算結果","calc")}</div></section>`;
  const answerPanel=`<section class="story-answer-panel">${answer}<div id="storyFeedback" class="feedback" aria-live="polite"></div><div class="btn-row"><button type="button" class="btn green" id="checkApp">確認答案</button><button type="button" class="btn secondary" id="nextBtn">下一題</button></div></section>`;
  $("#main").innerHTML=`<section class="card story-flow-card">${storyPanel}${mathPanel}${answerPanel}</section>`;
- const msg=(text,good=false)=>{const el=$("#storyFeedback");el.textContent=text;el.className="feedback show "+(good?"good":"try")};
+ const msg=(text,good=false)=>{const el=$("#storyFeedback");el.textContent=text;el.className="feedback show "+(good?"good":"try");colorizeCapacityText()};
  const logStoryAttempt=(correct,placeOK,calcOK,carryOK,answerOK,answerText="")=>{
   const elapsed=Date.now()-startedAt;
   const log={schemaVersion:11,startTime:startedAt,timeSpent:elapsed,placeValueCorrect:placeOK,calcCorrect:calcOK,carryMarkCorrect:carryOK,finalAnswerCorrect:answerOK,question:item.q,answer:answerText,correct,wrongAttempts:flow.wrongAttempts,elapsedSeconds:Math.round(elapsed/1000),loggedAt:new Date().toISOString()};
@@ -1155,12 +2206,50 @@ function renderStory(){
  };
  const readDigits=name=>["L","H","T","O"].map(pos=>document.querySelector(`[data-row="${name}"][data-pos="${pos}"]`).value);
  const toNumber=arr=>{const v=arr.map(x=>x===""?"0":x);return Number(v[0])*1000+Number(v.slice(1).join(""))};
- const opSwitch=$("#opSwitch");if(opSwitch)opSwitch.onclick=()=>{selectedOp=selectedOp==="+"?"−":"+";opSwitch.textContent=selectedOp==="+"?"＋":"－"};
+ const chooseOperation=op=>{
+  selectedOp=op;
+  document.querySelectorAll(".operation-option").forEach(button=>{
+   const active=button.dataset.op===op;
+   button.classList.toggle("selected",active);
+   button.setAttribute("aria-pressed",String(active));
+  });
+  borrowMode=op==="−";
+  syncBorrowMode();
+  borrowToggle.classList.toggle("borrow-unavailable",op!=="−");
+ };
+ document.querySelectorAll(".operation-option").forEach(button=>button.addEventListener("click",()=>chooseOperation(button.dataset.op)));
  const digitInputs=[...document.querySelectorAll(".digit.blank,.carry-digit")];
- const resultOrder=["O","T","H","L"].map(pos=>document.querySelector(`[data-row="calc"][data-pos="${pos}"]`));
+ let borrowMode=false;
+ const borrowToggle=$("#borrowToggle");
+ const borrowableInputs=[...document.querySelectorAll('.digit.blank[data-row="first"],.digit.blank[data-row="second"]')];
+ addBorrowLockBadges(borrowableInputs);
+    const syncBorrowMode=()=>{
+    borrowableInputs.forEach(el=>{
+     el.readOnly=borrowMode;
+     el.classList.toggle("borrow-locked",borrowMode);
+     if(!borrowMode)el.classList.remove("borrow-struck");
+     if(borrowMode)el.blur();
+    });
+    borrowToggle.classList.toggle("is-on",borrowMode);
+    borrowToggle.setAttribute("aria-checked",String(borrowMode));
+    borrowToggle.setAttribute("aria-label",borrowMode?"關閉借位標記":"開啟借位標記");
+   };
+   syncBorrowMode();
+   borrowToggle.classList.toggle("borrow-unavailable",selectedOp!=="−");
+   borrowToggle.onclick=()=>{borrowMode=!borrowMode;syncBorrowMode()};
+   borrowableInputs.forEach(el=>{
+    // 開啟時，點選哪一格，就為該格的原數字畫紅斜線，不把它當作輸入格。
+    el.addEventListener("pointerdown",e=>{if(borrowMode){e.preventDefault();if(el.value)el.classList.toggle("borrow-struck");el.blur()}});
+    el.addEventListener("click",e=>{if(borrowMode){e.preventDefault();if(e.detail===0)if(el.value)el.classList.toggle("borrow-struck");el.blur()}});
+    el.addEventListener("beforeinput",e=>{if(borrowMode)e.preventDefault()});
+    el.addEventListener("keydown",e=>{if(borrowMode){if(e.key===" "||e.key==="Enter")el.value&&el.classList.toggle("borrow-struck");e.preventDefault()}});
+   });
+const resultOrder=["O","T","H","L"].map(pos=>document.querySelector(`[data-row="calc"][data-pos="${pos}"]`));
  digitInputs.forEach((el,i)=>{el.addEventListener("input",()=>{
-   el.value=el.value.replace(/\D/g,"").slice(-1);
+   el.value=el.value.replace(/\D/g,"").slice(["carry","carry2"].includes(el.dataset.row)?-2:-1);
    if(!el.value)return;
+   /* 借位格可輸入兩位數；第一個數字輸入後先不跳格，讓孩子能完成 10。 */
+   if(["carry","carry2"].includes(el.dataset.row)&&el.value.length===1)return;
    if(el.dataset.row==="second"&&el.dataset.pos==="O"){resultOrder[0].focus();return}
    if(el.dataset.row==="calc"){
     const idx=resultOrder.indexOf(el);
@@ -1191,21 +2280,24 @@ function renderStory(){
   const secondOK=toNumber(ss)===item.b.L*1000+item.b.m;
   flow.placeValueCorrect=firstOK&&secondOK;
   const av=item.a.L*1000+item.a.m,bv=item.b.L*1000+item.b.m;
+  if(!selectedOp){msg("先選擇 ＋ 或 －，再確認答案。");return;}
   if(selectedOp!==item.op){
    flow.wrongAttempts++;logStoryAttempt(false,flow.placeValueCorrect,false,null,null);
    msg("請再看一次題目，確認應該使用加法還是減法。");return;
   }
   const computedTotal=item.op==="+"?av+bv:av-bv;
   flow.calcCorrect=toNumber(c)===computedTotal;
+  /* 進位／退位標記僅供孩子自行記錄，不列入作答檢核 */
   const needMark=(item.op==="+"&&item.a.m+item.b.m>=1000)||(item.op==="−"&&item.a.m<item.b.m);
-  const markOK=needMark?carry[0]==="1":null;
+  const isBorrow=item.op==="−"&&item.a.m<item.b.m;
+  const markOK=true;
   if(!flow.placeValueCorrect){
    flow.wrongAttempts++;logStoryAttempt(false,false,flow.calcCorrect,markOK,null);
    msg("請對照題目，檢查 L 和 mL 的數字是否放在正確欄位。");return;
   }
-  if(!flow.calcCorrect||markOK===false){
+  if(!flow.calcCorrect){
    flow.wrongAttempts++;logStoryAttempt(false,true,flow.calcCorrect,markOK,null);
-   msg(markOK===false?"再檢查進位／退位：需要時在 L 欄上方填入 1。":"再檢查直式的計算結果。");return;
+   msg("再檢查直式的計算結果。");return;
   }
   const single=item.unit==="毫升";
   const raw=single?$("#appAnswer").value.trim():($("#appAnswerL").value.trim()!==""&&$("#appAnswerMl").value.trim()!==""?`${$("#appAnswerL").value.trim()},${$("#appAnswerMl").value.trim()}`:"");
@@ -1226,6 +2318,116 @@ function renderStory(){
  };
 }
 
+
+const calcBank=[
+ {title:"容量計算 1",a:1700,b:800,op:"−",answer:900},
+ {title:"容量計算 2",a:2400,b:650,op:"−",answer:1750},
+ {title:"容量計算 3",a:1250,b:850,op:"+",answer:2100},
+ {title:"容量計算 4",a:3000,b:1450,op:"−",answer:1550},
+ {title:"容量計算 5",a:780,b:640,op:"+",answer:1420},
+ {title:"容量計算 6",a:4200,b:1750,op:"−",answer:2450},
+ {title:"容量計算 7",a:1650,b:780,op:"+",answer:2430},
+ {title:"容量計算 8",a:5100,b:2650,op:"−",answer:2450},
+ {title:"容量計算 9",a:1850,b:950,op:"+",answer:2800},
+ {title:"容量計算 10",a:3200,b:1850,op:"−",answer:1350},
+ {title:"容量計算 11",a:2460,b:1780,op:"+",answer:4240},
+ {title:"容量計算 12",a:4000,b:1250,op:"−",answer:2750},
+ {title:"容量計算 13",a:1090,b:2940,op:"+",answer:4030},
+ {title:"容量計算 14",a:5050,b:2680,op:"−",answer:2370}
+];
+  function renderCalc(){
+   const item=pickFromDeck("calc", calcBank);
+   const toParts=n=>({L:Math.floor(n/1000),m:n%1000});
+   const a=toParts(item.a),b=toParts(item.b);
+   const fmt=v=>`${v.L>0?`${v.L} L `:""}${v.m} mL`;
+   const fmtRich=v=>`${v.L>0?`<span class="capacity-l">${v.L} L</span> `:""}<span class="capacity-ml">${v.m} mL</span>`;
+   const row=(label,key)=>`<div class="app-entry-row"><span class="app-entry-label">${label}</span><span class="op-placeholder">${key==="second"?`<span class="operation-pair" role="group" aria-label="選擇加法或減法"><button type="button" class="operation-option add" data-op="+" aria-pressed="false" aria-label="選擇加法">＋</button><button type="button" class="operation-option minus" data-op="−" aria-pressed="false" aria-label="選擇減法">－</button></span>`:""}</span>${["L","H","T","O"].map(pos=>{
+    const num=key==="first"?a:key==="second"?b:null;
+    const digits=num?{L:num.L?String(num.L):"",H:String(Math.floor(num.m/100)),T:String(Math.floor(num.m/10)%10),O:String(num.m%10)}:{};
+    return `<input class="digit blank calc-digit ${num?"operand-filled":""}" maxlength="1" inputmode="numeric" data-row="${key}" data-pos="${pos}" aria-label="${label}${pos}" value="${num?digits[pos]:""}">`;
+   }).join("")}</div>`;
+   const switchHTML=`<button type="button" class="borrow-switch" id="calcBorrowToggle" role="switch" aria-checked="false" aria-label="開啟借位標記"><span class="borrow-switch-label">借位</span><span class="borrow-switch-track"><span class="borrow-switch-knob"></span></span></button>`;
+   const vertical=`<section class="story-work-panel calc-work-panel"><div class="app-math-panel">
+    <div class="app-entry-head"><span>項目</span><span>符號</span><span class="liter-head">公升（L）</span><span class="ml-head">毫升（mL）</span></div>
+    <div class="app-entry-sub"><span></span><span></span><span></span><span>百位</span><span>十位</span><span>個位</span></div>
+    <div class="app-entry-row carry-row"><span class="app-entry-label">進／退位</span><span class="borrow-inline">${switchHTML}</span>${["L","H","T","O"].map(pos=>`<input class="digit carry-digit calc-digit" maxlength="2" inputmode="numeric" data-row="carry" data-pos="${pos}" aria-label="進退位${pos}">`).join("")}</div>
+    <div class="app-entry-row carry-row carry-row-extra"><span class="app-entry-label">備用標記</span><span class="op-placeholder"></span>${["L","H","T","O"].map(pos=>`<input class="digit carry-digit calc-digit" maxlength="2" inputmode="numeric" data-row="carry2" data-pos="${pos}" aria-label="備用標記${pos}">`).join("")}</div>
+    ${row("第一個數","first")}${row("第二個數","second")}<div class="app-entry-rule"></div>${row("計算結果","calc")}
+   </div></section>`;
+   const question=`${fmt(a)} ${item.op} ${fmt(b)} =`;
+   $("#main").innerHTML=`<section class="card story-flow-card calc-flow-card">
+    <div class="calc-question-panel"><h2 class="calc-question-title">${item.title}</h2><div class="calc-equation"><span>${fmtRich(a)}</span><b>${item.op==="+"?"＋":"－"}</b><span>${fmtRich(b)}</span><strong>＝</strong></div></div>
+    ${vertical}
+    <div class="calc-answer final-answer-line"><strong>答案</strong><label><input id="calcL" class="answer-input" inputmode="numeric" aria-label="答案公升"> L</label><label><input id="calcMl" class="answer-input" inputmode="numeric" aria-label="答案毫升"> mL</label></div>
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+    <div class="btn-row"><button type="button" class="btn green" id="checkCalc">確認答案</button><button type="button" class="btn secondary" id="nextCalc">下一題</button></div>
+   </section>`;
+   let selectedOp=null;
+   let borrowMode=false;
+   const toggle=$("#calcBorrowToggle");
+   toggle.classList.toggle("borrow-unavailable",item.op!=="−");
+   const operands=[...document.querySelectorAll('.calc-flow-card .calc-digit[data-row="first"],.calc-flow-card .calc-digit[data-row="second"]')];
+   addBorrowLockBadges(operands);
+   const sync=()=>{
+    operands.forEach(el=>{el.readOnly=borrowMode;el.classList.toggle("borrow-locked",borrowMode);if(!borrowMode)el.classList.remove("borrow-struck");if(borrowMode)el.blur()});
+    toggle.classList.toggle("is-on",borrowMode);toggle.setAttribute("aria-checked",String(borrowMode));toggle.setAttribute("aria-label",borrowMode?"關閉借位標記":"開啟借位標記");
+   };
+   sync();
+   toggle.onclick=()=>{borrowMode=!borrowMode;sync()};
+   document.querySelectorAll(".operation-option").forEach(button=>button.addEventListener("click",()=>{
+    selectedOp=button.dataset.op;
+    document.querySelectorAll(".operation-option").forEach(option=>{
+     const active=option.dataset.op===selectedOp;
+     option.classList.toggle("selected",active);
+     option.setAttribute("aria-pressed",String(active));
+    });
+    borrowMode=selectedOp==="−";
+    toggle.classList.toggle("borrow-unavailable",selectedOp!=="−");
+    sync();
+   }));
+   operands.forEach(el=>{
+    el.addEventListener("pointerdown",e=>{if(borrowMode){e.preventDefault();if(el.value)el.classList.toggle("borrow-struck");el.blur()}});
+    el.addEventListener("click",e=>{if(borrowMode){e.preventDefault();if(e.detail===0)if(el.value)el.classList.toggle("borrow-struck");el.blur()}});
+    el.addEventListener("beforeinput",e=>{if(borrowMode)e.preventDefault()});
+    el.addEventListener("keydown",e=>{if(borrowMode){if(e.key==="Enter"||e.key===" ")el.value&&el.classList.toggle("borrow-struck");e.preventDefault()}});
+   });
+   const digitInputs=[...document.querySelectorAll('.calc-work-panel .calc-digit')];
+   const resultOrder=["O","T","H","L"].map(pos=>document.querySelector(`.calc-work-panel [data-row="calc"][data-pos="${pos}"]`));
+   digitInputs.forEach((el,i)=>{
+    el.addEventListener("input",()=>{
+     if(el.readOnly)return;
+     el.value=el.value.replace(/\D/g,"").slice(["carry","carry2"].includes(el.dataset.row)?-2:-1);
+     if(!el.value)return;
+     if(["carry","carry2"].includes(el.dataset.row)&&el.value.length===1)return;
+     if(el.dataset.row==="second"&&el.dataset.pos==="O"){resultOrder[0].focus();return}
+     if(el.dataset.row==="calc"){const j=resultOrder.indexOf(el);if(j>=0&&resultOrder[j+1]){resultOrder[j+1].focus();return}}
+     const next=digitInputs.slice(i+1).find(x=>!x.readOnly);if(next)next.focus();
+    });
+   });
+   ["#calcL","#calcMl"].forEach(sel=>$(sel).addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"")}));
+   $("#checkCalc").onclick=()=>{
+    if(state.answered)return;
+    if(!selectedOp){feedback("請先選擇 ＋ 或 －。","info");return}
+    if(selectedOp!==item.op){feedback("再看看題目的運算符號，選擇正確的 ＋ 或 －。","try");return}
+    const l=$("#calcL").value.trim(),m=$("#calcMl").value.trim();
+    if(l===""||m===""){feedback("請填寫答案的公升與毫升。","info");return}
+    if(Number(m)>=1000){feedback("毫升欄應小於 1000，請換算成公升。","try");return}
+    const readRow=key=>["L","H","T","O"].map(pos=>document.querySelector(`.calc-work-panel [data-row="${key}"][data-pos="${pos}"]`).value.trim());
+    const toMl=values=>Number(values[0]||0)*1000+Number((values.slice(1).map(v=>v||"0")).join(""));
+    const first=readRow("first"),second=readRow("second"),result=readRow("calc");
+    if(first.every(v=>!v)||second.every(v=>!v)||result.every(v=>!v)){
+     feedback("請先完成直式，再填寫最後答案。","info");return;
+    }
+    const placeOK=toMl(first)===item.a&&toMl(second)===item.b;
+    const calculationOK=toMl(result)===item.answer;
+    const actual=Number(l)*1000+Number(m),finalOK=actual===item.answer;
+    const ok=placeOK&&calculationOK&&finalOK;
+    record(ok,`${l}L${m}mL`,question,"容量計算");
+    if(ok){win();return}
+    feedback(!placeOK?"先檢查第一個數、第二個數的公升和毫升位值。":!calculationOK?"再檢查直式計算結果。":"最後答案與直式結果不一致，請再確認。","try");
+   };
+   $("#nextCalc").onclick=()=>{state.index++;state.answered=false;render()};
+  }
 let jugSvgCounter=0;
 function jugSVG(value,max=1000,step=100,label="量杯"){
  const clipId=`jugClip${++jugSvgCounter}`;
@@ -1244,7 +2446,7 @@ function jugSVG(value,max=1000,step=100,label="量杯"){
  <rect x="${x+3}" y="${waterY}" width="${w-6}" height="${y+h-waterY-3}" fill="#66c8e8" opacity=".82" clip-path="url(#${clipId})"/>
  <line x1="${x+3}" y1="${waterY}" x2="${x+w-3}" y2="${waterY}" stroke="#278dbb" stroke-width="3"/>
  ${marks}
- <text x="${x+w/2}" y="${y+h+24}" text-anchor="middle" font-size="12" fill="#52627d">mL</text>
+ <text x="${x+w/2}" y="${y+h+24}" text-anchor="middle" font-size="12" fill="#2468c9">mL</text>
  </svg>`;
 }
 const jugBank=[
@@ -1252,16 +2454,19 @@ const jugBank=[
  {title:"野餐飲料準備",values:[1000,1000,1000,1000,200],answer:4200,mode:"mixed",hint:"四個滿杯是4000毫升，再加上200毫升。"},
  {title:"火箭基地儲水",values:[1000,1000,1000,400],answer:3400,mode:"mixed",hint:"三個滿杯各是1000毫升，最後再加上400毫升。"},
  {title:"月球探險補水",values:[1000,1000,1000,1000,1000,600],answer:5600,mode:"ml",hint:"先算出五個滿杯，再加上600毫升，答案用毫升表示。"},
- {title:"星際餐廳備料",values:[1000,1000,1000,1000,800],answer:4800,mode:"mixed",hint:"四個滿杯是4000毫升，再加上800毫升。"}
+ {title:"星際餐廳備料",values:[1000,1000,1000,1000,800],answer:4800,mode:"mixed",hint:"四個滿杯是4000毫升，再加上800毫升。"},
+ {title:"校園運動會補水",values:[1000,1000,500,200],answer:2700,mode:"ml",hint:"先算滿杯 2000 毫升，再加上 500 和 200 毫升。"},
+ {title:"植物角澆水任務",values:[1000,700,300],answer:2000,mode:"mixed",hint:"700 毫升加 300 毫升剛好是 1000 毫升（1 公升）。"},
+ {title:"露營飲水桶",values:[1000,1000,1000,1000,900],answer:4900,mode:"ml",hint:"4 個滿杯是 4000 毫升，再加 900 毫升。"}
 ];
 function renderJug(){
- const item=jugBank[state.index%jugBank.length];
+ const item=pickFromDeck("jug", jugBank);
  const jugCards=item.values.map((v,i)=>`<div class="jug-card"><div class="jug">${jugSVG(v,1000,100,`第${i+1}個量杯`)}</div><div class="jug-label">量杯 ${i+1}</div></div>`).join("");
  const answerUI=item.mode==="ml"
-  ? `<div class="final-answer-line"><strong>答案</strong><input class="answer-input" id="jugAnswer" inputmode="numeric" autocomplete="off" aria-label="答案"></div>`
+  ? `<div class="final-answer-line"><strong>答案</strong><input class="answer-input" id="jugAnswer" inputmode="numeric" autocomplete="off" aria-label="答案"><span class="unit-ml">mL</span></div>`
   : `<div class="final-answer-line"><strong>答案</strong><label><input class="answer-input" id="jugL" inputmode="numeric" autocomplete="off" aria-label="答案公升"> 公升</label><label><input class="answer-input" id="jugMl" inputmode="numeric" autocomplete="off" aria-label="答案毫升"> 毫升</label></div>`;
  const q=item.mode==="ml"?"請問所有量杯合起來共有多少毫升？":"請問所有量杯合起來共有幾公升幾毫升？";
- const body=`<div class="measuring-scroll"><div class="measuring-area multi-jugs">${jugCards}</div></div><div class="story">${q}</div>${answerUI}<div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn" id="checkJug">確認答案</button><button class="btn secondary" id="hintBtn">提示</button><button class="btn secondary" id="nextBtn">下一題</button></div>`;
+ const body=`<div class="measuring-scroll"><div class="measuring-area multi-jugs">${jugCards}</div></div><div class="story jug-question">${q}</div>${answerUI}<div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn" id="checkJug">確認答案</button><button class="btn secondary" id="hintBtn">提示</button><button class="btn secondary" id="nextBtn">下一題</button></div>`;
  $("#main").innerHTML=shell("量杯題",item.title,"觀察每個量杯的水面刻度，再計算全部的容量。",body);
  $("#checkJug").onclick=()=>{
   if(state.answered)return;
@@ -1281,14 +2486,21 @@ function renderJug(){
  };
  ["#jugAnswer","#jugL","#jugMl"].forEach(sel=>{const el=$(sel);if(el)el.addEventListener("keydown",e=>{if(e.key==="Enter")$("#checkJug").click()})});
  $("#hintBtn").onclick=()=>feedback(item.hint,"info");
- $("#nextBtn").onclick=()=>{state.index++;render()};
+ $("#nextBtn").onclick=()=>{state.index++;state.answered=false;render()};
 }
 function renderConvert(){
- const item=convertBank[state.index%convertBank.length];
- const body=item.extraAnswer!==undefined
-  ? `<div class="convert-inline-question">${item.q.replace(/等於幾公升幾毫升[？?]?/,`等於 <input class="answer-input inline-answer" id="convertL" inputmode="numeric" autocomplete="off" aria-label="答案公升"> 公升 <input class="answer-input inline-answer" id="convertMl" inputmode="numeric" autocomplete="off" aria-label="答案毫升"> 毫升`)}</div>`
-  : `<div class="convert-inline-question">${item.q.replace(/幾(毫升|公升)/,(_match,unit)=>`<input class="answer-input inline-answer" id="answerInput" inputmode="numeric" autocomplete="off" aria-label="答案"> ${unit}`)}</div>`;
+ const item=pickFromDeck("convert", convertBank);
+ let body="";
+ if(item.extraAnswer!==undefined){
+  const prompt=item.q.replace(/等於幾公升幾毫升[？?]?/,`等於 <input class="answer-input inline-answer" id="convertL" inputmode="numeric" autocomplete="off" aria-label="答案公升"> 公升 <input class="answer-input inline-answer" id="convertMl" inputmode="numeric" autocomplete="off" aria-label="答案毫升"> 毫升`);
+  body=`<div class="convert-inline-question">${prompt}</div>`;
+ }else{
+  const prompt=item.q.replace(/(?:多少|幾)(毫升|公升)/,(_match,unit)=>`<input class="answer-input inline-answer" id="answerInput" inputmode="numeric" autocomplete="off" aria-label="答案"> ${unit}`);
+  const hasInput=prompt.includes('id="answerInput"');
+  body=`<div class="convert-inline-question">${hasInput?prompt:`${item.q} <input class="answer-input inline-answer" id="answerInput" inputmode="numeric" autocomplete="off" aria-label="答案"> ${item.unit}`}</div>`;
+ }
  $("#main").innerHTML=shell("單位換算","公升和毫升變身！","",`${body}<div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn" id="checkBtn">確認答案</button><button class="btn secondary" id="hintBtn">提示</button><button class="btn secondary" id="nextBtn">下一題</button></div>`);
+ const singleUnitAnswer=$("#answerInput");if(singleUnitAnswer)singleUnitAnswer.classList.toggle("answer-liter",item.unit==="公升");
  $("#checkBtn").onclick=()=>{
   if(state.answered)return;
   if(item.extraAnswer!==undefined){
@@ -1301,11 +2513,11 @@ function renderConvert(){
  };
  ["#answerInput","#convertL","#convertMl"].forEach(sel=>{const el=$(sel);if(el)el.addEventListener("keydown",e=>{if(e.key==="Enter")$("#checkBtn").click()})});
  $("#hintBtn").onclick=()=>feedback(item.hint,"info");
- $("#nextBtn").onclick=()=>{state.index++;render()};
+ $("#nextBtn").onclick=()=>{state.index++;state.answered=false;render()};
 }
-function renderCompare(){const item=compareBank[state.index%compareBank.length];if(item.relation){let relation="<";const colorUnits=(v)=>String(v).replace(/(\d+(?:\.\d+)?)L/g,'<span class="compare-l">$1L</span>').replace(/(\d+(?:\.\d+)?)mL/g,'<span class="compare-ml">$1mL</span>');const body=`<div class="compare-equation"><div class="compare-side">${colorUnits(item.left)}</div><div class="compare-symbol-wrap"><button class="compare-toggle" id="relationToggle" aria-label="點擊切換比較符號">&lt;</button><span class="compare-tap-hint">點我切換</span></div><div class="compare-side">${colorUnits(item.right)}</div></div><div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn green" id="checkRelation">確認答案</button><button class="btn secondary" id="nextCompare">下一題</button></div>`;$("#main").innerHTML=shell("容量比大小","選出正確的符號",item.q,body);$("#relationToggle").onclick=()=>{relation=relation==="<"?">":relation===">"?"=":"<";$("#relationToggle").textContent=relation};$("#checkRelation").onclick=()=>{if(state.answered)return;const ok=relation===item.relation;record(ok,relation,item.q,"容量比大小");if(ok)win();else feedback("再把兩邊換成相同單位，比較看看。","try")};$("#nextCompare").onclick=()=>{state.index++;state.answered=false;render()};return}
- if(item.order){const arr=shuffle(item.order);const body=`<p class="sub">請使用上下按鈕，將容量由小到大排列。</p><div class="order-list" id="orderList">${arr.map(v=>`<div class="order-item" data-value="${v}"><button aria-label="往上" class="up">↑</button><button aria-label="往下" class="down">↓</button><b>${v}</b></div>`).join("")}</div><div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn" id="checkOrder">確認排序</button></div>`;$("#main").innerHTML=shell("容量排序","排排看，誰最小？",item.q,body);$("#orderList").onclick=e=>{const row=e.target.closest(".order-item");if(!row)return;const prev=e.target.classList.contains("up")?row.previousElementSibling:e.target.classList.contains("down")?row.nextElementSibling:null;if(prev){if(e.target.classList.contains("up"))row.parentNode.insertBefore(row,prev);else row.parentNode.insertBefore(prev,row)}};$("#checkOrder").onclick=()=>{const vals=[...document.querySelectorAll(".order-item")].map(x=>x.dataset.value);const ok=vals.every((v,i)=>v===item.answer[i]);record(ok,vals.join("、"),item.q,"容量排序");if(ok)win();else feedback(item.hint,"try")};return}
- const body=`<div class="choice-grid">${item.opts.map(o=>`<button class="choice" data-choice="${o}">${o}</button>`).join("")}</div><div id="feedback" class="feedback"></div>`;$("#main").innerHTML=shell("容量比較","哪一個比較符合題目？",item.q,body);document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{if(state.answered)return;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");const val=b.dataset.choice;const ok=val===item.answer;record(ok,val,item.q,"容量比較");if(ok){b.classList.add("correct");win()}else feedback(item.hint,"try")})}
+function renderCompare(){const item=pickFromDeck("compare", compareBank);if(item.relation){let relation="<";const colorUnits=(v)=>String(v).replace(/(\d+(?:\.\d+)?)L/g,'<span class="compare-l">$1L</span>').replace(/(\d+(?:\.\d+)?)mL/g,'<span class="compare-ml">$1mL</span>');const body=`<div class="compare-equation"><div class="compare-side">${colorUnits(item.left)}</div><div class="compare-symbol-wrap"><button class="compare-toggle" id="relationToggle" aria-label="點擊切換比較符號">&lt;</button><span class="compare-tap-hint">點我切換</span></div><div class="compare-side">${colorUnits(item.right)}</div></div><div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn green" id="checkRelation">確認答案</button><button class="btn secondary" id="nextCompare">下一題</button></div>`;$("#main").innerHTML=shell("容量比大小","選出正確的符號",item.q,body);$("#relationToggle").classList.add("rel-less");$("#relationToggle").onclick=()=>{relation=relation==="<"?">":relation===">"?"=":"<";$("#relationToggle").textContent=relation;$("#relationToggle").classList.remove("rel-less","rel-equal","rel-greater");$("#relationToggle").classList.add(relation==="<"?"rel-less":relation===">"?"rel-greater":"rel-equal")};$("#checkRelation").onclick=()=>{if(state.answered)return;const ok=relation===item.relation;record(ok,relation,item.q,"容量比大小");if(ok)win();else feedback("再把兩邊換成相同單位，比較看看。","try")};$("#nextCompare").onclick=()=>{state.index++;state.answered=false;render()};return}
+ if(item.order){const arr=shuffle(item.order);const body=`<p class="sub">請使用上下按鈕，將容量由小到大排列。</p><div class="order-list" id="orderList">${arr.map(v=>`<div class="order-item" data-value="${v}"><button aria-label="往上" class="up">↑</button><button aria-label="往下" class="down">↓</button><b>${v}</b></div>`).join("")}</div><div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn" id="checkOrder">確認排序</button><button class="btn secondary" id="nextOrder">下一題</button></div>`;$("#main").innerHTML=shell("容量排序","排排看，誰最小？",item.q,body);$("#orderList").onclick=e=>{const row=e.target.closest(".order-item");if(!row)return;const prev=e.target.classList.contains("up")?row.previousElementSibling:e.target.classList.contains("down")?row.nextElementSibling:null;if(prev){if(e.target.classList.contains("up"))row.parentNode.insertBefore(row,prev);else row.parentNode.insertBefore(prev,row)}};$("#checkOrder").onclick=()=>{if(state.answered)return;const vals=[...document.querySelectorAll(".order-item")].map(x=>x.dataset.value);const ok=vals.every((v,i)=>v===item.answer[i]);record(ok,vals.join("、"),item.q,"容量排序");if(ok)win();else feedback(item.hint,"try")};$("#nextOrder").onclick=()=>{state.index++;state.answered=false;render()};return}
+ const body=`<div class="choice-grid">${item.opts.map(o=>`<button class="choice" data-choice="${o}">${o}</button>`).join("")}</div><div id="feedback" class="feedback"></div><div class="btn-row"><button class="btn secondary" id="nextChoice">下一題</button></div>`;$("#main").innerHTML=shell("容量比較","哪一個比較符合題目？",item.q,body);document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{if(state.answered)return;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");const val=b.dataset.choice;const ok=val===item.answer;record(ok,val,item.q,"容量比較");if(ok){b.classList.add("correct");win()}else feedback(item.hint,"try")});$("#nextChoice").onclick=()=>{state.index++;state.answered=false;render()}}
 
 function renderVertical(){
  const add=state.index%2===0;
@@ -1417,10 +2629,48 @@ function renderParent(){
  <h3 style="margin-top:22px">各題型表現</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>題型</th><th>作答</th><th>正確率</th></tr></thead><tbody>${rows||"<tr><td colspan='3'>目前尚無紀錄</td></tr>"}</tbody></table></div>
  <h3 style="margin-top:22px">最近作答紀錄</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>時間</th><th>題型</th><th>題目</th><th>結果</th></tr></thead><tbody>${logs||"<tr><td colspan='4'>目前尚無紀錄</td></tr>"}</tbody></table></div>
  <div class="btn-row"><button class="btn" id="exportBtn">匯出完整紀錄 JSON</button><button class="btn secondary" id="resetBtn">清除本機紀錄</button></div><p class="small-note">紀錄保存在目前瀏覽器的本機儲存空間。完整匯出包含一般作答紀錄及故事題學習歷程；清除後無法復原，請先下載備份。</p></section>`;
- $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="space-math-capacity-v10-records.json";a.click();URL.revokeObjectURL(a.href)};
+ $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="space-math-capacity-v61-records.json";a.click();URL.revokeObjectURL(a.href)};
  $("#resetBtn").onclick=()=>{if(confirm("確定清除所有本機學習紀錄嗎？此操作無法復原。")){state.logs=[];state.storyLog=[];state.stars=0;state.xp=0;save();renderParent()}};
 }
-function render(){updateProgress();if(state.mode==="story")renderStory();else if(state.mode==="jug")renderJug();else if(state.mode==="convert")renderConvert();else if(state.mode==="compare")renderCompare();else renderParent()}
+
+  function colorizeCapacityText(){
+   const root=$("#main");if(!root)return;
+   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+   const targets=[];let node;
+   const token=/(?:\d+\s*)?(?:公升|毫升|mL|L)/g;
+   while((node=walker.nextNode())){
+    if(!token.test(node.nodeValue)){token.lastIndex=0;continue}
+    token.lastIndex=0;
+    const p=node.parentElement;
+    if(!p||p.closest(".capacity-l,.capacity-ml,.unit-l,.unit-ml,.compare-l,.compare-ml,.painted-l,.painted-ml,svg,script,style"))continue;
+    targets.push(node);
+   }
+   for(const text of targets){
+    const val=text.nodeValue,frag=document.createDocumentFragment();let last=0;
+    for(const match of val.matchAll(token)){
+     const start=match.index;
+     if(start>last)frag.appendChild(document.createTextNode(val.slice(last,start)));
+     const wrap=document.createElement("span");
+     wrap.className=/(?:公升|L)$/.test(match[0])?"painted-l":"painted-ml";
+     wrap.textContent=match[0];frag.appendChild(wrap);last=start+match[0].length;
+    }
+    if(last<val.length)frag.appendChild(document.createTextNode(val.slice(last)));
+    text.replaceWith(frag);
+   }
+  }
+
+  function render(){
+ updateProgress();
+ const main=$("#main");
+ if(main)main.dataset.mode=state.mode;
+ if(state.mode==="story")renderStory();
+ else if(state.mode==="calc")renderCalc();
+ else if(state.mode==="jug")renderJug();
+ else if(state.mode==="convert")renderConvert();
+ else if(state.mode==="compare")renderCompare();
+ else renderParent();
+ colorizeCapacityText();
+}
 function syncRegroupSwitch(){
  const btn=$("#regroupSwitch");if(!btn)return;
  const on=regroupMode!=="all";
@@ -1431,7 +2681,8 @@ function syncRegroupSwitch(){
 $("#regroupSwitch").addEventListener("click",()=>{
  regroupMode=regroupMode==="all"?"both":"all";
  saveRegroupMode();syncRegroupSwitch();
- if(state.mode==="story"){state.index=0;state.answered=false;renderStory();updateProgress()}
+ if(state.mode==="story"){state.index=0;state.answered=false;renderStory();updateProgress();colorizeCapacityText()}
+ else if(state.mode==="calc"){state.answered=false;renderCalc();updateProgress();colorizeCapacityText()}
 });
 syncRegroupSwitch();
 $("#tabs").addEventListener("click",e=>{const t=e.target.closest(".side-item");if(t)setMode(t.dataset.mode)});
@@ -1455,3 +2706,5 @@ render();
 </script>
 </body>
 </html>
+math3_v61.html
+目前顯示的是「math3_v61.html」。
