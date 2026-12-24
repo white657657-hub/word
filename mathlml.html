@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b3d">
-<title>太空數學冒險｜容量補給站 V91</title>
+<title>太空數學冒險｜容量補給站 V92</title>
 <style>
 :root{
   --navy:#101b3d;--navy2:#192952;--panel:#ffffff;--ink:#17213d;--muted:#64708a;
@@ -363,6 +363,33 @@ footer{color:#d7e2f8;text-align:center;font-size:13px;padding:10px 4px 0}
 .scale-mini{font-size:17px;font-weight:900;color:#1e3557;display:inline-flex;align-items:center;gap:6px;margin-bottom:4px}
 @keyframes olyPopIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 
+
+/* Interactive Line Segment Filling (V93 - integrated from oly_line_v72) */
+.key-red{color:#dc2626;font-weight:900}
+.oly-seg.pick{cursor:pointer;font-family:inherit;border-radius:8px;min-height:38px;transition:transform .12s ease,filter .12s ease,opacity .2s ease}
+.oly-seg.pick:hover:not(:disabled){filter:brightness(.95);transform:translateY(-1px)}
+.oly-seg.pick:active:not(:disabled){transform:scale(.96)}
+.oly-seg.pick.struck{opacity:.38;text-decoration:line-through;background:#e5e7eb;border-color:#cbd5e1;color:#64748b}
+.oly-seg.pick:disabled{cursor:default}
+.prac-input[type=number]::-webkit-inner-spin-button,
+.prac-input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.prac-input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.line-eq-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font-size:20px;font-weight:900;color:#1f3b68;margin:10px auto}
+.line-slot{display:inline-flex;align-items:center;justify-content:center;min-width:68px;height:44px;border:2px dashed #93c5fd;border-radius:10px;background:#fff;color:#94a3b8;font-size:15px;font-weight:850;padding:0 10px}
+.line-slot.filled-p400{border:2px solid #f59e0b;background:#fef3c7;color:#92400e;font-size:18px}
+.line-slot.filled-p600{border:2px solid #f87171;background:#fee2e2;color:#991b1b;font-size:18px}
+.line-kept-box{background:#f8fbff;border:1.5px solid #dce6f4;border-radius:14px;padding:10px 14px;margin:10px auto;max-width:560px;font-size:16px;font-weight:800;color:#334155}
+.line-sort-list{display:flex;flex-direction:column;gap:8px;max-width:340px;margin:10px auto}
+.line-sort-row{display:flex;align-items:center;gap:10px;border:2px solid #dce4f1;border-radius:12px;padding:6px 10px;background:#fff}
+.line-sort-row button{border:0;border-radius:9px;background:#edf3fc;color:#315c9a;font-weight:900;min-width:42px;min-height:40px;padding:6px 10px}
+.line-sort-row button:disabled{opacity:.35;cursor:default}
+.line-sort-row strong{font-size:20px;color:#173b68;flex:1;text-align:center}
+.line-sub-badge{display:inline-block;background:#eef3fa;color:#38527a;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:900;margin-bottom:6px}
+.line-opt-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px auto}
+.line-opt-btn{border:2px solid #93c5fd;background:#fff;color:#1e40af;border-radius:12px;padding:9px 18px;font-size:17px;font-weight:900;min-width:86px;min-height:44px}
+.line-opt-btn.selected{background:#2864dc;border-color:#2864dc;color:#fff}
+.line-step-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+
 /* Olympiad teaching and practice: shared visual language */
 .oly-teach .oly-open-area{width:100%}
 .oly-teach .oly-step-title{margin-top:12px}
@@ -407,6 +434,7 @@ footer{color:#d7e2f8;text-align:center;font-size:13px;padding:10px 4px 0}
  .sim-act-btn{padding:8px 10px;font-size:14px}
  .oly-ctrl-bar .btn{min-width:0;flex:1 1 42%;padding:10px 10px;font-size:15px}
 }
+ .teach-direction{margin:10px auto;padding:12px 20px;max-width:240px;border:2px solid #2563eb;border-radius:18px;background:#eff6ff;color:#1d4ed8;font-weight:900;text-align:center}.teach-direction.reverse{border-color:#16a34a;background:#f0fdf4;color:#15803d}
 </style>
 </head>
 <body>
@@ -433,7 +461,7 @@ footer{color:#d7e2f8;text-align:center;font-size:13px;padding:10px 4px 0}
   </aside>
   <div class="workspace-main">
    <main id="main"></main>
-   <footer>太空補給站 V91・慢慢想、仔細看，每一次修正都是成長。</footer>
+   <footer>太空補給站 V92・慢慢想、仔細看，每一次修正都是成長。</footer>
   </div>
  </div>
 </div>
@@ -603,7 +631,7 @@ function setMode(mode){
  if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null}
  $("#winModal").classList.remove("show");
  state.mode=mode;state.index=0;state.answered=false;
-   if(mode==="olympiad"){olyIndex=Math.floor(Math.random()*olympiadBank.length);olyStep=-1;olyPracIndex=Math.floor(Math.random()*5);simLevelIdx=Math.floor(Math.random()*simLevels.length);lineIdx=Math.floor(Math.random()*lineBank.length);netIdx=Math.floor(Math.random()*netBank.length);trapIdx=Math.floor(Math.random()*trapBank.length);scaleIdx=Math.floor(Math.random()*scaleBank.length);simA=0;simB=0;simSteps=0;lineS1Done=false;netPicked=[];netDirDone=false;trapStruck=[];scaleS1Done=false;scaleS2Done=false;}
+   if(mode==="olympiad"){olyIndex=Math.floor(Math.random()*olympiadBank.length);olyStep=-1;olyPracIndex=Math.floor(Math.random()*5);simLevelIdx=Math.floor(Math.random()*simLevels.length);lineIdx=Math.floor(Math.random()*lineBank.length);netIdx=Math.floor(Math.random()*netBank.length);trapIdx=Math.floor(Math.random()*trapBank.length);scaleIdx=Math.floor(Math.random()*scaleBank.length);simA=0;simB=0;simSteps=0;lineS1Done=false;initLineSub(lineBank[lineIdx]);netPicked=[];netDirDone=false;trapStruck=[];scaleS1Done=false;scaleS2Done=false;}
  const modeNames={story:"故事應用題",calc:"容量計算",jug:"量杯讀刻度",convert:"單位換算",compare:"比較排序",olympiad:"奧數挑戰",parent:"學習紀錄"};
  $("#modeTitle").textContent=modeNames[mode]||"";
  document.querySelectorAll(".side-item").forEach(t=>t.classList.toggle("active",t.dataset.mode===mode));
@@ -1165,6 +1193,33 @@ let teachReveal = false;
 let simLevelIdx = 0, simA = 0, simB = 0, simSteps = 0, simCleared = load("v75_sim_cleared", {});
 let simLast = "點選上方水龍頭裝水，或直接按下方按鈕倒水！";
 let lineIdx = 0, lineS1Done = false, lineCleared = {};
+let lineSub = 0, lineSort = [], lineChoice = "", lineVal = "", lineVal2 = "", lineRemoved = [], lineSubStep2 = 0, lineSubStep3 = 0, lineSubStep4 = 0, lineKept = null;
+function initLineSub(q) {
+  lineSub = 0; lineChoice = ""; lineVal = ""; lineVal2 = ""; lineRemoved = []; lineKept = null;
+  lineSort = q.bars.map(b => b.name);
+  for (let i = lineSort.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [lineSort[i], lineSort[j]] = [lineSort[j], lineSort[i]];
+  }
+}
+function parseLineMeta(q) {
+  const names = q.bars.map(b => b.name); // sorted least -> most
+  const totalMatch = q.title.match(/共有\s*(\d+)\s*毫升/);
+  const total = totalMatch ? Number(totalMatch[1]) : (q.step1Ans + q.bars.reduce((s, b) => s + b.segs.filter(g => g.extra).reduce((a, g) => a + Number(g.text.replace(/[^\d]/g, "")), 0), 0));
+  const extras = [];
+  q.bars.forEach((b, bi) => {
+    b.segs.forEach((g, gi) => {
+      if (g.extra) {
+        extras.push({ id: `${b.name}_${gi}`, name: b.name, cls: g.cls, val: Number(g.text.replace(/[^\d]/g, "")), label: g.text });
+      }
+    });
+  });
+  const count = q.bars.length;
+  const baseVal = Math.round(q.step1Ans / count);
+  const diffEB = extras.find(e => e.name === names[1]);
+  const diffAE = count === 3 ? extras.filter(e => e.name === names[2])[1] : null;
+  return { names, total, extras, count, baseVal, diffEB, diffAE };
+}
 let netIdx = 0, netPicked = [], netDirDone = false, netCleared = {};
 let trapIdx = 0, trapStruck = [], trapCleared = {};
 let scaleIdx = 0, scaleS1Done = false, scaleS2Done = false, scaleCleared = {};
@@ -1194,7 +1249,8 @@ function teachVisual(item,html,step){
  if(item.id!==1)return html;
  const values=[[0,0],[5,0],[2,3],[2,0],[0,2],[5,2],[4,3]];
  const pair=values[step+1]||values[0];
- return `<div class="oly-target-badge">🎯 目標：量出剛好 4 公升</div>${teachBucketVisual(...pair)}`;
+ const arrow = step===1 ? '<div class="teach-direction">倒到小桶 →</div>' : step===4 ? '<div class="teach-direction reverse">← 倒到大桶</div>' : '';
+ return `<div class="oly-target-badge">🎯 目標：量出剛好 4 公升</div>${teachBucketVisual(...pair)}${arrow}`;
 }
 function renderOlyTeach() {
   const item = olympiadBank[olyIndex];
@@ -1210,9 +1266,9 @@ function renderOlyTeach() {
         <div class="oly-step-badge">先學一題｜${esc(item.tag)}</div>
         <h2 class="oly-step-title">第 ${item.id} 題：${esc(item.title)}</h2>
         <ul class="oly-cond-list">${condsHtml}<li class="oly-q-ask">${esc(item.ask)}</li></ul>
-        <div class="oly-visual">${teachVisual(item,item.introDiagram,-1)}</div>
+        <div class="oly-visual">${item.id===1 ? teachVisual(item,item.introDiagram,-1) : `<div class="oly-step-badge">先讀題、想一想，完成預測後再一起畫圖。</div>`}</div>
         <div class="oly-predict-box"><div class="oly-predict-q">🤔 ${esc(p.q)}</div><div class="oly-predict-opts">${optsHtml}</div><div class="oly-predict-fb" id="olyPredictFb"></div></div>
-        <div class="btn-row" style="justify-content:center;margin-top:12px"><button type="button" class="btn green" id="olyStartBtn">一步一步看解法 →</button></div>
+        <div class="btn-row" style="justify-content:center;margin-top:12px"><button type="button" class="btn green" id="olyStartBtn">開始一步一步操作 →</button></div>
       </div>`;
   }
   const s = item.steps[olyStep];
@@ -1327,13 +1383,102 @@ function renderOlyPractice() {
     </div>`;
   } else if (olyPracIndex === 1) {
     const q = lineBank[lineIdx];
-    const barsHtml = q.bars.map(b => `<div class="oly-bar-row"><span class="oly-bar-name">${b.name}</span><div class="oly-bar-track">${b.segs.map(s => `<div class="oly-seg ${s.cls} ${s.extra && lineS1Done ? "removed" : ""}">${s.text}</div>`).join("")}</div></div>`).join("");
+    const meta = parseLineMeta(q);
+    if (!lineSort.length || lineSort.length !== meta.count) initLineSub(q);
+    const totalSteps = meta.count === 3 ? 6 : 5;
+    const isPicking = lineSub === (meta.count === 3 ? 3 : 2);
+    const barsToShow = lineSub === 0 ? [] : lineSub === 1 ? meta.names.slice(0, 2) : meta.names;
+    const barsHtml = barsToShow.map(name => {
+      const b = q.bars.find(x => x.name === name);
+      if (!b) return "";
+      const segsHtml = b.segs.map((s, gi) => {
+        if (!s.extra) {
+          const baseLabel = lineSub >= (meta.count === 3 ? 4 : 3) ? `${meta.baseVal}` : s.text;
+          return `<div class="oly-seg ${s.cls}">${baseLabel}</div>`;
+        }
+        const eid = `${b.name}_${gi}`;
+        const picked = lineRemoved.includes(eid);
+        if (isPicking) {
+          return `<button type="button" class="oly-seg ${s.cls} pick ${picked ? "struck" : ""}" data-line-cut="${eid}">${s.text.replace("＋", "")}</button>`;
+        }
+        return `<div class="oly-seg ${s.cls} ${picked || lineS1Done ? "removed" : ""}">${s.text}</div>`;
+      }).join("");
+      return `<div class="oly-bar-row"><span class="oly-bar-name">${b.name}</span><div class="oly-bar-track">${segsHtml}</div></div>`;
+    }).join("");
+
+    let keptHtml = "";
+    if (meta.count === 3 && lineSub === 2 && lineKept) {
+      keptHtml = `<div class="line-kept-box">✅ 已回答：${meta.names[1]}比 <strong>${lineKept.who}</strong> 多 <strong>${lineKept.val}</strong> 毫升</div>`;
+    }
+
+    let stepHtml = "";
+    if (lineSub === 0) {
+      stepHtml = `<div class="line-sub-badge">第 1 步／共 ${totalSteps} 步：誰多誰少？</div>
+        <p class="oly-step-desc" style="margin-bottom:8px">請從水量<span class="key-red">最少排到最多</span>，按 ↑ ↓ 調整。</p>
+        <div class="line-sort-list">${lineSort.map((n, i) => `<div class="line-sort-row"><button type="button" data-lsort-up="${i}" ${i === 0 ? "disabled" : ""}>↑</button><button type="button" data-lsort-dn="${i}" ${i === lineSort.length - 1 ? "disabled" : ""}>↓</button><strong>${n}</strong></div>`).join("")}</div>
+        <div class="line-step-nav"><button type="button" class="btn" id="lCheckSub">檢查答案</button></div>`;
+    } else if (lineSub === 1) {
+      const targetName = meta.names[1];
+      stepHtml = `<div class="line-sub-badge">第 2 步／共 ${totalSteps} 步：${targetName}多多少？</div>
+        <p class="oly-step-desc" style="margin-bottom:8px">${targetName}比誰多？多多少毫升？</p>
+        <div class="line-opt-row">${meta.names.map(n => `<button type="button" class="line-opt-btn ${lineChoice === n ? "selected" : ""}" data-lchoice="${n}">${n}</button>`).join("")}</div>
+        <div class="prac-step-row">多 <input class="prac-input" id="lSubVal" type="number" inputmode="numeric" placeholder="?" value="${lineVal}"> 毫升</div>
+        <div class="line-step-nav"><button type="button" class="btn secondary" id="lPrevSub">← 上一步</button><button type="button" class="btn" id="lCheckSub">檢查答案</button></div>`;
+    } else if (meta.count === 3 && lineSub === 2) {
+      const targetName = meta.names[2];
+      stepHtml = `<div class="line-sub-badge">第 3 步／共 ${totalSteps} 步：${targetName}多多少？</div>
+        ${keptHtml}
+        <p class="oly-step-desc" style="margin-bottom:8px">${targetName}比誰多？多多少毫升？</p>
+        <div class="line-opt-row">${meta.names.map(n => `<button type="button" class="line-opt-btn ${lineChoice === n ? "selected" : ""}" data-lchoice="${n}">${n}</button>`).join("")}</div>
+        <div class="prac-step-row">多 <input class="prac-input" id="lSubVal" type="number" inputmode="numeric" placeholder="?" value="${lineVal}"> 毫升</div>
+        <div class="line-step-nav"><button type="button" class="btn secondary" id="lPrevSub">← 上一步</button><button type="button" class="btn" id="lCheckSub">檢查答案</button></div>`;
+    } else if (isPicking) {
+      const slots = meta.extras.map((_, idx) => {
+        const eid = lineRemoved[idx];
+        if (!eid) return `<span class="line-slot">點上方</span>`;
+        const ex = meta.extras.find(x => x.id === eid);
+        const fcls = ex.cls === "p600" ? "filled-p600" : "filled-p400";
+        return `<span class="line-slot ${fcls}">${ex.val}</span>`;
+      });
+      const extraGuide = meta.count === 3 && meta.diffEB && meta.diffAE
+        ? `<div class="line-kept-box" style="margin-bottom:8px">💡 想一想：${meta.names[2]}比${meta.names[1]}多 <strong>${meta.diffAE.val}</strong>，${meta.names[1]}又比${meta.names[0]}多 <strong>${meta.diffEB.val}</strong>，所以 ${meta.names[2]} 的線段上多出了哪兩段？</div>`
+        : "";
+      stepHtml = `<div class="line-sub-badge">第 ${lineSub + 1} 步／共 ${totalSteps} 步：讓水壺一樣多</div>
+        ${extraGuide}
+        <p class="oly-step-desc" style="margin-bottom:8px">目前共有 ${meta.total} 毫升，請用滑鼠點選線段上<span class="key-red">多出的部分暫時扣掉</span>（會放入算式），再算出剩下的水量。</p>
+        <div class="line-eq-row"><span>${meta.total}</span>${slots.map(s => `<span>－</span>${s}`).join("")}<span>＝</span><input class="prac-input" id="lS1" type="number" inputmode="numeric" placeholder="?" value="${lineVal}"><span>毫升</span></div>
+        <div class="line-step-nav"><button type="button" class="btn secondary" id="lPrevSub">← 上一步</button><button type="button" class="btn" id="lCheck1">檢查第 1 步</button></div>`;
+    } else if (lineSub === (meta.count === 3 ? 4 : 3)) {
+      stepHtml = `<div class="line-sub-badge">第 ${lineSub + 1} 步／共 ${totalSteps} 步：每份是多少？</div>
+        <p class="oly-step-desc" style="margin-bottom:8px"><span class="key-red">暫時扣掉多出的部分</span>後，剩下 ${q.step1Ans} 毫升，平均分成 ${meta.count} 份。</p>
+        <div class="prac-step-row">${q.step1Ans} ÷ <input class="prac-input" id="lSubVal" type="number" inputmode="numeric" placeholder="?" value="${lineVal}"> ＝ <input class="prac-input" id="lSubVal2" type="number" inputmode="numeric" placeholder="?" value="${lineVal2}"> 毫升</div>
+        <div class="line-step-nav"><button type="button" class="btn secondary" id="lPrevSub">← 上一步</button><button type="button" class="btn" id="lCheckSub">檢查答案</button></div>`;
+    } else {
+      const ebVal = meta.diffEB ? meta.diffEB.val : 0;
+      const aeVal = meta.diffAE ? meta.diffAE.val : 0;
+      const midVal = meta.baseVal + ebVal;
+      const guideEq = meta.count === 3
+        ? `<div class="line-kept-box" style="text-align:center;line-height:1.9">
+            <div>🔁 反推算式提示：</div>
+            <div>${meta.names[0]} ＝ <strong>${meta.baseVal}</strong> 毫升</div>
+            <div>${meta.names[1]} ＝ ${meta.baseVal} ＋ ${ebVal} ＝ <strong>${midVal}</strong> 毫升</div>
+            <div>${meta.names[2]} ＝ ${midVal} ＋ ${aeVal} ＝ ？ 毫升</div>
+          </div>`
+        : `<div class="line-kept-box" style="text-align:center;line-height:1.9">
+            <div>🔁 反推算式提示：</div>
+            <div>${meta.names[0]} ＝ <strong>${meta.baseVal}</strong> 毫升</div>
+            <div>${meta.names[1]} ＝ ${meta.baseVal} ＋ ${ebVal} ＝ ？ 毫升</div>
+          </div>`;
+      stepHtml = `<div class="line-sub-badge">第 ${totalSteps} 步／共 ${totalSteps} 步：算出答案</div>
+        ${guideEq}
+        <div class="prac-step-area done"><div class="prac-step-row">${esc(q.step2Text)} <input class="prac-input" id="lS2a" type="number" inputmode="numeric" placeholder="?"> ${esc(q.step2Label2)} <input class="prac-input" id="lS2b" type="number" inputmode="numeric" placeholder="?"> 毫升</div><div class="line-step-nav"><button type="button" class="btn secondary" id="lPrevSub">← 上一步</button><button type="button" class="btn green" id="lCheck2">確認答案</button></div></div>`;
+    }
+
     body = `<div class="oly-open-area">
       <div class="oly-progress-line">第 ${lineIdx + 1} 題 ／ 共 ${lineBank.length} 題（${q.tag}）${lineCleared[lineIdx] ? '<span class="cleared-mark">✓ 已過關</span>' : ""}</div>
       <h3 class="oly-step-title">${esc(q.title)}</h3>
-      <div class="oly-visual">${barsHtml}</div>
-      <div class="prac-step-area ${lineS1Done ? "done" : ""}"><div class="prac-step-row">${esc(q.step1Text)} <input class="prac-input ${lineS1Done ? "ok" : ""}" id="lS1" inputmode="numeric" placeholder="?" value="${lineS1Done ? q.step1Ans : ""}"> 毫升</div><button type="button" class="btn" id="lCheck1">檢查第 1 步</button></div>
-      <div class="prac-step-area ${lineS1Done ? "" : "locked"}"><div class="prac-step-row">${esc(q.step2Text)} <input class="prac-input" id="lS2a" inputmode="numeric" placeholder="?"> ${esc(q.step2Label2)} <input class="prac-input" id="lS2b" inputmode="numeric" placeholder="?"> 毫升</div><button type="button" class="btn green" id="lCheck2">確認答案</button></div>
+      ${barsHtml ? `<div class="oly-visual">${barsHtml}</div>` : ""}
+      ${stepHtml}
       <div class="feedback" id="pracFb"></div>
       ${renderCtrlBar(lineIdx, lineBank.length, !!lineCleared[lineIdx], q.hint)}
     </div>`;
@@ -1454,11 +1599,116 @@ function bindOlyPractice() {
     $("#ctrlNext").onclick = () => { showHint = false; if (simLevelIdx < simLevels.length - 1) { simLevelIdx++; simA = 0; simB = 0; simSteps = 0; simLast = "新題目開始！"; } else { shuffleOlympiadBank(simLevels); simLevelIdx = 0; simA = 0; simB = 0; simSteps = 0; simLast = "新一輪隨機挑戰開始！"; } renderOlympiad(); };
   } else if (olyPracIndex === 1) {
     const q = lineBank[lineIdx];
-    $("#lCheck1").onclick = () => { if (Number($("#lS1").value.trim()) === q.step1Ans) { lineS1Done = true; renderOlympiad(); showFb("第 1 步對了！線段圖多出的部分已劃掉，接著平分吧！", true); } else showFb(q.hint1, false); };
-    $("#lCheck2").onclick = () => { if (Number($("#lS2a").value.trim()) === q.step2A && Number($("#lS2b").value.trim()) === q.step2B) { lineCleared[lineIdx] = true; celebrate(); renderOlympiad(); showFb("🎉 完全答對！按下方「下一題 →」繼續挑戰！", true); } else showFb(q.hint2, false); };
-    $("#ctrlReset").onclick = () => { lineS1Done = false; showHint = false; renderOlympiad(); };
-    $("#ctrlPrev").onclick = () => { if (lineIdx > 0) { lineIdx--; lineS1Done = false; showHint = false; renderOlympiad(); } };
-    $("#ctrlNext").onclick = () => { showHint = false; lineS1Done = false; if (lineIdx < lineBank.length - 1) lineIdx++; else { shuffleOlympiadBank(lineBank); lineIdx = 0; lineCleared = {}; lineS1Done = false; } renderOlympiad(); };
+    const meta = parseLineMeta(q);
+    const isPicking = lineSub === (meta.count === 3 ? 3 : 2);
+    const divStep = meta.count === 3 ? 4 : 3;
+
+    document.querySelectorAll("[data-lsort-up]").forEach(btn => {
+      btn.onclick = () => {
+        const i = Number(btn.dataset.lsortUp);
+        if (i > 0) { [lineSort[i], lineSort[i - 1]] = [lineSort[i - 1], lineSort[i]]; renderOlympiad(); }
+      };
+    });
+    document.querySelectorAll("[data-lsort-dn]").forEach(btn => {
+      btn.onclick = () => {
+        const i = Number(btn.dataset.lsortDn);
+        if (i < lineSort.length - 1) { [lineSort[i], lineSort[i + 1]] = [lineSort[i + 1], lineSort[i]]; renderOlympiad(); }
+      };
+    });
+    document.querySelectorAll("[data-lchoice]").forEach(btn => {
+      btn.onclick = () => {
+        if ($("#lSubVal")) lineVal = $("#lSubVal").value;
+        lineChoice = btn.dataset.lchoice;
+        renderOlympiad();
+      };
+    });
+    document.querySelectorAll("[data-line-cut]").forEach(btn => {
+      btn.onclick = () => {
+        if (!isPicking) return;
+        if ($("#lS1")) lineVal = $("#lS1").value;
+        const eid = btn.dataset.lineCut;
+        lineRemoved = lineRemoved.includes(eid) ? lineRemoved.filter(x => x !== eid) : [...lineRemoved, eid];
+        renderOlympiad();
+      };
+    });
+    if ($("#lSubVal")) $("#lSubVal").oninput = e => { lineVal = e.target.value; };
+    if ($("#lSubVal2")) $("#lSubVal2").oninput = e => { lineVal2 = e.target.value; };
+    if ($("#lS1")) $("#lS1").oninput = e => { lineVal = e.target.value; };
+
+    if ($("#lPrevSub")) {
+      $("#lPrevSub").onclick = () => {
+        if (lineSub > 0) { lineSub--; lineChoice = ""; lineVal = ""; lineVal2 = ""; renderOlympiad(); }
+      };
+    }
+
+    if ($("#lCheckSub")) {
+      $("#lCheckSub").onclick = () => {
+        if (lineSub === 0) {
+          if (lineSort.join("") === meta.names.join("")) {
+            lineSub = 1; lineChoice = ""; lineVal = ""; renderOlympiad();
+            showFb(`排序正確！最少的是 ${meta.names[0]}。`, true);
+          } else {
+            showFb("再看看題目敘述，從最少排到最多喔！", false);
+          }
+        } else if (lineSub === 1) {
+          const wantWho = meta.names[0];
+          const wantVal = meta.diffEB ? meta.diffEB.val : 0;
+          if (lineChoice === wantWho && Number(lineVal) === wantVal) {
+            lineKept = { who: wantWho, val: wantVal };
+            lineSub = 2; lineChoice = ""; lineVal = ""; renderOlympiad();
+            showFb(`答對了！${meta.names[1]}比${wantWho}多 ${wantVal} 毫升。`, true);
+          } else {
+            showFb(`再讀一次題目，看看 ${meta.names[1]} 比誰多、多多少毫升。`, false);
+          }
+        } else if (meta.count === 3 && lineSub === 2) {
+          const wantWho = meta.names[1];
+          const wantVal = meta.diffAE ? meta.diffAE.val : 0;
+          if (lineChoice === wantWho && Number(lineVal) === wantVal) {
+            lineSub = 3; lineChoice = ""; lineVal = ""; renderOlympiad();
+            showFb(`答對了！接著用滑鼠點選線段上多出的部分。`, true);
+          } else {
+            showFb(`再讀一次題目，看看 ${meta.names[2]} 比誰多、多多少毫升。`, false);
+          }
+        } else if (lineSub === divStep) {
+          if (Number(lineVal) === meta.count && Number(lineVal2) === meta.baseVal) {
+            lineS1Done = true;
+            lineSub = divStep + 1; lineVal = ""; lineVal2 = ""; renderOlympiad();
+            showFb(`答對了！每份是 ${meta.baseVal} 毫升，最後算出答案吧！`, true);
+          } else {
+            showFb(`有 ${meta.count} 份一樣多的水，用 ${q.step1Ans} ÷ ${meta.count} 算算看。`, false);
+          }
+        }
+      };
+    }
+
+    if ($("#lCheck1")) {
+      $("#lCheck1").onclick = () => {
+        if (lineRemoved.length < meta.extras.length) {
+          showFb("還有多出的部分沒選完喔，請把線段上多出的色塊都點出來！", false);
+          return;
+        }
+        if (Number($("#lS1").value.trim()) === q.step1Ans) {
+          lineS1Done = true;
+          lineSub = divStep; lineVal = ""; lineVal2 = ""; renderOlympiad();
+          showFb("第 1 步對了！線段圖多出的部分已扣掉，接著平分吧！", true);
+        } else {
+          showFb(q.hint1, false);
+        }
+      };
+    }
+    if ($("#lCheck2")) {
+      $("#lCheck2").onclick = () => {
+        if (Number($("#lS2a").value.trim()) === q.step2A && Number($("#lS2b").value.trim()) === q.step2B) {
+          lineCleared[lineIdx] = true; celebrate(); renderOlympiad();
+          showFb("🎉 完全答對！按下方「下一題 →」繼續挑戰！", true);
+        } else {
+          showFb(q.hint2, false);
+        }
+      };
+    }
+    $("#ctrlReset").onclick = () => { lineS1Done = false; showHint = false; initLineSub(q); renderOlympiad(); };
+    $("#ctrlPrev").onclick = () => { if (lineIdx > 0) { lineIdx--; lineS1Done = false; showHint = false; initLineSub(lineBank[lineIdx]); renderOlympiad(); } };
+    $("#ctrlNext").onclick = () => { showHint = false; lineS1Done = false; if (lineIdx < lineBank.length - 1) lineIdx++; else { shuffleOlympiadBank(lineBank); lineIdx = 0; lineCleared = {}; } initLineSub(lineBank[lineIdx]); renderOlympiad(); };
   } else if (olyPracIndex === 2) {
     const q = netBank[netIdx];
     document.querySelectorAll("[data-net-card]").forEach(btn => { btn.onclick = () => { const i = Number(btn.dataset.netCard); netPicked[i] = !netPicked[i]; renderOlympiad(); }; });
