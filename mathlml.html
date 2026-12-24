@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b3d">
-<title>太空數學冒險｜容量補給站 V92</title>
+<title>太空數學冒險｜容量補給站 V100</title>
 <style>
 :root{
   --navy:#101b3d;--navy2:#192952;--panel:#ffffff;--ink:#17213d;--muted:#64708a;
@@ -461,7 +461,7 @@ footer{color:#d7e2f8;text-align:center;font-size:13px;padding:10px 4px 0}
   </aside>
   <div class="workspace-main">
    <main id="main"></main>
-   <footer>太空補給站 V92・慢慢想、仔細看，每一次修正都是成長。</footer>
+   <footer>太空補給站 V100・慢慢想、仔細看，每一次修正都是成長。</footer>
   </div>
  </div>
 </div>
@@ -1190,22 +1190,22 @@ function shuffleOlympiadBank(bank){for(let i=bank.length-1;i>0;i--){const j=Math
 
 let olyTab = "practice", olyIndex = 0, olyStep = -1, olyPracIndex = 0, showHint = false;
 let teachReveal = false;
-let t2Sub = 0, t2Sort = ['甲','乙','丙'], t2Choice = '', t2Val = '', t2Val2 = '', t2Removed = [], t2Kept = null, t2Done = false;
+let t2Sub = 0, t2Sort = ['甲','乙','丙'], t2Choice = '', t2Val = '', t2Val2 = '', t2Removed = [], t2Kept = null, t2CalcDone = false, t2Done = false;
 let t2AltOpen = false, t2AltPeek = false, t2AltText = "", t2AltSaved = false;
 function initT2() {
-  t2Sub = 0; t2Choice = ''; t2Val = ''; t2Val2 = ''; t2Removed = []; t2Kept = null; t2Done = false; t2AltOpen = false; t2AltPeek = false; t2AltText = ''; t2AltSaved = false;
+  t2Sub = 0; t2Choice = ''; t2Val = ''; t2Val2 = ''; t2Removed = []; t2Kept = null; t2CalcDone = false; t2Done = false; t2AltOpen = false; t2AltPeek = false; t2AltText = ''; t2AltSaved = false;
   t2Sort = ['甲','乙','丙'];
   for (let i = t2Sort.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [t2Sort[i], t2Sort[j]] = [t2Sort[j], t2Sort[i]];
   }
 }
-let simLevelIdx = 0, simA = 0, simB = 0, simSteps = 0, simCleared = load("v75_sim_cleared", {});
+let simLevelIdx = 0, simA = 0, simB = 0, simSteps = 0, simCleared = load("space_sim_cleared_v100", {});
 let simLast = "點選上方水龍頭裝水，或直接按下方按鈕倒水！";
 let lineIdx = 0, lineS1Done = false, lineCleared = {};
-let lineSub = 0, lineSort = [], lineChoice = "", lineVal = "", lineVal2 = "", lineRemoved = [], lineSubStep2 = 0, lineSubStep3 = 0, lineSubStep4 = 0, lineKept = null;
+let lineSub = 0, lineSort = [], lineChoice = "", lineVal = "", lineVal2 = "", lineRemoved = [], lineKept = null, lineCalcDone = false;
 function initLineSub(q) {
-  lineSub = 0; lineChoice = ""; lineVal = ""; lineVal2 = ""; lineRemoved = []; lineKept = null;
+  lineSub = 0; lineChoice = ""; lineVal = ""; lineVal2 = ""; lineRemoved = []; lineKept = null; lineCalcDone = false;
   lineSort = q.bars.map(b => b.name);
   for (let i = lineSort.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -1282,7 +1282,7 @@ function renderOlyTeach() {
       </div>`;
   }
   if (item.id === 2) {
-    const totalSteps = 6;
+    const totalSteps = 7;
     const names = ['丙','乙','甲']; // least -> most
     const extras = [
       { id: 'e400', name: '乙', cls: 'p400', val: 400 },
@@ -1290,9 +1290,9 @@ function renderOlyTeach() {
       { id: 'a600', name: '甲', cls: 'p600', val: 600 }
     ];
     const isPicking = t2Sub === 3;
-    const barsToShow = t2Sub === 0 ? [] : t2Sub === 1 ? ['丙','乙'] : ['丙','乙','甲'];
+    const barsToShow = t2Sub === 0 ? [] : t2Sub <= 2 ? ['丙','乙'] : ['丙','乙','甲'];
     const barsHtml = barsToShow.map(name => {
-      const baseLabel = t2Sub >= 4 ? '1200' : '1 份';
+      const baseLabel = t2Sub >= 5 ? '1200' : '1 份';
       let segs = `<div class="oly-seg base">${baseLabel}</div>`;
       if (name === '乙') {
         const eid = 'e400', picked = t2Removed.includes(eid);
@@ -1308,10 +1308,12 @@ function renderOlyTeach() {
       return `<div class="oly-bar-row"><span class="oly-bar-name">${name}</span><div class="oly-bar-track">${segs}</div></div>`;
     }).join("");
 
-    const dots = Array.from({length: totalSteps}, (_, i) => `<span class="oly-dot ${i < t2Sub ? "done" : i === t2Sub ? "active" : ""}">${i + 1}</span>`).join("");
+    const activeStepIdx = t2Done ? 7 : (t2Sub === 5 && t2CalcDone) ? 6 : t2Sub;
+    const dots = Array.from({length: totalSteps}, (_, i) => `<span class="oly-dot ${i < activeStepIdx ? "done" : i === activeStepIdx ? "active" : ""}">${i + 1}</span>`).join("");
     let stepHtml = "";
     if (t2Sub === 0) {
       stepHtml = `<h3 class="oly-step-title">第 1 步：誰多誰少？</h3>
+        <div class="line-kept-box" style="margin-bottom:8px;text-align:center">先想一想：<strong>誰最少？誰居中？誰最多？</strong></div>
         <p class="oly-step-desc" style="margin-bottom:8px">請從水量<span class="key-red">最少排到最多</span>，按 ↑ ↓ 調整。</p>
         <div class="line-sort-list">${t2Sort.map((n, i) => `<div class="line-sort-row"><button type="button" data-t2-up="${i}" ${i === 0 ? "disabled" : ""}>↑</button><button type="button" data-t2-dn="${i}" ${i === 2 ? "disabled" : ""}>↓</button><strong>${n}</strong></div>`).join("")}</div>
         <div class="line-step-nav"><button type="button" class="btn secondary" id="t2BackToQ">← 回到題目</button><button type="button" class="btn" id="t2Check">檢查答案</button></div>`;
@@ -1339,7 +1341,7 @@ function renderOlyTeach() {
       });
       stepHtml = `<h3 class="oly-step-title">第 4 步：讓三個水壺一樣多</h3>
         <div class="line-kept-box" style="margin-bottom:8px">💡 想一想：甲比乙多 <strong>600</strong>，乙又比丙多 <strong>400</strong>，所以甲的線段上多出了哪兩段？</div>
-        <p class="oly-step-desc" style="margin-bottom:8px">目前共有 5000 毫升，請用滑鼠點選線段上<span class="key-red">多出的部分暫時扣掉</span>（會放入算式），再算出剩下的水量。</p>
+        <p class="oly-step-desc" style="margin-bottom:8px">因為要讓三個水壺<strong>一樣多，才能平均分</strong>，請用滑鼠點選線段上<span class="key-red">多出的部分暫時扣掉</span>（會放入算式），再算出剩下的水量。</p>
         <div class="line-eq-row"><span>5000</span>${slots.map(s => `<span>－</span>${s}`).join("")}<span>＝</span><input class="prac-input" id="t2Val" type="number" inputmode="numeric" placeholder="?" value="${t2Val}"><span>毫升</span></div>
         <p class="small-note" style="margin:6px 0 0">再點一次線段上的色塊可以取消選取。</p>
         <div class="line-step-nav"><button type="button" class="btn secondary" id="t2Prev">← 上一步</button><button type="button" class="btn" id="t2Check">檢查答案</button></div>`;
@@ -1379,7 +1381,13 @@ function renderOlyTeach() {
           <div>乙 ＝ 1200 ＋ 400 ＝ ？ 毫升</div>
           <div>甲 ＝ 乙 ＋ 600 ＝ ？ 毫升</div>
         </div>
-        <div class="prac-step-area done"><div class="prac-step-row">乙 ＝ <input class="prac-input ${t2Done ? 'ok' : ''}" id="t2Val" type="number" inputmode="numeric" placeholder="?" value="${t2Done ? '1600' : t2Val}"> 毫升，甲 ＝ <input class="prac-input ${t2Done ? 'ok' : ''}" id="t2Val2" type="number" inputmode="numeric" placeholder="?" value="${t2Done ? '2200' : t2Val2}"> 毫升</div><div class="line-step-nav"><button type="button" class="btn secondary" id="t2Prev">← 上一步</button><button type="button" class="btn green" id="t2Check">確認答案</button></div></div>
+        <div class="prac-step-area done"><div class="prac-step-row">乙 ＝ <input class="prac-input ${t2CalcDone || t2Done ? 'ok' : ''}" id="t2Val" type="number" inputmode="numeric" placeholder="?" value="${t2CalcDone || t2Done ? '1600' : t2Val}"> 毫升，甲 ＝ <input class="prac-input ${t2CalcDone || t2Done ? 'ok' : ''}" id="t2Val2" type="number" inputmode="numeric" placeholder="?" value="${t2CalcDone || t2Done ? '2200' : t2Val2}"> 毫升</div><div class="line-step-nav"><button type="button" class="btn secondary" id="t2Prev">← 上一步</button><button type="button" class="btn green" id="t2Check" ${t2CalcDone || t2Done ? "disabled" : ""}>確認答案</button></div></div>
+        ${t2CalcDone ? `
+        <div class="line-kept-box" style="margin-top:14px;border:2px solid #93c5fd;background:#eff6ff">
+          <div style="font-weight:900;color:#1e3a8a;margin-bottom:6px">第 7 步：總量驗算（檢查有沒有算對）</div>
+          <div class="prac-step-row" style="margin:6px 0">2200 ＋ 1600 ＋ 1200 ＝ <input class="prac-input ${t2Done ? 'ok' : ''}" id="t2VerifyVal" type="number" inputmode="numeric" placeholder="?" value="${t2Done ? '5000' : ''}"> 毫升</div>
+          <div class="line-step-nav"><button type="button" class="btn green" id="t2VerifyBtn" ${t2Done ? "disabled" : ""}>檢查總量</button></div>
+        </div>` : ""}
         ${doneNav}`;
     }
 
@@ -1460,8 +1468,17 @@ function bindOlyTeach() {
       if (Number(t2Val) === 3 && Number(t2Val2) === 1200) { t2Sub = 5; t2Val = ''; t2Val2 = ''; renderOlympiad(); t2Fb('答對了！每份是 1200 毫升，最後算出丙和甲吧！', true); }
       else t2Fb('有 3 份一樣多的水，用 3600 ÷ 3 算算看。', false);
     } else {
-      if (Number(t2Val) === 1600 && Number(t2Val2) === 2200) { t2Done = true; celebrate(); renderOlympiad(); t2Fb('🎉 完全答對！丙 1200、乙 1600、甲 2200 毫升！', true); }
+      if (Number(t2Val) === 1600 && Number(t2Val2) === 2200) { t2CalcDone = true; renderOlympiad(); t2Fb('乙和甲都算對了！最後做一次總量驗算吧！', true); }
       else t2Fb('再算一次喔：乙＝1200＋400，甲＝乙＋600。', false);
+    }
+  };
+  if ($("#t2VerifyBtn")) $("#t2VerifyBtn").onclick = () => {
+    const v = Number(($("#t2VerifyVal") ? $("#t2VerifyVal").value : "").trim());
+    if (v === 5000) {
+      t2Done = true; celebrate(); renderOlympiad();
+      t2Fb('🎉 驗算成功！2200＋1600＋1200＝5000 毫升，完全符合題目！', true);
+    } else {
+      t2Fb('再加一次看看：2200 ＋ 1600 ＋ 1200 是多少？', false);
     }
   };
   if ($("#t2GoPrac")) $("#t2GoPrac").onclick = () => { olyTab = "practice"; olyPracIndex = 1; showHint = false; renderOlympiad(); };
@@ -1488,7 +1505,7 @@ function bindOlyTeach() {
         attempts: 1, errors: 0, hints: t2AltPeek ? 1 : 0, actions: 1, elapsedSeconds: 0
       });
       if (olyHistory.length > 5000) olyHistory.splice(0, olyHistory.length - 5000);
-      localStorage.setItem("space_olympiad_logs_v89", JSON.stringify(olyHistory));
+      localStorage.setItem("space_olympiad_logs_v100", JSON.stringify(olyHistory));
     } catch (e) { console.warn("alt_method log skipped", e); }
     renderOlympiad();
   };
@@ -1567,13 +1584,13 @@ function renderOlyPractice() {
     if (!lineSort.length || lineSort.length !== meta.count) initLineSub(q);
     const totalSteps = meta.count === 3 ? 6 : 5;
     const isPicking = lineSub === (meta.count === 3 ? 3 : 2);
-    const barsToShow = lineSub === 0 ? [] : lineSub === 1 ? meta.names.slice(0, 2) : meta.names;
+    const barsToShow = lineSub === 0 ? [] : (meta.count === 3 && lineSub <= 2) ? meta.names.slice(0, 2) : (meta.count === 2 && lineSub <= 1) ? [] : meta.names;
     const barsHtml = barsToShow.map(name => {
       const b = q.bars.find(x => x.name === name);
       if (!b) return "";
       const segsHtml = b.segs.map((s, gi) => {
         if (!s.extra) {
-          const baseLabel = lineSub >= (meta.count === 3 ? 4 : 3) ? `${meta.baseVal}` : s.text;
+          const baseLabel = lineSub >= (meta.count === 3 ? 5 : 4) ? `${meta.baseVal}` : s.text;
           return `<div class="oly-seg ${s.cls}">${baseLabel}</div>`;
         }
         const eid = `${b.name}_${gi}`;
@@ -1594,6 +1611,7 @@ function renderOlyPractice() {
     let stepHtml = "";
     if (lineSub === 0) {
       stepHtml = `<div class="line-sub-badge">第 1 步／共 ${totalSteps} 步：誰多誰少？</div>
+        <div class="line-kept-box" style="margin-bottom:8px;text-align:center">先想一想：${meta.count === 3 ? "<strong>誰最少？誰居中？誰最多？</strong>" : "<strong>誰最少？誰最多？</strong>"}</div>
         <p class="oly-step-desc" style="margin-bottom:8px">請從水量<span class="key-red">最少排到最多</span>，按 ↑ ↓ 調整。</p>
         <div class="line-sort-list">${lineSort.map((n, i) => `<div class="line-sort-row"><button type="button" data-lsort-up="${i}" ${i === 0 ? "disabled" : ""}>↑</button><button type="button" data-lsort-dn="${i}" ${i === lineSort.length - 1 ? "disabled" : ""}>↓</button><strong>${n}</strong></div>`).join("")}</div>
         <div class="line-step-nav"><button type="button" class="btn" id="lCheckSub">檢查答案</button></div>`;
@@ -1625,7 +1643,7 @@ function renderOlyPractice() {
         : "";
       stepHtml = `<div class="line-sub-badge">第 ${lineSub + 1} 步／共 ${totalSteps} 步：讓水壺一樣多</div>
         ${extraGuide}
-        <p class="oly-step-desc" style="margin-bottom:8px">目前共有 ${meta.total} 毫升，請用滑鼠點選線段上<span class="key-red">多出的部分暫時扣掉</span>（會放入算式），再算出剩下的水量。</p>
+        <p class="oly-step-desc" style="margin-bottom:8px">因為要讓水壺<strong>一樣多，才能平均分成 ${meta.count} 份</strong>，請用滑鼠點選線段上<span class="key-red">多出的部分暫時扣掉</span>（會放入算式），再算出剩下的水量。</p>
         <div class="line-eq-row"><span>${meta.total}</span>${slots.map(s => `<span>－</span>${s}`).join("")}<span>＝</span><input class="prac-input" id="lS1" type="number" inputmode="numeric" placeholder="?" value="${lineVal}"><span>毫升</span></div>
         <div class="line-step-nav"><button type="button" class="btn secondary" id="lPrevSub">← 上一步</button><button type="button" class="btn" id="lCheck1">檢查第 1 步</button></div>`;
     } else if (lineSub === (meta.count === 3 ? 4 : 3)) {
@@ -1649,9 +1667,18 @@ function renderOlyPractice() {
             <div>${meta.names[0]} ＝ <strong>${meta.baseVal}</strong> 毫升</div>
             <div>${meta.names[1]} ＝ ${meta.baseVal} ＋ ${ebVal} ＝ ？ 毫升</div>
           </div>`;
+      const verifyEqText = meta.count === 3
+        ? `${meta.baseVal + ebVal + aeVal} ＋ ${midVal} ＋ ${meta.baseVal}`
+        : `${midVal} ＋ ${meta.baseVal}`;
       stepHtml = `<div class="line-sub-badge">第 ${totalSteps} 步／共 ${totalSteps} 步：算出答案</div>
         ${guideEq}
-        <div class="prac-step-area done"><div class="prac-step-row">${esc(q.step2Text)} <input class="prac-input" id="lS2a" type="number" inputmode="numeric" placeholder="?"> ${esc(q.step2Label2)} <input class="prac-input" id="lS2b" type="number" inputmode="numeric" placeholder="?"> 毫升</div><div class="line-step-nav"><button type="button" class="btn secondary" id="lPrevSub">← 上一步</button><button type="button" class="btn green" id="lCheck2">確認答案</button></div></div>`;
+        <div class="prac-step-area done"><div class="prac-step-row">${esc(q.step2Text)} <input class="prac-input ${lineCalcDone || lineCleared[lineIdx] ? "ok" : ""}" id="lS2a" type="number" inputmode="numeric" placeholder="?" value="${lineCalcDone || lineCleared[lineIdx] ? q.step2A : ""}"> ${esc(q.step2Label2)} <input class="prac-input ${lineCalcDone || lineCleared[lineIdx] ? "ok" : ""}" id="lS2b" type="number" inputmode="numeric" placeholder="?" value="${lineCalcDone || lineCleared[lineIdx] ? q.step2B : ""}"> 毫升</div><div class="line-step-nav"><button type="button" class="btn secondary" id="lPrevSub">← 上一步</button><button type="button" class="btn green" id="lCheck2" ${lineCalcDone || lineCleared[lineIdx] ? "disabled" : ""}>確認答案</button></div></div>
+        ${lineCalcDone ? `
+        <div class="line-kept-box" style="margin-top:14px;border:2px solid #93c5fd;background:#eff6ff">
+          <div style="font-weight:900;color:#1e3a8a;margin-bottom:6px">總量驗算（檢查有沒有算對）</div>
+          <div class="prac-step-row" style="margin:6px 0">${verifyEqText} ＝ <input class="prac-input ${lineCleared[lineIdx] ? "ok" : ""}" id="lVerifyVal" type="number" inputmode="numeric" placeholder="?" value="${lineCleared[lineIdx] ? meta.total : ""}"> 毫升</div>
+          <div class="line-step-nav"><button type="button" class="btn green" id="lVerifyBtn" ${lineCleared[lineIdx] ? "disabled" : ""}>檢查總量</button></div>
+        </div>` : ""}`;
     }
 
     body = `<div class="oly-open-area">
@@ -1706,7 +1733,26 @@ function renderOlyPractice() {
 }
 
 /* Olympiad telemetry is independent of reward points and never blocks gameplay. */
-const olyHistory=load("space_olympiad_logs_v89",[]);
+const STORAGE_KEYS = {
+  stars: "space_stars",
+  xp: "space_xp",
+  logs: "space_logs",
+  storyLog: "space_story_log_v9",
+  simCleared: "space_sim_cleared_v100",
+  olympiadLogs: "space_olympiad_logs_v100"
+};
+// 一次性遷移舊版 key（v75 / v89 → v100）
+(function migrateLegacyKeys(){
+  try{
+    if(localStorage.getItem(STORAGE_KEYS.simCleared)===null && localStorage.getItem("v75_sim_cleared")!==null){
+      localStorage.setItem(STORAGE_KEYS.simCleared, localStorage.getItem("v75_sim_cleared"));
+    }
+    if(localStorage.getItem(STORAGE_KEYS.olympiadLogs)===null && localStorage.getItem("space_olympiad_logs_v89")!==null){
+      localStorage.setItem(STORAGE_KEYS.olympiadLogs, localStorage.getItem("space_olympiad_logs_v89"));
+    }
+  }catch(e){}
+})();
+const olyHistory=load(STORAGE_KEYS.olympiadLogs,[]);
 const olySessions=new Map();
 const olyNames=["倒水模擬","線段填空","淨變化","劃掉陷阱","天平代換"];
 function olyCurrent(){
@@ -1735,7 +1781,7 @@ function olyLog(event,details={}){
    elapsedSeconds:Math.round((Date.now()-session.started)/1000),...details};
   olyHistory.push(row);
   if(olyHistory.length>5000)olyHistory.splice(0,olyHistory.length-5000);
-  localStorage.setItem("space_olympiad_logs_v89",JSON.stringify(olyHistory));
+  localStorage.setItem("space_olympiad_logs_v100",JSON.stringify(olyHistory));
  }catch(e){console.warn("Olympiad log skipped",e)}
 }
 function olyNewSession(){try{olySessions.delete(olyCurrent().key)}catch{}}
@@ -1767,7 +1813,7 @@ function bindOlyPractice() {
   if ($("#ctrlHint")) $("#ctrlHint").onclick = () => { showHint = !showHint; renderOlympiad(); };
   if (olyPracIndex === 0) {
     const lvl = simLevels[simLevelIdx];
-    const step = (msg) => { simSteps++; simLast = msg; olyLog("action",{stage:"倒水操作",answer:msg,steps:simSteps,large:simA,small:simB}); if (simA === lvl.target || simB === lvl.target) { olyLog("complete",{steps:simSteps,large:simA,small:simB}); if(!simCleared[lvl.id]){try{record(true,`${simSteps} 步`,`倒水 ${lvl.capA}L / ${lvl.capB}L，目標 ${lvl.target}L`,`奧數挑戰／倒水模擬`)}catch(e){console.error("紀錄失敗，但不影響過關",e)}} simCleared[lvl.id] = true; try { localStorage.setItem("v75_sim_cleared", JSON.stringify(simCleared)); } catch {} } renderOlympiad(); if(simA === lvl.target || simB === lvl.target){try{celebrate()}catch(e){console.error("動畫失敗",e)}} };
+    const step = (msg) => { simSteps++; simLast = msg; olyLog("action",{stage:"倒水操作",answer:msg,steps:simSteps,large:simA,small:simB}); if (simA === lvl.target || simB === lvl.target) { olyLog("complete",{steps:simSteps,large:simA,small:simB}); if(!simCleared[lvl.id]){try{record(true,`${simSteps} 步`,`倒水 ${lvl.capA}L / ${lvl.capB}L，目標 ${lvl.target}L`,`奧數挑戰／倒水模擬`)}catch(e){console.error("紀錄失敗，但不影響過關",e)}} simCleared[lvl.id] = true; try { localStorage.setItem("space_sim_cleared_v100", JSON.stringify(simCleared)); } catch {} } renderOlympiad(); if(simA === lvl.target || simB === lvl.target){try{celebrate()}catch(e){console.error("動畫失敗",e)}} };
     $("#faucetA").onclick = () => { simA = lvl.capA; step(`打開水龍頭，大桶裝滿 ${lvl.capA} 公升！`); };
     $("#faucetB").onclick = () => { simB = lvl.capB; step(`打開水龍頭，小桶裝滿 ${lvl.capB} 公升！`); };
     $("#actAtoB").onclick = () => { const move = Math.max(0,Math.min(simA, lvl.capB - simB)); simA -= move; simB += move; step(move > 0 ? `成功倒入小桶 ${move} 公升！大桶剩 ${simA} 公升，小桶有 ${simB} 公升。` : "小桶已經滿了，請先倒掉或倒回大桶。"); };
@@ -1879,10 +1925,21 @@ function bindOlyPractice() {
     if ($("#lCheck2")) {
       $("#lCheck2").onclick = () => {
         if (Number($("#lS2a").value.trim()) === q.step2A && Number($("#lS2b").value.trim()) === q.step2B) {
-          lineCleared[lineIdx] = true; celebrate(); renderOlympiad();
-          showFb("🎉 完全答對！按下方「下一題 →」繼續挑戰！", true);
+          lineCalcDone = true; renderOlympiad();
+          showFb("答案都算對了！最後做一次總量驗算吧！", true);
         } else {
           showFb(q.hint2, false);
+        }
+      };
+    }
+    if ($("#lVerifyBtn")) {
+      $("#lVerifyBtn").onclick = () => {
+        const v = Number(($("#lVerifyVal") ? $("#lVerifyVal").value : "").trim());
+        if (v === meta.total) {
+          lineCleared[lineIdx] = true; celebrate(); renderOlympiad();
+          showFb(`🎉 驗算成功！總量剛好是 ${meta.total} 毫升！按下方「下一題 →」繼續挑戰！`, true);
+        } else {
+          showFb(`再加一次看看，總量是不是原本的 ${meta.total} 毫升呢？`, false);
         }
       };
     }
@@ -1934,7 +1991,7 @@ function bindOlyPractice() {
    <h3 style="margin-top:22px">故事應用題分析</h3><p class="sub">已記錄 ${story.length} 次檢查，平均每次檢查前花 ${avg} 秒。此數字不是整題完成時間。</p>
    <h3>最近 50 次作答</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>時間</th><th>題型</th><th>題目／階段</th><th>孩子答案</th><th>結果</th></tr></thead><tbody>${recent||"<tr><td colspan='5'>目前尚無紀錄</td></tr>"}</tbody></table></div>
    <div class="btn-row"><button class="btn" id="exportBtn">匯出完整紀錄 JSON</button><button class="btn secondary" id="resetBtn">清除本機紀錄</button></div><p class="small-note">正確率以每次提交計算，同題重試也會計入；奧數各步驟分別記錄。紀錄僅存於此瀏覽器，最多保留最近 300 筆。清除後無法復原。</p></section>`;
-   $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="space-math-capacity-v78-records.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+   $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="capacity-learning-v100.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
    $("#resetBtn").onclick=()=>{if(!confirm("確定清除所有本機學習紀錄？此操作無法復原。"))return;state.logs=[];state.storyLog=[];state.stars=0;state.xp=0;save();renderParent()};
   }
 
@@ -2001,8 +2058,8 @@ function renderParent(){
  <div class="btn-row"><button class="btn" id="exportBtn">匯出全部紀錄 JSON</button><button class="btn secondary" id="resetBtn">清除所有本機紀錄</button></div><p class="small-note">資料只保存在此瀏覽器；奧數最多保存最近 5000 筆事件，一般練習最多保存最近 300 筆。換手機、清除瀏覽器資料或無痕模式可能無法保留紀錄。舊版未收集的事件無法回補。</p></section>`;
  $("#logApply").onclick=()=>{const a=$("#logFrom").value,b=$("#logTo").value;if(!a||!b||a>b){$("#logError").textContent="請選擇有效的日期區間（開始日期不可晚於結束日期）。";return}window.parentRangeFrom=a;window.parentRangeTo=b;renderParent()};
  $("#logAll").onclick=()=>{const dates=[...state.logs.map(x=>x.timestamp||x.date),...olyHistory.map(x=>x.timestamp)].map(localDay).filter(Boolean).sort();window.parentRangeFrom=dates[0]||monthKey;window.parentRangeTo=todayKey;renderParent()};
- $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog,olympiad:olyHistory},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="capacity-learning-v90.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
- $("#resetBtn").onclick=()=>{if(!confirm("確定清除所有本機學習紀錄？無法復原。"))return;state.logs=[];state.storyLog=[];state.stars=0;state.xp=0;olyHistory.length=0;olySessions.clear();localStorage.removeItem("space_olympiad_logs_v89");save();renderParent()};
+ $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog,olympiad:olyHistory},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="capacity-learning-v100.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ $("#resetBtn").onclick=()=>{if(!confirm("確定清除所有本機學習紀錄？無法復原。"))return;state.logs=[];state.storyLog=[];state.stars=0;state.xp=0;olyHistory.length=0;olySessions.clear();localStorage.removeItem("space_olympiad_logs_v100");localStorage.removeItem("space_olympiad_logs_v89");localStorage.removeItem("space_sim_cleared_v100");localStorage.removeItem("v75_sim_cleared");simCleared={};save();renderParent()};
 }
 function colorizeCapacityText(){
  if(state.mode==="olympiad")return;
