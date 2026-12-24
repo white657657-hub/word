@@ -1190,6 +1190,16 @@ function shuffleOlympiadBank(bank){for(let i=bank.length-1;i>0;i--){const j=Math
 
 let olyTab = "practice", olyIndex = 0, olyStep = -1, olyPracIndex = 0, showHint = false;
 let teachReveal = false;
+let t2Sub = 0, t2Sort = ['甲','乙','丙'], t2Choice = '', t2Val = '', t2Val2 = '', t2Removed = [], t2Kept = null, t2Done = false;
+let t2AltOpen = false, t2AltPeek = false, t2AltText = "", t2AltSaved = false;
+function initT2() {
+  t2Sub = 0; t2Choice = ''; t2Val = ''; t2Val2 = ''; t2Removed = []; t2Kept = null; t2Done = false; t2AltOpen = false; t2AltPeek = false; t2AltText = ''; t2AltSaved = false;
+  t2Sort = ['甲','乙','丙'];
+  for (let i = t2Sort.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [t2Sort[i], t2Sort[j]] = [t2Sort[j], t2Sort[i]];
+  }
+}
 let simLevelIdx = 0, simA = 0, simB = 0, simSteps = 0, simCleared = load("v75_sim_cleared", {});
 let simLast = "點選上方水龍頭裝水，或直接按下方按鈕倒水！";
 let lineIdx = 0, lineS1Done = false, lineCleared = {};
@@ -1271,6 +1281,117 @@ function renderOlyTeach() {
         <div class="btn-row" style="justify-content:center;margin-top:12px"><button type="button" class="btn green" id="olyStartBtn">開始一步一步操作 →</button></div>
       </div>`;
   }
+  if (item.id === 2) {
+    const totalSteps = 6;
+    const names = ['丙','乙','甲']; // least -> most
+    const extras = [
+      { id: 'e400', name: '乙', cls: 'p400', val: 400 },
+      { id: 'a400', name: '甲', cls: 'p400', val: 400 },
+      { id: 'a600', name: '甲', cls: 'p600', val: 600 }
+    ];
+    const isPicking = t2Sub === 3;
+    const barsToShow = t2Sub === 0 ? [] : t2Sub === 1 ? ['丙','乙'] : ['丙','乙','甲'];
+    const barsHtml = barsToShow.map(name => {
+      const baseLabel = t2Sub >= 4 ? '1200' : '1 份';
+      let segs = `<div class="oly-seg base">${baseLabel}</div>`;
+      if (name === '乙') {
+        const eid = 'e400', picked = t2Removed.includes(eid);
+        segs += isPicking
+          ? `<button type="button" class="oly-seg p400 pick ${picked ? 'struck' : ''}" data-t2-cut="${eid}">400</button>`
+          : `<div class="oly-seg p400 ${picked ? 'removed' : ''}">＋400</div>`;
+      } else if (name === '甲') {
+        const p1 = t2Removed.includes('a400'), p2 = t2Removed.includes('a600');
+        segs += isPicking
+          ? `<button type="button" class="oly-seg p400 pick ${p1 ? 'struck' : ''}" data-t2-cut="a400">400</button><button type="button" class="oly-seg p600 pick ${p2 ? 'struck' : ''}" data-t2-cut="a600">600</button>`
+          : `<div class="oly-seg p400 ${p1 ? 'removed' : ''}">＋400</div><div class="oly-seg p600 ${p2 ? 'removed' : ''}">＋600</div>`;
+      }
+      return `<div class="oly-bar-row"><span class="oly-bar-name">${name}</span><div class="oly-bar-track">${segs}</div></div>`;
+    }).join("");
+
+    const dots = Array.from({length: totalSteps}, (_, i) => `<span class="oly-dot ${i < t2Sub ? "done" : i === t2Sub ? "active" : ""}">${i + 1}</span>`).join("");
+    let stepHtml = "";
+    if (t2Sub === 0) {
+      stepHtml = `<h3 class="oly-step-title">第 1 步：誰多誰少？</h3>
+        <p class="oly-step-desc" style="margin-bottom:8px">請從水量<span class="key-red">最少排到最多</span>，按 ↑ ↓ 調整。</p>
+        <div class="line-sort-list">${t2Sort.map((n, i) => `<div class="line-sort-row"><button type="button" data-t2-up="${i}" ${i === 0 ? "disabled" : ""}>↑</button><button type="button" data-t2-dn="${i}" ${i === 2 ? "disabled" : ""}>↓</button><strong>${n}</strong></div>`).join("")}</div>
+        <div class="line-step-nav"><button type="button" class="btn secondary" id="t2BackToQ">← 回到題目</button><button type="button" class="btn" id="t2Check">檢查答案</button></div>`;
+    } else if (t2Sub === 1) {
+      stepHtml = `<h3 class="oly-step-title">第 2 步：乙多多少？</h3>
+        <p class="oly-step-desc" style="margin-bottom:8px">乙比誰多？多多少毫升？</p>
+        <div class="line-opt-row">${['甲','乙','丙'].map(n => `<button type="button" class="line-opt-btn ${t2Choice === n ? "selected" : ""}" data-t2-choice="${n}">${n}</button>`).join("")}</div>
+        <div class="prac-step-row">多 <input class="prac-input" id="t2Val" type="number" inputmode="numeric" placeholder="?" value="${t2Val}"> 毫升</div>
+        <div class="line-step-nav"><button type="button" class="btn secondary" id="t2Prev">← 上一步</button><button type="button" class="btn" id="t2Check">檢查答案</button></div>`;
+    } else if (t2Sub === 2) {
+      const kept = t2Kept ? `<div class="line-kept-box">✅ 已回答：乙比 <strong>${t2Kept.who}</strong> 多 <strong>${t2Kept.val}</strong> 毫升</div>` : "";
+      stepHtml = `<h3 class="oly-step-title">第 3 步：甲多多少？</h3>
+        ${kept}
+        <p class="oly-step-desc" style="margin-bottom:8px">甲比誰多？多多少毫升？</p>
+        <div class="line-opt-row">${['甲','乙','丙'].map(n => `<button type="button" class="line-opt-btn ${t2Choice === n ? "selected" : ""}" data-t2-choice="${n}">${n}</button>`).join("")}</div>
+        <div class="prac-step-row">多 <input class="prac-input" id="t2Val" type="number" inputmode="numeric" placeholder="?" value="${t2Val}"> 毫升</div>
+        <div class="line-step-nav"><button type="button" class="btn secondary" id="t2Prev">← 上一步</button><button type="button" class="btn" id="t2Check">檢查答案</button></div>`;
+    } else if (t2Sub === 3) {
+      const slots = [0,1,2].map(idx => {
+        const eid = t2Removed[idx];
+        if (!eid) return `<span class="line-slot">點上方</span>`;
+        const ex = extras.find(x => x.id === eid);
+        const fcls = ex.cls === 'p600' ? 'filled-p600' : 'filled-p400';
+        return `<span class="line-slot ${fcls}">${ex.val}</span>`;
+      });
+      stepHtml = `<h3 class="oly-step-title">第 4 步：讓三個水壺一樣多</h3>
+        <div class="line-kept-box" style="margin-bottom:8px">💡 想一想：甲比乙多 <strong>600</strong>，乙又比丙多 <strong>400</strong>，所以甲的線段上多出了哪兩段？</div>
+        <p class="oly-step-desc" style="margin-bottom:8px">目前共有 5000 毫升，請用滑鼠點選線段上<span class="key-red">多出的部分暫時扣掉</span>（會放入算式），再算出剩下的水量。</p>
+        <div class="line-eq-row"><span>5000</span>${slots.map(s => `<span>－</span>${s}`).join("")}<span>＝</span><input class="prac-input" id="t2Val" type="number" inputmode="numeric" placeholder="?" value="${t2Val}"><span>毫升</span></div>
+        <p class="small-note" style="margin:6px 0 0">再點一次線段上的色塊可以取消選取。</p>
+        <div class="line-step-nav"><button type="button" class="btn secondary" id="t2Prev">← 上一步</button><button type="button" class="btn" id="t2Check">檢查答案</button></div>`;
+    } else if (t2Sub === 4) {
+      stepHtml = `<h3 class="oly-step-title">第 5 步：每份是多少？</h3>
+        <p class="oly-step-desc" style="margin-bottom:8px"><span class="key-red">暫時扣掉多出的部分</span>後，剩下 3600 毫升，平均分成 3 份。</p>
+        <div class="prac-step-row">3600 ÷ <input class="prac-input" id="t2Val" type="number" inputmode="numeric" placeholder="?" value="${t2Val}"> ＝ <input class="prac-input" id="t2Val2" type="number" inputmode="numeric" placeholder="?" value="${t2Val2}"> 毫升</div>
+        <div class="line-step-nav"><button type="button" class="btn secondary" id="t2Prev">← 上一步</button><button type="button" class="btn" id="t2Check">檢查答案</button></div>`;
+    } else {
+      const altPanel = t2AltOpen ? `
+        <div class="line-kept-box" style="text-align:left;margin-top:12px;background:#f8fbff;border:2px solid #bfdbfe;border-radius:16px;padding:14px 16px">
+          <div style="font-weight:900;color:#1e3a8a;margin-bottom:6px">✍️ 還有別的方法嗎？</div>
+          <p class="small-note" style="margin:0 0 8px">我們剛剛是把大家都變跟<strong>丙</strong>一樣多。如果改以<strong>乙</strong>當基準，或是你有別的想法，可以隨手寫在下面（不用擔心對錯）：</p>
+          <textarea id="t2AltInput" rows="3" placeholder="例如：把丙補 400、甲減 600，大家都變跟乙一樣多..." style="width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid #93c5fd;border-radius:12px;resize:vertical;background:#fff;color:#17213d">${esc(t2AltText)}</textarea>
+          <div class="line-step-nav" style="justify-content:flex-start;margin-top:10px">
+            <button type="button" class="btn green" id="t2AltSave">💾 存下我的算法</button>
+            <button type="button" class="btn amber" id="t2AltPeekBtn">${t2AltPeek ? "🙈 隱藏另一種切法" : "👀 看另一種切法"}</button>
+          </div>
+          ${t2AltSaved ? `<div style="margin-top:8px;color:#15803d;font-weight:800;font-size:15px">✅ 已幫你記下來了！很棒的嘗試！</div>` : ""}
+          ${t2AltPeek ? `
+            <div style="margin-top:10px;padding:10px 12px;background:#fffbeb;border-left:4px solid #f59e0b;border-radius:10px;color:#78350f;line-height:1.7;font-size:16px">
+              <strong>另一種切法（以「乙」當基準）：</strong><br>
+              • 丙比乙少 400，先補 400 毫升給丙（＋400）<br>
+              • 甲比乙多 600，先扣掉 600 毫升（－600）<br>
+              • 總水量變成：5000 ＋ 400 － 600 ＝ <strong>4800</strong> 毫升<br>
+              • 平均分成 3 份：4800 ÷ 3 ＝ <strong>1600</strong> 毫升（這就是乙！）<br>
+              • 再算回去：丙 ＝ 1600 － 400 ＝ 1200，甲 ＝ 1600 ＋ 600 ＝ 2200
+            </div>` : ""}
+        </div>` : "";
+      const doneNav = t2Done
+        ? `<div class="oly-try-box"><p>你已經完整解開第 2 題了！</p><div class="line-step-nav"><button type="button" class="btn secondary" id="t2AltToggle">${t2AltOpen ? "收起另一種算法" : "✍️ 寫另一種算法"}</button><button type="button" class="btn green" id="t2GoPrac">去動手挑戰 🎮</button><button type="button" class="btn" id="t2GoNextQ">看下一題教學 →</button></div>${altPanel}</div>`
+        : "";
+      stepHtml = `<h3 class="oly-step-title">第 6 步：算出乙和甲</h3>
+        <div class="line-kept-box" style="text-align:center;line-height:1.9">
+          <div>🔁 反推算式提示：</div>
+          <div>丙 ＝ <strong>1200</strong> 毫升（剛剛算出的每份）</div>
+          <div>乙 ＝ 1200 ＋ 400 ＝ ？ 毫升</div>
+          <div>甲 ＝ 乙 ＋ 600 ＝ ？ 毫升</div>
+        </div>
+        <div class="prac-step-area done"><div class="prac-step-row">乙 ＝ <input class="prac-input ${t2Done ? 'ok' : ''}" id="t2Val" type="number" inputmode="numeric" placeholder="?" value="${t2Done ? '1600' : t2Val}"> 毫升，甲 ＝ <input class="prac-input ${t2Done ? 'ok' : ''}" id="t2Val2" type="number" inputmode="numeric" placeholder="?" value="${t2Done ? '2200' : t2Val2}"> 毫升</div><div class="line-step-nav"><button type="button" class="btn secondary" id="t2Prev">← 上一步</button><button type="button" class="btn green" id="t2Check">確認答案</button></div></div>
+        ${doneNav}`;
+    }
+
+    return `<div class="oly-selector">${pills}</div>
+      <div class="oly-open-area">
+        <div class="oly-stage-dots">${dots}</div>
+        <div class="oly-step-badge">先學一題｜第 2 題：三個水壺合起來 5 公升</div>
+        ${barsHtml ? `<div class="oly-visual">${barsHtml}</div>` : ""}
+        ${stepHtml}
+        <div class="feedback" id="t2Fb"></div>
+      </div>`;
+  }
   const s = item.steps[olyStep];
   const guided = item.id === 2;
   const prompts = [
@@ -1308,10 +1429,69 @@ function bindOlyTeach() {
     };
   });
   if ($("#olyRevealBtn")) $("#olyRevealBtn").onclick = () => { teachReveal = true; renderOlympiad(); };
-  if ($("#olyStartBtn")) $("#olyStartBtn").onclick = () => { olyStep = 0; teachReveal = false; renderOlympiad(); };
+  if ($("#olyStartBtn")) $("#olyStartBtn").onclick = () => { olyStep = 0; teachReveal = false; if (item.id === 2) initT2(); renderOlympiad(); };
   if ($("#olyPrevBtn")) $("#olyPrevBtn").onclick = () => { olyStep--; teachReveal = false; renderOlympiad(); };
   if ($("#olyNextBtn")) $("#olyNextBtn").onclick = () => { olyStep++; teachReveal = false; renderOlympiad(); };
   if ($("#olyTrySimilarBtn")) $("#olyTrySimilarBtn").onclick = () => { olyTab = "practice"; olyPracIndex = olyIndex; showHint = false; renderOlympiad(); };
+    const t2Fb = (msg, ok) => { const el = $("#t2Fb"); if (!el) return; el.textContent = msg; el.className = "feedback show " + (ok ? "good" : "try"); };
+  document.querySelectorAll("[data-t2-up]").forEach(b => b.onclick = () => { const i = +b.dataset.t2Up; if (i > 0) { [t2Sort[i], t2Sort[i-1]] = [t2Sort[i-1], t2Sort[i]]; renderOlympiad(); } });
+  document.querySelectorAll("[data-t2-dn]").forEach(b => b.onclick = () => { const i = +b.dataset.t2Dn; if (i < 2) { [t2Sort[i], t2Sort[i+1]] = [t2Sort[i+1], t2Sort[i]]; renderOlympiad(); } });
+  document.querySelectorAll("[data-t2-choice]").forEach(b => b.onclick = () => { if ($("#t2Val")) t2Val = $("#t2Val").value; t2Choice = b.dataset.t2Choice; renderOlympiad(); });
+  document.querySelectorAll("[data-t2-cut]").forEach(b => b.onclick = () => { if ($("#t2Val")) t2Val = $("#t2Val").value; const x = b.dataset.t2Cut; t2Removed = t2Removed.includes(x) ? t2Removed.filter(y => y !== x) : [...t2Removed, x]; renderOlympiad(); });
+  if ($("#t2Val")) $("#t2Val").oninput = e => { t2Val = e.target.value; };
+  if ($("#t2Val2")) $("#t2Val2").oninput = e => { t2Val2 = e.target.value; };
+  if ($("#t2BackToQ")) $("#t2BackToQ").onclick = () => { olyStep = -1; renderOlympiad(); };
+  if ($("#t2Prev")) $("#t2Prev").onclick = () => { if (t2Sub > 0) { t2Sub--; t2Choice = ''; t2Val = ''; t2Val2 = ''; renderOlympiad(); } };
+  if ($("#t2Check")) $("#t2Check").onclick = () => {
+    if (t2Sub === 0) {
+      if (t2Sort.join('') === '丙乙甲') { t2Sub = 1; t2Choice = ''; t2Val = ''; renderOlympiad(); t2Fb('排序正確！最少的是丙。', true); }
+      else t2Fb('再看看題目敘述，從最少排到最多喔！', false);
+    } else if (t2Sub === 1) {
+      if (t2Choice === '丙' && Number(t2Val) === 400) { t2Kept = { who: '丙', val: 400 }; t2Sub = 2; t2Choice = ''; t2Val = ''; renderOlympiad(); t2Fb('答對了！乙比丙多 400 毫升。', true); }
+      else t2Fb('再讀一次「乙比丙多 400 毫升」。', false);
+    } else if (t2Sub === 2) {
+      if (t2Choice === '乙' && Number(t2Val) === 600) { t2Sub = 3; t2Choice = ''; t2Val = ''; renderOlympiad(); t2Fb('答對了！接著用滑鼠點選線段上多出的部分。', true); }
+      else t2Fb('再讀一次「甲比乙多 600 毫升」。', false);
+    } else if (t2Sub === 3) {
+      if (t2Removed.length < 3) { t2Fb('還有多出的部分沒選完喔，請把 400、400、600 都點出來。', false); return; }
+      if (Number(t2Val) === 3600) { t2Sub = 4; t2Val = ''; t2Val2 = ''; renderOlympiad(); t2Fb('5000－400－400－600＝3600 毫升！接著平分成 3 份。', true); }
+      else t2Fb('再算一次：5000－400－400－600 是多少？', false);
+    } else if (t2Sub === 4) {
+      if (Number(t2Val) === 3 && Number(t2Val2) === 1200) { t2Sub = 5; t2Val = ''; t2Val2 = ''; renderOlympiad(); t2Fb('答對了！每份是 1200 毫升，最後算出丙和甲吧！', true); }
+      else t2Fb('有 3 份一樣多的水，用 3600 ÷ 3 算算看。', false);
+    } else {
+      if (Number(t2Val) === 1600 && Number(t2Val2) === 2200) { t2Done = true; celebrate(); renderOlympiad(); t2Fb('🎉 完全答對！丙 1200、乙 1600、甲 2200 毫升！', true); }
+      else t2Fb('再算一次喔：乙＝1200＋400，甲＝乙＋600。', false);
+    }
+  };
+  if ($("#t2GoPrac")) $("#t2GoPrac").onclick = () => { olyTab = "practice"; olyPracIndex = 1; showHint = false; renderOlympiad(); };
+  if ($("#t2GoNextQ")) $("#t2GoNextQ").onclick = () => { olyIndex = 2; olyStep = -1; teachReveal = false; showHint = false; renderOlympiad(); };
+  if ($("#t2AltToggle")) $("#t2AltToggle").onclick = () => { t2AltOpen = !t2AltOpen; renderOlympiad(); };
+  if ($("#t2AltInput")) $("#t2AltInput").oninput = e => { t2AltText = e.target.value; t2AltSaved = false; };
+  if ($("#t2AltPeekBtn")) $("#t2AltPeekBtn").onclick = () => { if ($("#t2AltInput")) t2AltText = $("#t2AltInput").value; t2AltPeek = !t2AltPeek; renderOlympiad(); };
+  if ($("#t2AltSave")) $("#t2AltSave").onclick = () => {
+    const val = ($("#t2AltInput") ? $("#t2AltInput").value : t2AltText).trim();
+    t2AltText = val;
+    if (!val) { t2Fb("可以先寫幾個字或算式再存喔！", false); return; }
+    t2AltSaved = true;
+    try {
+      olyHistory.push({
+        timestamp: new Date().toISOString(),
+        kind: "先學一題／第2題",
+        question: "三個水壺合起來 5 公升（另一種算法）",
+        key: "teach2-alt",
+        sessionId: "teach2-alt-" + Date.now(),
+        event: "alt_method",
+        correct: null,
+        answer: val,
+        stage: "寫另一種算法",
+        attempts: 1, errors: 0, hints: t2AltPeek ? 1 : 0, actions: 1, elapsedSeconds: 0
+      });
+      if (olyHistory.length > 5000) olyHistory.splice(0, olyHistory.length - 5000);
+      localStorage.setItem("space_olympiad_logs_v89", JSON.stringify(olyHistory));
+    } catch (e) { console.warn("alt_method log skipped", e); }
+    renderOlympiad();
+  };
   if ($("#olyNextQBtn")) $("#olyNextQBtn").onclick = () => { if (olyIndex < olympiadBank.length - 1) { olyIndex++; olyStep = -1; } else { olyTab = "practice"; olyPracIndex = 0; } showHint = false; renderOlympiad(); };
 }
 
