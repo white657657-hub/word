@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b3d">
-<title>太空數學冒險｜容量補給站 V100</title>
+<title>太空數學冒險｜容量補給站 V101</title>
 <style>
 :root{
   --navy:#101b3d;--navy2:#192952;--panel:#ffffff;--ink:#17213d;--muted:#64708a;
@@ -461,7 +461,7 @@ footer{color:#d7e2f8;text-align:center;font-size:13px;padding:10px 4px 0}
   </aside>
   <div class="workspace-main">
    <main id="main"></main>
-   <footer>太空補給站 V100・慢慢想、仔細看，每一次修正都是成長。</footer>
+   <footer>太空補給站 V101・慢慢想、仔細看，每一次修正都是成長。</footer>
   </div>
  </div>
 </div>
@@ -1058,7 +1058,7 @@ const olympiadBank = [
       <div class="oly-bar-row"><span class="oly-bar-name">乙</span><div class="oly-bar-track"><div class="oly-seg base">1 份</div><div class="oly-seg p400">＋400 毫升</div></div></div>
       <div class="oly-bar-row"><span class="oly-bar-name">甲</span><div class="oly-bar-track"><div class="oly-seg base">1 份</div><div class="oly-seg p400">＋400 毫升</div><div class="oly-seg p600">＋600 毫升</div></div></div>
       <div class="oly-target-badge">📦 合計：共 5 公升（5000 毫升）</div>`,
-    predict: { q: "先想一想：甲比乙多 600 毫升，乙又比丙多 400 毫升。甲比丙多多少？", opts: ["600 毫升", "1000 毫升", "200 毫升"], answer: "1000 毫升", okMsg: "答對了！400 ＋ 600 ＝ 1000 毫升！", tryMsg: "甲 ＞ 乙 ＞ 丙，兩段差距要合起來喔！" },
+    predict: { q: "先想一想：甲比乙多 600 毫升，乙又比丙多 400 毫升。誰最少？誰居中？誰最多？", opts: ["丙最少、乙居中、甲最多", "甲最少、乙居中、丙最多", "乙最少、丙居中、甲最多"], answer: "丙最少、乙居中、甲最多", okMsg: "答對了！丙最少、乙居中、甲最多，我們接著一步一步來操作！", tryMsg: "再讀一次：「甲比乙多」、「乙比丙多」，所以甲 ＞ 乙 ＞ 丙喔！" },
     steps: [
       { title: "步驟 1：統一單位，丙當作 1 份", desc: "先把 5 公升換成 5000 毫升。", visual: `<div class="oly-flow"><span class="oly-chip">5 公升 ＝ 5000 毫升</span><span class="oly-chip">丙當作 1 份</span></div>` },
       { title: "步驟 2：算出乙和甲各比丙多多少", desc: "乙比丙多 400 毫升；甲比丙多 400 ＋ 600 ＝ 1000 毫升。", visual: `<div class="oly-flow"><span class="oly-chip">乙多 400 毫升</span><span class="oly-chip">甲多 1000 毫升</span></div>` },
@@ -1200,7 +1200,7 @@ function initT2() {
     [t2Sort[i], t2Sort[j]] = [t2Sort[j], t2Sort[i]];
   }
 }
-let simLevelIdx = 0, simA = 0, simB = 0, simSteps = 0, simCleared = load("space_sim_cleared_v100", {});
+let simLevelIdx = 0, simA = 0, simB = 0, simSteps = 0, simCleared = load("space_sim_cleared_v101", {});
 let simLast = "點選上方水龍頭裝水，或直接按下方按鈕倒水！";
 let lineIdx = 0, lineS1Done = false, lineCleared = {};
 let lineSub = 0, lineSort = [], lineChoice = "", lineVal = "", lineVal2 = "", lineRemoved = [], lineKept = null, lineCalcDone = false;
@@ -1505,7 +1505,7 @@ function bindOlyTeach() {
         attempts: 1, errors: 0, hints: t2AltPeek ? 1 : 0, actions: 1, elapsedSeconds: 0
       });
       if (olyHistory.length > 5000) olyHistory.splice(0, olyHistory.length - 5000);
-      localStorage.setItem("space_olympiad_logs_v100", JSON.stringify(olyHistory));
+      localStorage.setItem("space_olympiad_logs_v101", JSON.stringify(olyHistory));
     } catch (e) { console.warn("alt_method log skipped", e); }
     renderOlympiad();
   };
@@ -1738,10 +1738,10 @@ const STORAGE_KEYS = {
   xp: "space_xp",
   logs: "space_logs",
   storyLog: "space_story_log_v9",
-  simCleared: "space_sim_cleared_v100",
-  olympiadLogs: "space_olympiad_logs_v100"
+  simCleared: "space_sim_cleared_v101",
+  olympiadLogs: "space_olympiad_logs_v101"
 };
-// 一次性遷移舊版 key（v75 / v89 → v100）
+// 一次性遷移舊版 key（v75 / v89 → v101）
 (function migrateLegacyKeys(){
   try{
     if(localStorage.getItem(STORAGE_KEYS.simCleared)===null && localStorage.getItem("v75_sim_cleared")!==null){
@@ -1781,7 +1781,7 @@ function olyLog(event,details={}){
    elapsedSeconds:Math.round((Date.now()-session.started)/1000),...details};
   olyHistory.push(row);
   if(olyHistory.length>5000)olyHistory.splice(0,olyHistory.length-5000);
-  localStorage.setItem("space_olympiad_logs_v100",JSON.stringify(olyHistory));
+  localStorage.setItem("space_olympiad_logs_v101",JSON.stringify(olyHistory));
  }catch(e){console.warn("Olympiad log skipped",e)}
 }
 function olyNewSession(){try{olySessions.delete(olyCurrent().key)}catch{}}
@@ -1813,7 +1813,7 @@ function bindOlyPractice() {
   if ($("#ctrlHint")) $("#ctrlHint").onclick = () => { showHint = !showHint; renderOlympiad(); };
   if (olyPracIndex === 0) {
     const lvl = simLevels[simLevelIdx];
-    const step = (msg) => { simSteps++; simLast = msg; olyLog("action",{stage:"倒水操作",answer:msg,steps:simSteps,large:simA,small:simB}); if (simA === lvl.target || simB === lvl.target) { olyLog("complete",{steps:simSteps,large:simA,small:simB}); if(!simCleared[lvl.id]){try{record(true,`${simSteps} 步`,`倒水 ${lvl.capA}L / ${lvl.capB}L，目標 ${lvl.target}L`,`奧數挑戰／倒水模擬`)}catch(e){console.error("紀錄失敗，但不影響過關",e)}} simCleared[lvl.id] = true; try { localStorage.setItem("space_sim_cleared_v100", JSON.stringify(simCleared)); } catch {} } renderOlympiad(); if(simA === lvl.target || simB === lvl.target){try{celebrate()}catch(e){console.error("動畫失敗",e)}} };
+    const step = (msg) => { simSteps++; simLast = msg; olyLog("action",{stage:"倒水操作",answer:msg,steps:simSteps,large:simA,small:simB}); if (simA === lvl.target || simB === lvl.target) { olyLog("complete",{steps:simSteps,large:simA,small:simB}); if(!simCleared[lvl.id]){try{record(true,`${simSteps} 步`,`倒水 ${lvl.capA}L / ${lvl.capB}L，目標 ${lvl.target}L`,`奧數挑戰／倒水模擬`)}catch(e){console.error("紀錄失敗，但不影響過關",e)}} simCleared[lvl.id] = true; try { localStorage.setItem("space_sim_cleared_v101", JSON.stringify(simCleared)); } catch {} } renderOlympiad(); if(simA === lvl.target || simB === lvl.target){try{celebrate()}catch(e){console.error("動畫失敗",e)}} };
     $("#faucetA").onclick = () => { simA = lvl.capA; step(`打開水龍頭，大桶裝滿 ${lvl.capA} 公升！`); };
     $("#faucetB").onclick = () => { simB = lvl.capB; step(`打開水龍頭，小桶裝滿 ${lvl.capB} 公升！`); };
     $("#actAtoB").onclick = () => { const move = Math.max(0,Math.min(simA, lvl.capB - simB)); simA -= move; simB += move; step(move > 0 ? `成功倒入小桶 ${move} 公升！大桶剩 ${simA} 公升，小桶有 ${simB} 公升。` : "小桶已經滿了，請先倒掉或倒回大桶。"); };
@@ -1991,7 +1991,7 @@ function bindOlyPractice() {
    <h3 style="margin-top:22px">故事應用題分析</h3><p class="sub">已記錄 ${story.length} 次檢查，平均每次檢查前花 ${avg} 秒。此數字不是整題完成時間。</p>
    <h3>最近 50 次作答</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>時間</th><th>題型</th><th>題目／階段</th><th>孩子答案</th><th>結果</th></tr></thead><tbody>${recent||"<tr><td colspan='5'>目前尚無紀錄</td></tr>"}</tbody></table></div>
    <div class="btn-row"><button class="btn" id="exportBtn">匯出完整紀錄 JSON</button><button class="btn secondary" id="resetBtn">清除本機紀錄</button></div><p class="small-note">正確率以每次提交計算，同題重試也會計入；奧數各步驟分別記錄。紀錄僅存於此瀏覽器，最多保留最近 300 筆。清除後無法復原。</p></section>`;
-   $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="capacity-learning-v100.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+   $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="capacity-learning-v101.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
    $("#resetBtn").onclick=()=>{if(!confirm("確定清除所有本機學習紀錄？此操作無法復原。"))return;state.logs=[];state.storyLog=[];state.stars=0;state.xp=0;save();renderParent()};
   }
 
@@ -2058,8 +2058,8 @@ function renderParent(){
  <div class="btn-row"><button class="btn" id="exportBtn">匯出全部紀錄 JSON</button><button class="btn secondary" id="resetBtn">清除所有本機紀錄</button></div><p class="small-note">資料只保存在此瀏覽器；奧數最多保存最近 5000 筆事件，一般練習最多保存最近 300 筆。換手機、清除瀏覽器資料或無痕模式可能無法保留紀錄。舊版未收集的事件無法回補。</p></section>`;
  $("#logApply").onclick=()=>{const a=$("#logFrom").value,b=$("#logTo").value;if(!a||!b||a>b){$("#logError").textContent="請選擇有效的日期區間（開始日期不可晚於結束日期）。";return}window.parentRangeFrom=a;window.parentRangeTo=b;renderParent()};
  $("#logAll").onclick=()=>{const dates=[...state.logs.map(x=>x.timestamp||x.date),...olyHistory.map(x=>x.timestamp)].map(localDay).filter(Boolean).sort();window.parentRangeFrom=dates[0]||monthKey;window.parentRangeTo=todayKey;renderParent()};
- $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog,olympiad:olyHistory},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="capacity-learning-v100.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
- $("#resetBtn").onclick=()=>{if(!confirm("確定清除所有本機學習紀錄？無法復原。"))return;state.logs=[];state.storyLog=[];state.stars=0;state.xp=0;olyHistory.length=0;olySessions.clear();localStorage.removeItem("space_olympiad_logs_v100");localStorage.removeItem("space_olympiad_logs_v89");localStorage.removeItem("space_sim_cleared_v100");localStorage.removeItem("v75_sim_cleared");simCleared={};save();renderParent()};
+ $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog,olympiad:olyHistory},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="capacity-learning-v101.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ $("#resetBtn").onclick=()=>{if(!confirm("確定清除所有本機學習紀錄？無法復原。"))return;state.logs=[];state.storyLog=[];state.stars=0;state.xp=0;olyHistory.length=0;olySessions.clear();localStorage.removeItem("space_olympiad_logs_v101");localStorage.removeItem("space_olympiad_logs_v89");localStorage.removeItem("space_sim_cleared_v101");localStorage.removeItem("v75_sim_cleared");simCleared={};save();renderParent()};
 }
 function colorizeCapacityText(){
  if(state.mode==="olympiad")return;
