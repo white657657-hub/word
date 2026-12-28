@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b3d">
-<title>太空數學冒險｜容量補給站 V101</title>
+<title>太空數學冒險｜容量補給站 V104</title>
 <style>
 :root{
   --navy:#101b3d;--navy2:#192952;--panel:#ffffff;--ink:#17213d;--muted:#64708a;
@@ -435,6 +435,11 @@ footer{color:#d7e2f8;text-align:center;font-size:13px;padding:10px 4px 0}
  .oly-ctrl-bar .btn{min-width:0;flex:1 1 42%;padding:10px 10px;font-size:15px}
 }
  .teach-direction{margin:10px auto;padding:12px 20px;max-width:240px;border:2px solid #2563eb;border-radius:18px;background:#eff6ff;color:#1d4ed8;font-weight:900;text-align:center}.teach-direction.reverse{border-color:#16a34a;background:#f0fdf4;color:#15803d}
+.sim-bucket-body.pour-bucket{position:relative;overflow:hidden;background:#e5e7eb}
+.bucket-empty-label,.bucket-filled-label{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(13px,2vw,19px);line-height:1.1;pointer-events:none;z-index:3;white-space:nowrap}
+.bucket-empty-label{top:0;color:#334155;font-weight:500}
+.bucket-filled-label{bottom:0;color:#082b45;font-weight:850}
+.sim-bucket-body.pour-bucket .sim-bucket-water{z-index:1}
 </style>
 </head>
 <body>
@@ -461,7 +466,7 @@ footer{color:#d7e2f8;text-align:center;font-size:13px;padding:10px 4px 0}
   </aside>
   <div class="workspace-main">
    <main id="main"></main>
-   <footer>太空補給站 V101・慢慢想、仔細看，每一次修正都是成長。</footer>
+   <footer>太空補給站 V104・慢慢想、仔細看，每一次修正都是成長。</footer>
   </div>
  </div>
 </div>
@@ -1200,6 +1205,17 @@ function initT2() {
     [t2Sort[i], t2Sort[j]] = [t2Sort[j], t2Sort[i]];
   }
 }
+function simMinSteps(lvl){
+ const A=lvl.capA,B=lvl.capB,T=lvl.target;
+ const q=[[0,0,0]],seen=new Set(['0,0']);
+ for(let i=0;i<q.length;i++){
+  const [a,b,d]=q[i]; if(a===T||b===T)return d;
+  const ab=Math.min(a,B-b),ba=Math.min(b,A-a);
+  const next=[[A,b],[a,B],[0,b],[a,0],[a-ab,b+ab],[a+ba,b-ba]];
+  for(const [x,y] of next){const k=x+','+y;if(!seen.has(k)){seen.add(k);q.push([x,y,d+1]);}}
+ }
+ return null;
+}
 let simLevelIdx = 0, simA = 0, simB = 0, simSteps = 0, simCleared = load("space_sim_cleared_v101", {});
 let simLast = "點選上方水龍頭裝水，或直接按下方按鈕倒水！";
 let lineIdx = 0, lineS1Done = false, lineCleared = {};
@@ -1563,8 +1579,8 @@ function renderOlyPractice() {
       <div class="sim-stage pour-layout">
         <div class="sim-faucet-row pour-big pour-taps"><button type="button" class="sim-faucet-svg-btn" id="faucetA" aria-label="裝滿大桶" title="裝滿大桶">${faucetSVG(true)}</button></div>
         <div class="sim-faucet-row pour-small pour-taps"><button type="button" class="sim-faucet-svg-btn" id="faucetB" aria-label="裝滿小桶" title="裝滿小桶">${faucetSVG(false)}</button></div>
-        <div class="sim-bucket-body big pour-big pour-bucket" style="height:${hA}px"><div class="sim-bucket-water big" style="height:${(simA / lvl.capA) * 100}%"></div><span class="sim-bucket-val">${simA} 公升</span></div>
-        <div class="sim-bucket-body small pour-small pour-bucket" style="height:${hB}px"><div class="sim-bucket-water small" style="height:${(simB / lvl.capB) * 100}%"></div><span class="sim-bucket-val">${simB} 公升</span></div>
+        <div class="sim-bucket-body big pour-big pour-bucket" style="height:${hA}px"><div class="sim-bucket-water big" style="height:${(simA / lvl.capA) * 100}%"></div><div class="bucket-empty-label" style="height:${(1-simA/lvl.capA)*100}%">${lvl.capA-simA>0 ? `${lvl.capA-simA} 公升` : ''}</div><div class="bucket-filled-label" style="height:${(simA/lvl.capA)*100}%">${simA>0 ? `${simA} 公升` : ''}</div></div>
+        <div class="sim-bucket-body small pour-small pour-bucket" style="height:${hB}px"><div class="sim-bucket-water small" style="height:${(simB / lvl.capB) * 100}%"></div><div class="bucket-empty-label" style="height:${(1-simB/lvl.capB)*100}%">${lvl.capB-simB>0 ? `${lvl.capB-simB} 公升` : ''}</div><div class="bucket-filled-label" style="height:${(simB/lvl.capB)*100}%">${simB>0 ? `${simB} 公升` : ''}</div></div>
         <div class="pour-middle" aria-label="兩個水桶之間的倒水操作">
           <button type="button" class="pour-arrow to-small" id="actAtoB" aria-label="把大桶的水倒到小桶，向右" ${simA === 0 || simB >= lvl.capB ? "disabled" : ""}><svg viewBox="0 0 150 70" aria-hidden="true"><path class="arrow-shape" d="M18 9 H107 Q113 9 113 15 V16 L143 35 L113 54 V55 Q113 61 107 61 H18 Q9 61 9 52 V18 Q9 9 18 9 Z"/><text x="67" y="40" text-anchor="middle">倒到小桶</text></svg></button>
           <button type="button" class="pour-arrow to-big" id="actBtoA" aria-label="把小桶的水倒到大桶，向左" ${simB === 0 || simA >= lvl.capA ? "disabled" : ""}><svg viewBox="0 0 150 70" aria-hidden="true"><path class="arrow-shape" d="M18 9 H107 Q113 9 113 15 V16 L143 35 L113 54 V55 Q113 61 107 61 H18 Q9 61 9 52 V18 Q9 9 18 9 Z" transform="translate(150 0) scale(-1 1)"/><text x="83" y="40" text-anchor="middle">倒到大桶</text></svg></button>
@@ -1574,7 +1590,8 @@ function renderOlyPractice() {
         <div class="pour-dump pour-big"><button type="button" class="sim-act-btn dump" id="actDumpA" ${simA === 0 ? "disabled" : ""}>倒掉</button></div>
         <div class="pour-dump pour-small"><button type="button" class="sim-act-btn dump" id="actDumpB" ${simB === 0 ? "disabled" : ""}>倒掉</button></div>
       </div>
-      <div class="sim-log">${won ? `🎉 太棒了！你用了 ${simSteps} 步量出剛好 ${lvl.target} 公升！` : `${esc(simLast)}（已用 ${simSteps} 步）`}</div>
+      <div class="sim-step-score" aria-live="polite" style="margin:12px auto;padding:10px 14px;border-radius:14px;background:#eef5ff;color:#173b79;text-align:center;font-size:clamp(18px,3.5vw,23px);font-weight:900">最少 <strong>${simMinSteps(lvl) ?? '—'}</strong> 步　｜　目前 <strong>${simSteps}</strong> 步</div>
+      <div class="sim-log">${won ? `🎉 太棒了！你用了 ${simSteps} 步量出剛好 ${lvl.target} 公升！` : `${esc(simLast)}`}</div>
       ${won ? `<div class="oly-ans-banner">過關成功！按下方「下一題 →」繼續挑戰！</div>` : ""}
       ${renderCtrlBar(simLevelIdx, simLevels.length, won, bucketNextHint(lvl,simA,simB))}
     </div>`;
