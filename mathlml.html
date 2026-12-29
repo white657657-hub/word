@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b3d">
-<title>太空數學冒險｜容量補給站 V104</title>
+<title>太空數學冒險｜容量補給站 V110</title>
 <style>
 :root{
   --navy:#101b3d;--navy2:#192952;--panel:#ffffff;--ink:#17213d;--muted:#64708a;
@@ -466,7 +466,7 @@ footer{color:#d7e2f8;text-align:center;font-size:13px;padding:10px 4px 0}
   </aside>
   <div class="workspace-main">
    <main id="main"></main>
-   <footer>太空補給站 V104・慢慢想、仔細看，每一次修正都是成長。</footer>
+   <footer>太空補給站 V110・慢慢想、仔細看，每一次修正都是成長。</footer>
   </div>
  </div>
 </div>
@@ -1116,11 +1116,11 @@ const olympiadBank = [
 
 const simLevels = [
   { id: 1, tag: "入門", capA: 7, capB: 3, target: 4, hint: "先把 7 公升大桶裝滿，倒滿 3 公升小桶，大桶裡就剛好剩下 4 公升囉！" },
-  { id: 2, tag: "基礎", capA: 5, capB: 3, target: 4, hint: "先把 5 公升裝滿倒給 3 公升，大桶留下 2 公升；把小桶倒掉，2 公升倒進去，再裝滿 5 公升倒滿小桶（倒掉 1 公升）就得到 4 公升！" },
+  { id: 2, tag: "基礎", capA: 5, capB: 3, target: 4, hint: "先把 5 公升裝滿倒給 3 公升，大桶留下 2 公升；把小桶倒掉，2 公升倒進去，再把大桶裝滿，倒入小桶直到小桶裝滿，大桶就會剩下 4 公升。" },
   { id: 3, tag: "基礎", capA: 7, capB: 5, target: 4, hint: "7 − 5 ＝ 2 公升！先把 2 公升倒進小桶，再裝滿大桶倒滿小桶（倒掉 3 公升），大桶就剩下 4 公升喔！" },
   { id: 4, tag: "暖身", capA: 8, capB: 5, target: 3, hint: "直接把 8 公升大桶裝滿，倒滿 5 公升小桶，大桶剩下 8 − 5 ＝ 3 公升！" },
   { id: 5, tag: "進階", capA: 9, capB: 4, target: 6, hint: "先裝滿 9 公升大桶，分兩次倒滿 4 公升小桶，會剩下 1 公升；把 1 公升放到小桶，再裝滿 9 公升倒滿小桶（倒掉 3 公升）就剛好 6 公升！" },
-  { id: 6, tag: "進階", capA: 8, capB: 3, target: 4, hint: "先先裝滿 8 公升大桶，分兩次倒滿 3 公升小桶留下 2 公升，再倒進小桶（剩 1 公升空位），再裝滿 8 公升倒掉 1 公升變 7，再倒一次 3 公升就是 4 公升！" },
+  { id: 6, tag: "進階", capA: 8, capB: 3, target: 4, hint: "先裝滿 8 公升大桶，分兩次倒滿 3 公升小桶留下 2 公升，再倒進小桶（剩 1 公升空位），再裝滿 8 公升倒掉 1 公升變 7，再倒一次 3 公升就是 4 公升！" },
   { id: 7, tag: "挑戰", capA: 10, capB: 6, target: 2, hint: "先裝滿 6 公升倒進 10 公升大桶；再裝滿 6 公升倒滿大桶，小桶裡剛好剩下 2 公升喔！" },
   { id: 8, tag: "大師", capA: 11, capB: 4, target: 6, hint: "試試先把 11 公升倒兩次 4 公升留下 3 公升，放到小桶（剩 1 公升空位），再裝滿 11 公升倒掉 1 公升變 10，最後倒掉 4 公升就是 6 公升！" }
 ];
@@ -1253,7 +1253,7 @@ let scaleIdx = 0, scaleS1Done = false, scaleS2Done = false, scaleCleared = {};
 function renderOlympiad() {
   const modeSwitch = `<div class="oly-mode-switch" role="tablist">
     <button type="button" class="oly-mode-btn ${olyTab === "teach" ? "active" : ""}" id="olyTabTeach">📖 先學一題（5 題）</button>
-    <button type="button" class="oly-mode-btn ${olyTab === "practice" ? "active" : ""}" id="olyTabPrac">🎮 動手挑戰（5 類）</button>
+    <button type="button" class="oly-mode-btn ${olyTab === "practice" ? "active" : ""}" id="olyTabPrac">🎮 動手挑戰（7 類）</button>
   </div>`;
   const content = olyTab === "teach" ? renderOlyTeach() : renderOlyPractice();
   $("#main").innerHTML = `<section class="card oly-card ${olyTab === "teach" ? "oly-teach" : "oly-practice"}">${modeSwitch}${content}</section>`;
@@ -1563,11 +1563,39 @@ function bucketNextHint(lvl,a,b){
  }
  return "先試試把其中一個桶裝滿，再倒進另一個桶。";
 }
+
+/* V110: two guided interactive challenges, with explicit next-step state. */
+const newOlyBank={
+5:[{total:3600,ratio:2},{total:2400,ratio:3},{total:6000,ratio:2},{total:4800,ratio:3},{total:9000,ratio:4},{total:7200,ratio:2},{total:8000,ratio:4},{total:5400,ratio:2}],
+6:[{full:700,after:500,den:3},{full:900,after:700,den:4},{full:1000,after:700,den:3},{full:850,after:650,den:3},{full:1200,after:900,den:3},{full:750,after:550,den:3},{full:1100,after:900,den:5},{full:950,after:650,den:3}]
+};
+const newOlyState={5:{step:0,passed:false,hint:false,idx:Math.floor(Math.random()*8)},6:{step:0,passed:false,hint:false,idx:Math.floor(Math.random()*8)}};
+function newOlyPick(k){let st=newOlyState[k],n=newOlyBank[k].length;st.idx=(st.idx+1+Math.floor(Math.random()*(n-1)))%n;st.step=0;st.passed=false;st.hint=false;}
+function newOlyGet(k){let q=newOlyBank[k][newOlyState[k].idx];if(k===5){let unit=q.total/(q.ratio+1),older=unit*q.ratio,half=q.total/2,transfer=older-half;return {q,unit,older,half,transfer,tasks:[['哥哥有幾份？',q.ratio,`弟弟 1 份，哥哥 ${q.ratio} 份。`],['弟弟的 1 份是多少元？',unit,`${q.total} ÷ ${q.ratio+1}`],['哥哥原本有多少元？',older,`${unit} × ${q.ratio}`],['兩人一樣多時，每人有多少元？',half,`${q.total} ÷ 2`],['哥哥要給弟弟多少元？',transfer,`${older} − ${half}`],['給完後兩人各有多少元？',half,`${older} − ${transfer}`]]};}let lost=q.full-q.after,drink=lost*q.den,bottle=q.full-drink;return {q,lost,drink,bottle,tasks:[['喝掉後，什麼變少了？（1 飲料、2 瓶子）',1,'瓶子沒有變。'],['喝掉的飲料重多少公克？',lost,`${q.full} − ${q.after}`],['原本飲料共有幾等份？',q.den,`喝掉 ${q.den} 分之 1。`],['原本飲料重多少公克？',drink,`${lost} × ${q.den}`],['空瓶子重多少公克？',bottle,`${q.full} − ${drink}`],['剩下的飲料加瓶子，共重多少公克？',q.after,`${drink-lost}＋${bottle}`]]};}
+
+function renderNewOly(){
+ const k=olyPracIndex,st=newOlyState[k],data=newOlyGet(k),tasks=data.tasks,done=st.step>=tasks.length;
+ const packets=k===5?`<div style="display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin:20px auto;text-align:center"><div><b>弟弟</b><div style="border:3px solid #4b83dd;border-radius:20px;padding:15px;font-size:35px">🧧</div>${st.step>=2?`<b>${data.unit} 元</b>`:''}</div><div><b>哥哥</b><div style="border:3px solid #4b83dd;border-radius:20px;padding:15px;font-size:35px">${Array(data.q.ratio).fill("🧧").join(" ")}</div>${st.step>=3?`<b>${data.older} 元</b>`:''}</div></div>`:`<div style="display:flex;justify-content:center;gap:25px;margin:18px auto;text-align:center"><div><b>原本 ${data.q.full} 公克</b><div style="width:80px;height:145px;border:3px solid #4279c7;border-radius:15px;background:linear-gradient(to top,#87d8ef 100%,white 0)"></div></div><div><b>喝後 ${data.q.after} 公克</b><div style="width:80px;height:145px;border:3px solid #4279c7;border-radius:15px;background:linear-gradient(to top,#87d8ef ${(data.q.den-1)/data.q.den*100}%,white ${(data.q.den-1)/data.q.den*100}%)"></div></div></div>`;
+ return `<section style="max-width:650px;margin:12px auto;text-align:center"><h3>${k===5?'🧧 紅包等量挑戰':'🧃 飲料重量推理'}</h3><p style="line-height:1.7">${k===5?`兄弟紅包共 ${data.q.total} 元，哥哥是弟弟的 ${data.q.ratio} 倍。哥哥要給弟弟多少元，兩人才一樣多？`:`一瓶飲料連瓶重 ${data.q.full} 公克，喝掉飲料的 ${data.q.den} 分之 1 後，連瓶重 ${data.q.after} 公克。空瓶重多少？`}</p>${packets}${k===6?`<p style="font-size:14px;color:#345577">瓶身重量不變，喝掉的是飲料。${st.step>=5?` 空瓶：${data.bottle} 公克`:""}</p>`:""}<div style="background:#edf4ff;border-radius:18px;padding:20px;margin:15px auto"><b>${done?'🎉 全部完成！':`步驟 ${st.step+1}／6`}</b><h3 style="margin:12px 0">${done?(k===5?`哥哥給弟弟 ${data.transfer} 元，兩人各 ${data.half} 元！`:`空瓶重 ${data.bottle} 公克！`):tasks[st.step][0]}</h3>${done?'':st.passed?'<p style="color:#15803d;font-weight:bold">✅ 答對了！繼續下一步。</p>':`<input id="newOlyAnswer" type="number" inputmode="numeric" style="font-size:24px;width:150px;text-align:center;padding:12px;border:2px solid #8bb3f4;border-radius:12px" aria-label="輸入答案"><p id="newOlyFeedback" role="status" style="min-height:25px"></p>`}<div class="btn-row" style="justify-content:center;gap:10px;margin-top:15px">${done?'<button class="btn" id="newOlyRestart">換一題 🎲</button>':`<button class="btn" id="newOlyMain">${st.passed?'下一步 →':'檢查答案'}</button><button class="btn secondary" id="newOlyHint">💡 提示</button>`}</div>${st.hint&&!done?`<p style="color:#365a89">提示：${tasks[st.step][2]}</p>`:''}</div></section>`;
+}
+function bindNewOly(){
+ const k=olyPracIndex,st=newOlyState[k],tasks=newOlyGet(k).tasks;
+ const restart=document.getElementById('newOlyRestart');if(restart)restart.onclick=()=>{newOlyPick(k);renderOlympiad()};
+ const hint=document.getElementById('newOlyHint');if(hint)hint.onclick=()=>{st.hint=!st.hint;olyLog('hint',{stage:'步驟'+(st.step+1)});renderOlympiad()};
+ const main=document.getElementById('newOlyMain');if(main)main.onclick=()=>{
+  if(st.passed){st.step++;st.passed=false;st.hint=false;if(st.step===tasks.length)olyLog('complete',{stage:'全題完成',correct:true});renderOlympiad();return;}
+  const input=document.getElementById('newOlyAnswer'),v=input.value.trim();if(v===''){document.getElementById('newOlyFeedback').textContent='先填入答案喔！';return;}
+  const correct=Number(v)===tasks[st.step][1];olyLog('answer',{stage:'步驟'+(st.step+1),answer:v,correct});
+  if(correct){st.passed=true;st.hint=false;renderOlympiad();}else{document.getElementById('newOlyFeedback').textContent='再想一想，可以按提示。';input.focus();}
+ };
+}
+
 function renderOlyPractice() {
-  const labels = ["1. 倒水模擬", "2. 線段填空", "3. 淨變化", "4. 劃掉陷阱", "5. 天平代換"];
+  const labels = ["1. 倒水模擬", "2. 線段填空", "3. 淨變化", "4. 劃掉陷阱", "5. 天平代換", "6. 紅包等量", "7. 飲料重量"];
   const pills = labels.map((lb, i) => `<button type="button" class="oly-pill ${i === olyPracIndex ? "active" : ""}" data-prac-idx="${i}">${lb}</button>`).join("");
   let body = "";
-  if (olyPracIndex === 0) {
+  if (olyPracIndex >= 5) { body = renderNewOly();
+  } else if (olyPracIndex === 0) {
     const lvl = simLevels[simLevelIdx];
     const won = simA === lvl.target || simB === lvl.target;
     const hA = Math.round(104 + (lvl.capA / 11) * 44);
@@ -1575,12 +1603,12 @@ function renderOlyPractice() {
     body = `<div class="oly-open-area">
       <div class="oly-progress-line">第 ${simLevelIdx + 1} 題 ／ 共 ${simLevels.length} 題${simCleared[lvl.id] ? '<span class="cleared-mark">✓ 已過關</span>' : ""}</div>
       <div class="oly-target-badge">🎯 目標：量出剛好 ${lvl.target} 公升（${lvl.tag}）</div>
-      <h3 class="oly-step-title" style="margin-top:10px">用 ${lvl.capA} 公升大桶與 ${lvl.capB} 公升小桶倒水</h3>
+      <h3 class="oly-step-title" style="margin-top:10px">用 ${lvl.capA} 公升大桶<small style="display:block;font-size:13px;color:#334155">${simA>0 && simA/lvl.capA*hA<28 ? `已裝：${simA} 公升` : ''}<br>${lvl.capA-simA>0 && (lvl.capA-simA)/lvl.capA*hA<28 ? `還能裝：${lvl.capA-simA} 公升` : ''}</small>與 ${lvl.capB} 公升小桶<small style="display:block;font-size:13px;color:#334155">${simB>0 && simB/lvl.capB*hB<28 ? `已裝：${simB} 公升` : ''}<br>${lvl.capB-simB>0 && (lvl.capB-simB)/lvl.capB*hB<28 ? `還能裝：${lvl.capB-simB} 公升` : ''}</small>倒水</h3>
       <div class="sim-stage pour-layout">
-        <div class="sim-faucet-row pour-big pour-taps"><button type="button" class="sim-faucet-svg-btn" id="faucetA" aria-label="裝滿大桶" title="裝滿大桶">${faucetSVG(true)}</button></div>
+        <p style="text-align:center;font-size:13px;color:#475569;margin:3px 0">🟩 大桶／🟦 小桶：已有水量　｜　⬜ 淺灰：還能裝的容量</p><div class="sim-faucet-row pour-big pour-taps"><button type="button" class="sim-faucet-svg-btn" id="faucetA" aria-label="裝滿大桶" title="裝滿大桶">${faucetSVG(true)}</button></div>
         <div class="sim-faucet-row pour-small pour-taps"><button type="button" class="sim-faucet-svg-btn" id="faucetB" aria-label="裝滿小桶" title="裝滿小桶">${faucetSVG(false)}</button></div>
-        <div class="sim-bucket-body big pour-big pour-bucket" style="height:${hA}px"><div class="sim-bucket-water big" style="height:${(simA / lvl.capA) * 100}%"></div><div class="bucket-empty-label" style="height:${(1-simA/lvl.capA)*100}%">${lvl.capA-simA>0 ? `${lvl.capA-simA} 公升` : ''}</div><div class="bucket-filled-label" style="height:${(simA/lvl.capA)*100}%">${simA>0 ? `${simA} 公升` : ''}</div></div>
-        <div class="sim-bucket-body small pour-small pour-bucket" style="height:${hB}px"><div class="sim-bucket-water small" style="height:${(simB / lvl.capB) * 100}%"></div><div class="bucket-empty-label" style="height:${(1-simB/lvl.capB)*100}%">${lvl.capB-simB>0 ? `${lvl.capB-simB} 公升` : ''}</div><div class="bucket-filled-label" style="height:${(simB/lvl.capB)*100}%">${simB>0 ? `${simB} 公升` : ''}</div></div>
+        <div class="sim-bucket-body big pour-big pour-bucket" style="height:${hA}px"><div class="sim-bucket-water big" style="height:${(simA / lvl.capA) * 100}%"></div><div class="bucket-empty-label" style="height:${(1-simA/lvl.capA)*100}%">${lvl.capA-simA>0 && (lvl.capA-simA)/lvl.capA*hA>=28 ? `${lvl.capA-simA} 公升` : ''}</div><div class="bucket-filled-label" style="height:${(simA/lvl.capA)*100}%">${simA>0 && simA/lvl.capA*hA>=28 ? `${simA} 公升` : ''}</div></div>
+        <div class="sim-bucket-body small pour-small pour-bucket" style="height:${hB}px"><div class="sim-bucket-water small" style="height:${(simB / lvl.capB) * 100}%"></div><div class="bucket-empty-label" style="height:${(1-simB/lvl.capB)*100}%">${lvl.capB-simB>0 && (lvl.capB-simB)/lvl.capB*hB>=28 ? `${lvl.capB-simB} 公升` : ''}</div><div class="bucket-filled-label" style="height:${(simB/lvl.capB)*100}%">${simB>0 && simB/lvl.capB*hB>=28 ? `${simB} 公升` : ''}</div></div>
         <div class="pour-middle" aria-label="兩個水桶之間的倒水操作">
           <button type="button" class="pour-arrow to-small" id="actAtoB" aria-label="把大桶的水倒到小桶，向右" ${simA === 0 || simB >= lvl.capB ? "disabled" : ""}><svg viewBox="0 0 150 70" aria-hidden="true"><path class="arrow-shape" d="M18 9 H107 Q113 9 113 15 V16 L143 35 L113 54 V55 Q113 61 107 61 H18 Q9 61 9 52 V18 Q9 9 18 9 Z"/><text x="67" y="40" text-anchor="middle">倒到小桶</text></svg></button>
           <button type="button" class="pour-arrow to-big" id="actBtoA" aria-label="把小桶的水倒到大桶，向左" ${simB === 0 || simA >= lvl.capA ? "disabled" : ""}><svg viewBox="0 0 150 70" aria-hidden="true"><path class="arrow-shape" d="M18 9 H107 Q113 9 113 15 V16 L143 35 L113 54 V55 Q113 61 107 61 H18 Q9 61 9 52 V18 Q9 9 18 9 Z" transform="translate(150 0) scale(-1 1)"/><text x="83" y="40" text-anchor="middle">倒到大桶</text></svg></button>
@@ -1771,8 +1799,9 @@ const STORAGE_KEYS = {
 })();
 const olyHistory=load(STORAGE_KEYS.olympiadLogs,[]);
 const olySessions=new Map();
-const olyNames=["倒水模擬","線段填空","淨變化","劃掉陷阱","天平代換"];
+const olyNames=["倒水模擬","線段填空","淨變化","劃掉陷阱","天平代換","紅包等量","飲料重量"];
 function olyCurrent(){
+ if(olyPracIndex>=5){const data=newOlyGet(olyPracIndex),v=data.q;const title=olyPracIndex===5?`兄弟紅包共${v.total}元，哥哥是弟弟的${v.ratio}倍，哥哥要給多少元才一樣多？`:`飲料連瓶${v.full}公克，喝掉${v.den}分之1後連瓶${v.after}公克，空瓶多重？`;const q={title};return {key:olyPracIndex+":"+newOlyState[olyPracIndex].idx,q,kind:olyNames[olyPracIndex],question:title};}
  const index=[simLevelIdx,lineIdx,netIdx,trapIdx,scaleIdx][olyPracIndex];
  const bank=[simLevels,lineBank,netBank,trapBank,scaleBank][olyPracIndex];
  const q=bank[index];
@@ -1825,18 +1854,19 @@ function olyTrackButtons(){
  if(olyPracIndex===3){document.querySelectorAll("[data-sent-idx]").forEach(btn=>{const old=btn.onclick;if(old)btn.onclick=e=>{const idx=Number(btn.dataset.sentIdx),correct=!!olyCurrent().q.sents[idx].trap;olyLog("answer",{stage:"找干擾句",answer:olyCurrent().q.sents[idx].text,correct});return old.call(btn,e)}})}
 }
 function bindOlyPractice() {
+  if(olyPracIndex>=5){document.querySelectorAll(".oly-pill").forEach(b=>b.onclick=()=>{olyPracIndex=Number(b.dataset.pracIdx);renderOlympiad()});bindNewOly();return;}
   document.querySelectorAll(".oly-pill").forEach(btn => { btn.onclick = () => { olyPracIndex = Number(btn.dataset.pracIdx); showHint = false; renderOlympiad(); }; });
   const showFb = (msg, ok) => { const el = $("#pracFb"); if (!el) return; el.textContent = msg; el.className = "feedback show " + (ok ? "good" : "try"); };
   if ($("#ctrlHint")) $("#ctrlHint").onclick = () => { showHint = !showHint; renderOlympiad(); };
   if (olyPracIndex === 0) {
     const lvl = simLevels[simLevelIdx];
-    const step = (msg) => { simSteps++; simLast = msg; olyLog("action",{stage:"倒水操作",answer:msg,steps:simSteps,large:simA,small:simB}); if (simA === lvl.target || simB === lvl.target) { olyLog("complete",{steps:simSteps,large:simA,small:simB}); if(!simCleared[lvl.id]){try{record(true,`${simSteps} 步`,`倒水 ${lvl.capA}L / ${lvl.capB}L，目標 ${lvl.target}L`,`奧數挑戰／倒水模擬`)}catch(e){console.error("紀錄失敗，但不影響過關",e)}} simCleared[lvl.id] = true; try { localStorage.setItem("space_sim_cleared_v101", JSON.stringify(simCleared)); } catch {} } renderOlympiad(); if(simA === lvl.target || simB === lvl.target){try{celebrate()}catch(e){console.error("動畫失敗",e)}} };
-    $("#faucetA").onclick = () => { simA = lvl.capA; step(`打開水龍頭，大桶裝滿 ${lvl.capA} 公升！`); };
-    $("#faucetB").onclick = () => { simB = lvl.capB; step(`打開水龍頭，小桶裝滿 ${lvl.capB} 公升！`); };
-    $("#actAtoB").onclick = () => { const move = Math.max(0,Math.min(simA, lvl.capB - simB)); simA -= move; simB += move; step(move > 0 ? `成功倒入小桶 ${move} 公升！大桶剩 ${simA} 公升，小桶有 ${simB} 公升。` : "小桶已經滿了，請先倒掉或倒回大桶。"); };
-    $("#actBtoA").onclick = () => { const move = Math.max(0,Math.min(simB, lvl.capA - simA)); simB -= move; simA += move; step(move > 0 ? `成功倒入大桶 ${move} 公升！大桶有 ${simA} 公升，小桶剩 ${simB} 公升。` : "大桶已經滿了，請先倒掉一些水。"); };
-    $("#actDumpA").onclick = () => { simA = 0; step("把大桶的水全部倒掉了。"); };
-    $("#actDumpB").onclick = () => { simB = 0; step("把小桶的水全部倒掉了。"); };
+    let previousA=simA, previousB=simB; const step = (msg) => { if(simA===previousA && simB===previousB){simLast="水量沒有改變，這次不計步。";renderOlympiad();return;} simSteps++; simLast = msg; olyLog("action",{stage:"倒水操作",answer:msg,steps:simSteps,large:simA,small:simB}); if (simA === lvl.target || simB === lvl.target) { olyLog("complete",{steps:simSteps,large:simA,small:simB}); if(!simCleared[lvl.id]){try{record(true,`${simSteps} 步`,`倒水 ${lvl.capA}L / ${lvl.capB}L，目標 ${lvl.target}L`,`奧數挑戰／倒水模擬`)}catch(e){console.error("紀錄失敗，但不影響過關",e)}} simCleared[lvl.id] = true; try { localStorage.setItem("space_sim_cleared_v101", JSON.stringify(simCleared)); } catch {} } renderOlympiad(); if(simA === lvl.target || simB === lvl.target){try{celebrate()}catch(e){console.error("動畫失敗",e)}} };
+    $("#faucetA").onclick = () => { previousA=simA;previousB=simB; simA = lvl.capA; step(`打開水龍頭，大桶裝滿 ${lvl.capA} 公升！`); };
+    $("#faucetB").onclick = () => { previousA=simA;previousB=simB; simB = lvl.capB; step(`打開水龍頭，小桶裝滿 ${lvl.capB} 公升！`); };
+    $("#actAtoB").onclick = () => { previousA=simA;previousB=simB; const move = Math.max(0,Math.min(simA, lvl.capB - simB)); simA -= move; simB += move; step(move > 0 ? `成功倒入小桶 ${move} 公升！大桶剩 ${simA} 公升，小桶有 ${simB} 公升。` : "小桶已經滿了，請先倒掉或倒回大桶。"); };
+    $("#actBtoA").onclick = () => { previousA=simA;previousB=simB; const move = Math.max(0,Math.min(simB, lvl.capA - simA)); simB -= move; simA += move; step(move > 0 ? `成功倒入大桶 ${move} 公升！大桶有 ${simA} 公升，小桶剩 ${simB} 公升。` : "大桶已經滿了，請先倒掉一些水。"); };
+    $("#actDumpA").onclick = () => { previousA=simA;previousB=simB; simA = 0; step("把大桶的水全部倒掉了。"); };
+    $("#actDumpB").onclick = () => { previousA=simA;previousB=simB; simB = 0; step("把小桶的水全部倒掉了。"); };
     $("#ctrlReset").onclick = () => { simA = 0; simB = 0; simSteps = 0; showHint = false; simLast = "已重置，再試一次！"; renderOlympiad(); };
     $("#ctrlPrev").onclick = () => { if (simLevelIdx > 0) { simLevelIdx--; simA = 0; simB = 0; simSteps = 0; showHint = false; simLast = "點選上方水龍頭裝水！"; renderOlympiad(); } };
     $("#ctrlNext").onclick = () => { showHint = false; if (simLevelIdx < simLevels.length - 1) { simLevelIdx++; simA = 0; simB = 0; simSteps = 0; simLast = "新題目開始！"; } else { shuffleOlympiadBank(simLevels); simLevelIdx = 0; simA = 0; simB = 0; simSteps = 0; simLast = "新一輪隨機挑戰開始！"; } renderOlympiad(); };
@@ -1991,55 +2021,6 @@ function bindOlyPractice() {
 }
 
 /* ---------- 7. Parent Mode ---------- */
-  function renderParent(){
-   const logs=state.logs,total=logs.length,correct=logs.filter(x=>x.correct).length,rate=total?Math.round(correct/total*100):0;
-   const dated=x=>{const d=x.timestamp?new Date(x.timestamp):new Date(String(x.date).replace(/上午|下午/g,""));return Number.isFinite(d.getTime())?d:null};
-   const today=new Date().toLocaleDateString("zh-TW"),todayLogs=logs.filter(x=>dated(x)?.toLocaleDateString("zh-TW")===today);
-   const group={};logs.forEach(x=>{const g=group[x.kind]??={n:0,c:0,questions:new Set(),wrong:0};g.n++;if(x.correct)g.c++;else g.wrong++;g.questions.add(x.question)});
-   const rows=Object.entries(group).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${v.questions.size}</td><td>${Math.round(v.c/v.n*100)}%</td><td>${v.wrong}</td></tr>`).join("");
-   const recent=[...logs].reverse().slice(0,50).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.kind)}</td><td>${esc(x.question)}</td><td>${esc(x.answer)}</td><td>${x.correct?"✅ 答對":"🔁 需訂正"}</td></tr>`).join("");
-   const weak=Object.entries(group).filter(([,v])=>v.n>=3).sort((a,b)=>a[1].c/a[1].n-b[1].c/b[1].n).slice(0,3);
-   const story=state.storyLog,avg=story.length?Math.round(story.reduce((a,x)=>a+(x.elapsedSeconds||0),0)/story.length):0;
-   const advice=weak.length?weak.map(([k,v])=>`${esc(k)}（${Math.round(v.c/v.n*100)}%，${v.n} 次）`).join("、"):"目前資料不足，建議每種題型至少練習 3 次後再觀察。";
-   $("#main").innerHTML=`<section class="card"><div class="question-tag">家長專區</div><h2>學習紀錄</h2>
-   <div class="stat-grid"><div class="stat"><strong>${total}</strong><span>累計作答</span></div><div class="stat"><strong>${rate}%</strong><span>每次作答正確率</span></div><div class="stat"><strong>${state.stars} ⭐</strong><span>累積星星</span></div><div class="stat"><strong>${todayLogs.length}</strong><span>今日作答</span></div><div class="stat"><strong>${todayLogs.filter(x=>x.correct).length}</strong><span>今日答對</span></div><div class="stat"><strong>${new Set(logs.map(x=>x.question)).size}</strong><span>已接觸不同題目</span></div></div>
-   <h3 style="margin-top:22px">需要加強的題型</h3><p class="sub">${advice}</p>
-   <h3>各題型表現</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>題型</th><th>作答</th><th>不同題目</th><th>正確率</th><th>答錯次數</th></tr></thead><tbody>${rows||"<tr><td colspan='5'>目前尚無紀錄</td></tr>"}</tbody></table></div>
-   <h3 style="margin-top:22px">故事應用題分析</h3><p class="sub">已記錄 ${story.length} 次檢查，平均每次檢查前花 ${avg} 秒。此數字不是整題完成時間。</p>
-   <h3>最近 50 次作答</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>時間</th><th>題型</th><th>題目／階段</th><th>孩子答案</th><th>結果</th></tr></thead><tbody>${recent||"<tr><td colspan='5'>目前尚無紀錄</td></tr>"}</tbody></table></div>
-   <div class="btn-row"><button class="btn" id="exportBtn">匯出完整紀錄 JSON</button><button class="btn secondary" id="resetBtn">清除本機紀錄</button></div><p class="small-note">正確率以每次提交計算，同題重試也會計入；奧數各步驟分別記錄。紀錄僅存於此瀏覽器，最多保留最近 300 筆。清除後無法復原。</p></section>`;
-   $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="capacity-learning-v101.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-   $("#resetBtn").onclick=()=>{if(!confirm("確定清除所有本機學習紀錄？此操作無法復原。"))return;state.logs=[];state.storyLog=[];state.stars=0;state.xp=0;save();renderParent()};
-  }
-
-/* Weekly chart: Monday to Sunday, generated from real local records only. */
-function weeklyLearningChart(normal,events,from,to){
- const parseDay=k=>{const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
- const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
- const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
- const mondayKey=t=>{const d=new Date(t);return Number.isFinite(d.getTime())?dateKey(monday(d)):""};
- const weeks=[];let cursor=monday(parseDay(from)),end=parseDay(to);
- while(cursor<=end&&weeks.length<260){weeks.push({key:dateKey(cursor),normal:0,correct:0,oly:0,completed:0,hints:0});cursor.setDate(cursor.getDate()+7)}
- const byKey=new Map(weeks.map(w=>[w.key,w]));
- normal.forEach(r=>{const w=byKey.get(mondayKey(r.timestamp||r.date));if(w){w.normal++;if(r.correct)w.correct++}});
- const unique=new Set();
- events.forEach(e=>{const w=byKey.get(mondayKey(e.timestamp));if(!w)return;if(e.event==="hint")w.hints++;if(e.event==="complete")w.completed++;const id=e.sessionId||(mondayKey(e.timestamp)+"|"+e.key);if(!unique.has(id)){unique.add(id);w.oly++}});
- if(!weeks.length)return '<p class="small-note">此日期區間沒有可顯示的週次。</p>';
- const max=Math.max(1,...weeks.map(w=>w.normal+w.oly));
- const width=Math.max(650,weeks.length*76+72),height=258,left=46,top=22,bottom=50,plotH=height-top-bottom,barW=22,step=(width-left-22)/weeks.length;
- const tick=v=>Math.round(top+plotH-v/max*plotH);
- let svg=`<svg role="img" aria-label="每週一般練習與奧數練習次數長條圖" viewBox="0 0 ${width} ${height}" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">`;
- for(let i=0;i<=4;i++){const val=Math.round(max*i/4),y=tick(max*i/4);svg+=`<line x1="${left}" y1="${y}" x2="${width-12}" y2="${y}" stroke="#dce4f1"/><text x="${left-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#64708a">${val}</text>`}
- weeks.forEach((w,i)=>{const x=left+i*step+step/2,y1=tick(w.normal),y2=tick(w.normal+w.oly),base=top+plotH;
-  if(w.normal)svg+=`<rect x="${x-barW/2}" y="${y1}" width="${barW}" height="${base-y1}" rx="4" fill="#3478e5"/>`;
-  if(w.oly)svg+=`<rect x="${x-barW/2}" y="${y2}" width="${barW}" height="${y1-y2}" rx="4" fill="#2aaf83"/>`;
-  svg+=`<text x="${x}" y="${base+19}" text-anchor="middle" font-size="11" fill="#475569">${w.key.slice(5)}</text>`;
-  if(w.normal+w.oly)svg+=`<text x="${x}" y="${y2-6}" text-anchor="middle" font-size="11" font-weight="700" fill="#17213d">${w.normal+w.oly}</text>`;
- });
- svg+='</svg>';
- const table=weeks.map(w=>`<tr><td>${w.key}</td><td>${w.normal}</td><td>${w.oly}</td><td>${w.completed}</td><td>${w.hints}</td><td>${w.normal?Math.round(w.correct/w.normal*100)+'%':'—'}</td></tr>`).join('');
- return `<div style="display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:10px 0"><span><b style="color:#3478e5">■</b> 一般練習提交</span><span><b style="color:#2aaf83">■</b> 奧數練習次數</span></div><div style="overflow-x:auto;border:1px solid #dce4f1;border-radius:14px;padding:8px;background:#fff"><div style="min-width:${width}px">${svg}</div></div><p class="small-note">每週以週一開始；長條代表練習量，不是分數。週次可能包含所選日期區間外的日子，但只統計區間內的紀錄。</p><details><summary style="cursor:pointer;font-weight:700;padding:8px 0">查看每週詳細數字</summary><div style="overflow:auto"><table style="width:100%;min-width:580px;text-align:left"><thead><tr><th>週一日期</th><th>一般提交</th><th>奧數練習</th><th>奧數完成</th><th>提示次數</th><th>一般正確率</th></tr></thead><tbody>${table}</tbody></table></div></details>`;
-}
 /* Parent dashboard V89: local date range and per-type learning insights. */
 function renderParent(){
  const escHtml=v=>esc(String(v??""));
@@ -2068,14 +2049,14 @@ function renderParent(){
  <div class="stat-grid"><div class="stat"><strong>${normal.length}</strong><span>一般練習作答</span></div><div class="stat"><strong>${pct(normal.filter(x=>x.correct).length,normal.length)}</strong><span>一般練習正確率</span></div><div class="stat"><strong>${Object.keys(sessions).length}</strong><span>奧數練習次數</span></div><div class="stat"><strong>${completes.length}</strong><span>奧數完成事件</span></div><div class="stat"><strong>${answers.length}</strong><span>奧數提交次數</span></div><div class="stat"><strong>${hints.length}</strong><span>奧數查看提示次數</span></div></div>
  <h3>🔎 這段期間需要加強</h3><p class="sub">${advice}</p>
  <h3>📈 每週學習趨勢</h3>${weeklyLearningChart(normal,events,from,to)}
- <h3>五種奧數題型分析</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left;min-width:680px"><thead><tr><th>題型</th><th>練習次數</th><th>完成</th><th>完成率</th><th>提交正確率</th><th>錯誤</th><th>提示</th><th>平均完成時間</th></tr></thead><tbody>${rows||"<tr><td colspan='8'>此期間尚無奧數紀錄</td></tr>"}</tbody></table></div>
+ <h3>七種奧數題型分析</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left;min-width:680px"><thead><tr><th>題型</th><th>練習次數</th><th>完成</th><th>完成率</th><th>提交正確率</th><th>錯誤</th><th>提示</th><th>平均完成時間</th></tr></thead><tbody>${rows||"<tr><td colspan='8'>此期間尚無奧數紀錄</td></tr>"}</tbody></table></div>
  <p class="small-note">完成率＝有完成紀錄的練習次數／練習次數。倒水題以操作與過關為主，沒有一般作答正確率；完成時間從首次有紀錄的操作開始估計，非精確開題時間。未完成的練習也可能只記錄到部分操作。</p>
  <h3>一般練習分析</h3><div style="overflow:auto"><table style="width:100%;text-align:left"><thead><tr><th>題型</th><th>提交次數</th><th>正確率</th></tr></thead><tbody>${normalRows||"<tr><td colspan='3'>此期間無資料</td></tr>"}</tbody></table></div>
  <h3>最近 80 筆奧數事件（依日期篩選）</h3><div style="overflow:auto"><table style="min-width:700px;width:100%;text-align:left"><thead><tr><th>時間</th><th>題型</th><th>題目</th><th>事件</th><th>答案／操作</th><th>結果</th></tr></thead><tbody>${recent||"<tr><td colspan='6'>沒有紀錄</td></tr>"}</tbody></table></div>
  <div class="btn-row"><button class="btn" id="exportBtn">匯出全部紀錄 JSON</button><button class="btn secondary" id="resetBtn">清除所有本機紀錄</button></div><p class="small-note">資料只保存在此瀏覽器；奧數最多保存最近 5000 筆事件，一般練習最多保存最近 300 筆。換手機、清除瀏覽器資料或無痕模式可能無法保留紀錄。舊版未收集的事件無法回補。</p></section>`;
  $("#logApply").onclick=()=>{const a=$("#logFrom").value,b=$("#logTo").value;if(!a||!b||a>b){$("#logError").textContent="請選擇有效的日期區間（開始日期不可晚於結束日期）。";return}window.parentRangeFrom=a;window.parentRangeTo=b;renderParent()};
  $("#logAll").onclick=()=>{const dates=[...state.logs.map(x=>x.timestamp||x.date),...olyHistory.map(x=>x.timestamp)].map(localDay).filter(Boolean).sort();window.parentRangeFrom=dates[0]||monthKey;window.parentRangeTo=todayKey;renderParent()};
- $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog,olympiad:olyHistory},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="capacity-learning-v101.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog,olympiad:olyHistory},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="capacity-learning-v110.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
  $("#resetBtn").onclick=()=>{if(!confirm("確定清除所有本機學習紀錄？無法復原。"))return;state.logs=[];state.storyLog=[];state.stars=0;state.xp=0;olyHistory.length=0;olySessions.clear();localStorage.removeItem("space_olympiad_logs_v101");localStorage.removeItem("space_olympiad_logs_v89");localStorage.removeItem("space_sim_cleared_v101");localStorage.removeItem("v75_sim_cleared");simCleared={};save();renderParent()};
 }
 function colorizeCapacityText(){
