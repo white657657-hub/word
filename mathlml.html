@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b3d">
-<title>太空數學冒險｜容量補給站 V112</title>
+<title>太空數學冒險｜容量補給站 V113</title>
 <style>
 :root{
   --navy:#101b3d;--navy2:#192952;--panel:#ffffff;--ink:#17213d;--muted:#64708a;
@@ -438,7 +438,7 @@ footer{color:#d7e2f8;text-align:center;font-size:13px;padding:10px 4px 0}
 .sim-bucket-body.pour-bucket{position:relative;overflow:hidden;background:#e5e7eb}
 .bucket-empty-label,.bucket-filled-label{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(13px,2vw,19px);line-height:1.1;pointer-events:none;z-index:3;white-space:nowrap}
 .bucket-empty-label{top:0;color:#334155;font-weight:500}
-.bucket-filled-label{bottom:0;color:#082b45;font-weight:850}
+.bucket-filled-label{overflow:visible;bottom:0;color:#ffffff;font-weight:900;text-shadow:0 1px 2px #174a87;font-size:clamp(11px,1.8vw,17px);line-height:1}
 .sim-bucket-body.pour-bucket .sim-bucket-water{z-index:1}
 </style>
 </head>
@@ -466,7 +466,7 @@ footer{color:#d7e2f8;text-align:center;font-size:13px;padding:10px 4px 0}
   </aside>
   <div class="workspace-main">
    <main id="main"></main>
-   <footer>太空補給站 V112・慢慢想、仔細看，每一次修正都是成長。</footer>
+   <footer>太空補給站 V113・慢慢想、仔細看，每一次修正都是成長。</footer>
   </div>
  </div>
 </div>
@@ -1564,7 +1564,7 @@ function bucketNextHint(lvl,a,b){
  return "先試試把其中一個桶裝滿，再倒進另一個桶。";
 }
 
-/* V112: two guided interactive challenges, with explicit next-step state. */
+/* V113: two guided interactive challenges, with explicit next-step state. */
 const newOlyBank={
 5:[{total:3600,ratio:2},{total:2400,ratio:3},{total:6000,ratio:2},{total:4800,ratio:3},{total:9000,ratio:4},{total:7200,ratio:2},{total:8000,ratio:4},{total:5400,ratio:2}],
 6:[{full:700,after:500,den:3},{full:900,after:700,den:4},{full:1000,after:700,den:3},{full:850,after:650,den:3},{full:1200,after:900,den:3},{full:750,after:550,den:3},{full:1100,after:900,den:5},{full:950,after:650,den:3}]
@@ -1614,8 +1614,8 @@ function renderOlyPractice() {
       <div class="sim-stage pour-layout">
         <div class="sim-faucet-row pour-big pour-taps"><button type="button" class="sim-faucet-svg-btn" id="faucetA" aria-label="裝滿大桶" title="裝滿大桶">${faucetSVG(true)}</button></div>
         <div class="sim-faucet-row pour-small pour-taps"><button type="button" class="sim-faucet-svg-btn" id="faucetB" aria-label="裝滿小桶" title="裝滿小桶">${faucetSVG(false)}</button></div>
-        <div class="sim-bucket-body big pour-big pour-bucket" style="height:${hA}px"><div class="sim-bucket-water big" style="height:${(simA / lvl.capA) * 100}%"></div><div class="bucket-empty-label" style="height:${(1-simA/lvl.capA)*100}%">${lvl.capA-simA>0 && (lvl.capA-simA)/lvl.capA*hA>=28 ? `${lvl.capA-simA} 公升` : ''}</div><div class="bucket-filled-label" style="height:${(simA/lvl.capA)*100}%">${simA>0 && simA/lvl.capA*hA>=28 ? `${simA} 公升` : ''}</div></div>
-        <div class="sim-bucket-body small pour-small pour-bucket" style="height:${hB}px"><div class="sim-bucket-water small" style="height:${(simB / lvl.capB) * 100}%"></div><div class="bucket-empty-label" style="height:${(1-simB/lvl.capB)*100}%">${lvl.capB-simB>0 && (lvl.capB-simB)/lvl.capB*hB>=28 ? `${lvl.capB-simB} 公升` : ''}</div><div class="bucket-filled-label" style="height:${(simB/lvl.capB)*100}%">${simB>0 && simB/lvl.capB*hB>=28 ? `${simB} 公升` : ''}</div></div>
+        <div class="sim-bucket-body big pour-big pour-bucket" style="height:${hA}px"><div class="sim-bucket-water big" style="height:${(simA / lvl.capA) * 100}%"></div><div class="bucket-empty-label" style="height:${(1-simA/lvl.capA)*100}%">${lvl.capA-simA>0 && (lvl.capA-simA)/lvl.capA*hA>=28 ? `${lvl.capA-simA} 公升` : ''}</div><div class="bucket-filled-label" style="height:${(simA/lvl.capA)*100}%">${simA>0 ? `${simA} 公升` : ''}</div></div>
+        <div class="sim-bucket-body small pour-small pour-bucket" style="height:${hB}px"><div class="sim-bucket-water small" style="height:${(simB / lvl.capB) * 100}%"></div><div class="bucket-empty-label" style="height:${(1-simB/lvl.capB)*100}%">${lvl.capB-simB>0 && (lvl.capB-simB)/lvl.capB*hB>=28 ? `${lvl.capB-simB} 公升` : ''}</div><div class="bucket-filled-label" style="height:${(simB/lvl.capB)*100}%">${simB>0 ? `${simB} 公升` : ''}</div></div>
         <div class="pour-middle" aria-label="兩個水桶之間的倒水操作">
           <button type="button" class="pour-arrow to-small" id="actAtoB" aria-label="把大桶的水倒到小桶，向右" ${simA === 0 || simB >= lvl.capB ? "disabled" : ""}><svg viewBox="0 0 150 70" aria-hidden="true"><path class="arrow-shape" d="M18 9 H107 Q113 9 113 15 V16 L143 35 L113 54 V55 Q113 61 107 61 H18 Q9 61 9 52 V18 Q9 9 18 9 Z"/><text x="67" y="40" text-anchor="middle">倒到小桶</text></svg></button>
           <button type="button" class="pour-arrow to-big" id="actBtoA" aria-label="把小桶的水倒到大桶，向左" ${simB === 0 || simA >= lvl.capA ? "disabled" : ""}><svg viewBox="0 0 150 70" aria-hidden="true"><path class="arrow-shape" d="M18 9 H107 Q113 9 113 15 V16 L143 35 L113 54 V55 Q113 61 107 61 H18 Q9 61 9 52 V18 Q9 9 18 9 Z" transform="translate(150 0) scale(-1 1)"/><text x="83" y="40" text-anchor="middle">倒到大桶</text></svg></button>
@@ -2093,7 +2093,7 @@ function renderParent(){
  <div class="btn-row"><button class="btn" id="exportBtn">匯出全部紀錄 JSON</button><button class="btn secondary" id="resetBtn">清除所有本機紀錄</button></div><p class="small-note">資料只保存在此瀏覽器；奧數最多保存最近 5000 筆事件，一般練習最多保存最近 300 筆。換手機、清除瀏覽器資料或無痕模式可能無法保留紀錄。舊版未收集的事件無法回補。</p></section>`;
  $("#logApply").onclick=()=>{const a=$("#logFrom").value,b=$("#logTo").value;if(!a||!b||a>b){$("#logError").textContent="請選擇有效的日期區間（開始日期不可晚於結束日期）。";return}window.parentRangeFrom=a;window.parentRangeTo=b;renderParent()};
  $("#logAll").onclick=()=>{const dates=[...state.logs.map(x=>x.timestamp||x.date),...olyHistory.map(x=>x.timestamp)].map(localDay).filter(Boolean).sort();window.parentRangeFrom=dates[0]||monthKey;window.parentRangeTo=todayKey;renderParent()};
- $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog,olympiad:olyHistory},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="capacity-learning-v112.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),stars:state.stars,xp:state.xp,logs:state.logs,storyLog:state.storyLog,olympiad:olyHistory},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="capacity-learning-v113.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
  $("#resetBtn").onclick=()=>{if(!confirm("確定清除所有本機學習紀錄？無法復原。"))return;state.logs=[];state.storyLog=[];state.stars=0;state.xp=0;olyHistory.length=0;olySessions.clear();localStorage.removeItem("space_olympiad_logs_v101");localStorage.removeItem("space_olympiad_logs_v89");localStorage.removeItem("space_sim_cleared_v101");localStorage.removeItem("v75_sim_cleared");simCleared={};save();renderParent()};
 }
 function colorizeCapacityText(){
